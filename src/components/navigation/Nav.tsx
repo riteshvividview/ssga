@@ -35,13 +35,14 @@ export function Nav() {
         <ul className="hidden gap-8 md:flex">
           {LINKS.map(([label, href]) => (
             <li key={href}>
-              <a href={href} onClick={(e) => go(e, href)} className="font-label text-[0.7rem] uppercase tracking-[0.24em] opacity-80 transition-opacity hover:opacity-100">
+              <a href={href} onClick={(e) => go(e, href)} className="group relative inline-block py-1 font-label text-[0.7rem] uppercase tracking-[0.24em] opacity-80 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100">
                 {label}
+                <span aria-hidden className="absolute inset-x-0 -bottom-0.5 h-px origin-right scale-x-0 bg-current transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100" />
               </a>
             </li>
           ))}
         </ul>
-        <a href="#visit" onClick={(e) => go(e, "#visit")} className="rounded-full border border-current px-5 py-2 font-label text-[0.68rem] uppercase tracking-[0.24em]">
+        <a href="#visit" onClick={(e) => go(e, "#visit")} className="rounded-full border border-current px-5 py-2 font-label text-[0.68rem] uppercase tracking-[0.24em] transition-colors duration-300 hover:bg-[#F2EBDD] hover:text-[#1B140E] focus-visible:bg-[#F2EBDD] focus-visible:text-[#1B140E]">
           Visit
         </a>
       </nav>

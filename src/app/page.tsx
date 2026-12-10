@@ -24,7 +24,6 @@ const PRELOAD = [
   "/models/people/seated-meditation.glb",
   "/models/spiritual/diya.glb",
   "/models/meditation/meditating-figure.glb",
-  "/models/meditation/sahasrara.glb",
   "/models/spiritual/lotus-bloom.glb",
   "/models/spiritual/lotus-leaf.glb",
   "/draco/draco_decoder.wasm",

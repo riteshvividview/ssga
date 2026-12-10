@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Josefin_Sans, Lora, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { DM_Sans, Google_Sans, Josefin_Sans, Lora, Tiro_Devanagari_Sanskrit } from "next/font/google";
 import { config as faConfig } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { SmoothScroll } from "@/animations/scroll/SmoothScroll";
@@ -14,6 +14,9 @@ const josefin = Josefin_Sans({ variable: "--font-labelface", subsets: ["latin"],
 
 /** Display: Lora, a gentle, warm book serif with a true italic. */
 const lora = Lora({ variable: "--font-displayface", subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], display: "swap" });
+
+/** Hero title: Google Sans. */
+const googleSans = Google_Sans({ variable: "--font-heroface", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 /** Body: DM Sans, a clean, warm, very readable sans. */
 const dmSans = DM_Sans({ variable: "--font-body", subsets: ["latin"], weight: ["300", "400", "500"], display: "swap" });
@@ -39,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${josefin.variable} ${lora.variable} ${dmSans.variable} ${sanskrit.variable}`}
+      className={`${josefin.variable} ${lora.variable} ${googleSans.variable} ${dmSans.variable} ${sanskrit.variable}`}
     >
       {/* Extensions (e.g. Grammarly) inject attributes into <body> before hydration */}
       <body suppressHydrationWarning>

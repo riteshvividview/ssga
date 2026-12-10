@@ -38,7 +38,7 @@ function HeroOverlay() {
         <div data-intro>
           <Eyebrow className="text-gold-soft">Sai Geetha Ashram · Medchal, Hyderabad · Since 1987</Eyebrow>
         </div>
-        <h1 className="mt-6 font-display text-[length:var(--text-hero)] font-light leading-[1.05] tracking-[-0.01em] text-ivory">
+        <h1 className="mt-6 font-[family-name:var(--font-heroface)] text-[length:var(--text-hero)] font-normal leading-[1.08] tracking-[-0.02em] text-ivory">
           <span data-intro className="block">Reconnect with Nature.</span>
           <span data-intro className="block italic text-gold-soft">Rediscover Yourself.</span>
         </h1>

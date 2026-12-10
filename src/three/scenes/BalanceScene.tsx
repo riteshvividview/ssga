@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo } from "react";
 import { useThree } from "@react-three/fiber";
-import { Color, DoubleSide, MeshStandardMaterial, ShaderMaterial, Vector3, type Group, type Mesh } from "three";
+import { Color, DoubleSide, ShaderMaterial, Vector3, type Mesh } from "three";
 import { shaders } from "@/three/shaders";
 import { MODEL_URLS, useFitted } from "@/three/models/useFitted";
 import { journey } from "@/three/journey/store";
@@ -58,8 +58,6 @@ function useSacredMaterial(chakraPos: Vector3[]) {
 
 export function BalanceScene({ progress }: { progress: Progress }) {
   const { root } = useFitted(MODEL_URLS.figure, FIG_H, "height");
-  const crown = useFitted(MODEL_URLS.sahasrara, 0.55);
-  const crownRef = useRef<Group>(null);
 
   const chakraPos = useMemo(
     () => CHAKRA_FRACTIONS.map((f) => new Vector3(FIG_X, f * FIG_H, -0.05)),
@@ -77,22 +75,6 @@ export function BalanceScene({ progress }: { progress: Progress }) {
     return root;
   }, [root, material]);
 
-  const crownObj = useMemo(() => {
-    const gold = new MeshStandardMaterial({
-      color: "#E8C27A",
-      emissive: "#C49A52",
-      emissiveIntensity: 1.2,
-      metalness: 0.6,
-      roughness: 0.3,
-      transparent: true,
-      opacity: 0,
-    });
-    crown.root.traverse((o) => {
-      if ((o as Mesh).isMesh) (o as Mesh).material = gold;
-    });
-    return { obj: crown.root, gold };
-  }, [crown.root]);
-
   useScrollCamera(progress, KEYS, {
     parallax: 0.25,
     onFrame: (t, time) => {
@@ -103,7 +85,6 @@ export function BalanceScene({ progress }: { progress: Progress }) {
       u.uTime!.value = time;
       u.uBreath!.value = breath;
       u.uReveal!.value = Math.min(0.35 + t / 0.15, 1);
-      const level = Math.min(Math.max((t - CHAKRA_START) / CHAKRA_SPAN, 0), 1) * 7;
       // The body no longer glows per chakra: the drawn symbols (DOM) carry the meaning.
       u.uChakraLevel!.value = 0;
 
@@ -116,12 +97,6 @@ export function BalanceScene({ progress }: { progress: Progress }) {
         c.ok = tmp.z < 1;
       });
 
-      const crownOn = Math.min(Math.max(level - 6, 0), 1);
-      crownObj.gold.opacity = crownOn;
-      if (crownRef.current) {
-        crownRef.current.rotation.y = time * 0.25;
-        crownRef.current.position.y = FIG_H * 1.04 + Math.sin(time * 0.8) * 0.03 + breath * 0.05;
-      }
     },
   });
 
@@ -129,9 +104,6 @@ export function BalanceScene({ progress }: { progress: Progress }) {
     <>
       <group position={[FIG_X, 0, 0]}>
         <primitive object={figure} />
-      </group>
-      <group ref={crownRef} position={[FIG_X, FIG_H * 1.04, -0.05]}>
-        <primitive object={crownObj.obj} position={[0, -0.12, 0]} />
       </group>
       <ambientLight intensity={0.3} />
     </>

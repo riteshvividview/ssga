@@ -46,7 +46,7 @@ function UtsavaOverlay() {
       <div data-a className="absolute left-0 top-1/2 max-w-lg -translate-y-1/2">
         <Sanskrit className="-left-4 -top-40 text-[10rem] md:text-[14rem]">उत्सव</Sanskrit>
         <div className="invisible"><Eyebrow className="text-gold-soft">VII · Utsava</Eyebrow></div>
-        <h2 className="invisible mt-6 font-display text-[length:var(--text-h1)] font-light leading-[1.02] text-ivory">
+        <h2 className="invisible mt-6 font-display text-[length:var(--text-h2)] font-light leading-[1.05] text-ivory">
           The celebration <em className="text-gold-soft">of life</em>
         </h2>
         <p className="invisible mt-6 text-[length:var(--text-lead)] text-ivory/75">

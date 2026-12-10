@@ -29,19 +29,19 @@ export function TextMotion() {
         if (h1) {
           const s = SplitText.create(h1.querySelectorAll(":scope > span"), { type: "words", mask: "words" });
           splits.push(s);
-          gsap.from(s.words, { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: 0.07, delay: 0.05 });
+          gsap.from(s.words, { yPercent: 110, duration: 0.9, ease: "expo.out", stagger: 0.05, delay: 0.05 });
         }
         const eyebrow = hero?.querySelector("[data-intro] > *");
         if (eyebrow) {
           const s = SplitText.create(eyebrow, { type: "chars" });
           splits.push(s);
-          gsap.from(s.chars, { autoAlpha: 0, y: 8, filter: "blur(4px)", duration: 0.8, stagger: 0.012, ease: "power2.out" });
+          gsap.from(s.chars, { autoAlpha: 0, y: 8, filter: "blur(4px)", duration: 0.55, stagger: 0.008, ease: "power2.out" });
         }
         const lead = hero?.querySelector("h1 ~ p");
         if (lead) {
           const s = SplitText.create(lead, { type: "lines", mask: "lines" });
           splits.push(s);
-          gsap.from(s.lines, { yPercent: 100, duration: 1.1, ease: "expo.out", stagger: 0.08, delay: 0.45 });
+          gsap.from(s.lines, { yPercent: 100, duration: 0.8, ease: "expo.out", stagger: 0.06, delay: 0.3 });
         }
 
         // Headings across the page
@@ -51,9 +51,9 @@ export function TextMotion() {
           splits.push(s);
           gsap.from(s.words, {
             yPercent: 115,
-            duration: 1.1,
+            duration: 0.75,
             ease: "expo.out",
-            stagger: 0.04,
+            stagger: 0.03,
             scrollTrigger: { trigger: el, start: "top 88%", once: true },
           });
         });
@@ -67,9 +67,9 @@ export function TextMotion() {
           gsap.from(s.lines, {
             yPercent: 100,
             autoAlpha: 0,
-            duration: 1,
+            duration: 0.7,
             ease: "power3.out",
-            stagger: 0.06,
+            stagger: 0.04,
             scrollTrigger: { trigger: el, start: "top 90%", once: true },
           });
         });

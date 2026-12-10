@@ -128,3 +128,9 @@ h3 {
 @keyframes motif-turn { to { transform: rotate(360deg); } }
 .motif-turn { animation: motif-turn 160s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .motif-turn { animation: none; } }
+
+/* Hero title: Google Sans (beats the unlayered heading rule above) */
+#welcome h1 {
+  font-family: var(--font-heroface), var(--font-sans);
+  letter-spacing: -0.02em;
+}
