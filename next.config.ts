@@ -5,7 +5,16 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // three/examples (jsm) ships untranspiled ESM; let Next handle it.
   transpilePackages: ["three"],
+  // Static 3D assets and images: cached for a day, then served from cache while a fresh
+  // copy is fetched in the background for up to a week. (Not content-hashed, so a long
+  // "immutable" cache would keep showing an old model after it is replaced.)
+  async headers() {
+    const cache = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
+    return ["/models/:path*", "/draco/:path*", "/images/:path*", "/hdr/:path*"].map((source) => ({ source, headers: cache }));
+  },
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2592000,
     // Sadguruji's portrait is served from skvna.org until a high-res original is supplied.
     remotePatterns: [{ protocol: "https", hostname: "www.skvna.org", pathname: "/assets/site/images/**" }],
   },

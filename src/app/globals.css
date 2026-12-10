@@ -49,6 +49,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* decorative layers bleed past the edge on purpose; never let them add a sideways scroll.
+   (clip, not hidden: it keeps position: sticky working) */
+html,
+body {
+  overflow-x: clip;
+}
+
 h1,
 h2,
 h3 {

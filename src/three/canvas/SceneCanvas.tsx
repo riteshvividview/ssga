@@ -31,6 +31,7 @@ export default function SceneCanvas({ children, ...props }: SceneCanvasProps) {
       shadows={tier !== "low"}
       camera={{ fov: 35, near: 0.05, far: 200, position: [0, 2, 10] }}
       eventPrefix="client"
+      onCreated={() => performance.mark("canvas-created")}
       {...props}
     >
       <PerformanceMonitor>

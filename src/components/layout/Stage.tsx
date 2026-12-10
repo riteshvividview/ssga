@@ -1,13 +1,16 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { ScrollTrigger, useGSAP } from "@/animations/gsap";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import type { Progress } from "@/three/journey/store";
+import { markStageReady } from "@/three/readiness";
+import { WarmUp } from "@/three/canvas/WarmUp";
 import { cn } from "@/lib/cn";
 
-const SceneCanvas = dynamic(() => import("@/three/canvas/SceneCanvas"), { ssr: false });
+// Imported directly (not lazily): the page loader waits for the 3D anyway, so its code
+// should download in parallel with the rest of the page. It only renders on the client.
+import SceneCanvas from "@/three/canvas/SceneCanvas";
 
 type StageProps = {
   /** Section id (anchor) */
@@ -50,14 +53,20 @@ export function Stage({ id, label, length, Scene, fallback, backdrop, children, 
     });
   });
 
+  // The canvas is created once, up front (behind the page loader), and never destroyed:
+  // re-creating a WebGL context on every visit was slow and could leave the stage blank.
+  // Off-screen it simply stops rendering (frameloop "never") and keeps its last frame.
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const el = track.current!;
-    const io = new IntersectionObserver(([e]) => e && setNear(e.isIntersecting), { rootMargin: "60% 0px" });
+    const io = new IntersectionObserver(([e]) => e && setNear(e.isIntersecting), { rootMargin: "25% 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  const render3D = near && webgl !== "pending" && webgl !== null;
+  const render3D = webgl !== "pending" && webgl !== null;
+  // keep drawing until the first frames (shaders, shadows, textures) are warmed up
+  const active = near || !ready;
 
   return (
     <section ref={track} id={id} aria-label={label} data-tone={tone} className="relative" style={{ height: `${length * 100}svh` }}>
@@ -65,8 +74,14 @@ export function Stage({ id, label, length, Scene, fallback, backdrop, children, 
         {backdrop && <div className="pointer-events-none absolute inset-0">{backdrop}</div>}
         <div className={cn("absolute inset-0", edges === "both" ? "stage-mask" : edges === "bottom" ? "stage-mask-bottom" : undefined)}>
           {render3D ? (
-            <SceneCanvas>
+            <SceneCanvas frameloop={active ? "always" : "never"}>
               <Scene progress={progress} />
+              <WarmUp
+                onReady={() => {
+                  setReady(true);
+                  markStageReady(id);
+                }}
+              />
             </SceneCanvas>
           ) : (
             fallback
