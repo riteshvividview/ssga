@@ -18,7 +18,8 @@
   --color-earth-deep: var(--color-earth-deep);
   --color-ink: var(--color-ink);
 
-  --font-display: var(--font-displayface), "Lora", Georgia, serif;
+  --font-display: var(--font-heroface), "Google Sans", system-ui, sans-serif;
+  --font-serif: var(--font-displayface), "Lora", Georgia, serif;
   --font-sans: var(--font-body), "DM Sans", system-ui, sans-serif;
   --font-label: var(--font-labelface), "Josefin Sans", system-ui, sans-serif;
   --font-sanskrit: var(--font-sanskrit), "Tiro Devanagari Sanskrit", serif;
@@ -129,8 +130,7 @@ h3 {
 .motif-turn { animation: motif-turn 160s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .motif-turn { animation: none; } }
 
-/* Hero title: Google Sans (beats the unlayered heading rule above) */
-#welcome h1 {
-  font-family: var(--font-heroface), var(--font-sans);
-  letter-spacing: -0.02em;
+/* "Rediscover Yourself." keeps its original Lora italic */
+#welcome h1 em, #welcome h1 .font-serif {
+  font-family: var(--font-serif);
 }

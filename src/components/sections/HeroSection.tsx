@@ -38,9 +38,9 @@ function HeroOverlay() {
         <div data-intro>
           <Eyebrow className="text-gold-soft">Sai Geetha Ashram · Medchal, Hyderabad · Since 1987</Eyebrow>
         </div>
-        <h1 className="mt-6 font-[family-name:var(--font-heroface)] text-[length:var(--text-hero)] font-normal leading-[1.08] tracking-[-0.02em] text-ivory">
+        <h1 className="mt-6 font-display text-[length:var(--text-hero)] font-normal leading-[1.08] tracking-[-0.02em] text-ivory">
           <span data-intro className="block">Reconnect with Nature.</span>
-          <span data-intro className="block italic text-gold-soft">Rediscover Yourself.</span>
+          <span data-intro className="font-serif block italic font-light tracking-[-0.01em] text-gold-soft">Rediscover Yourself.</span>
         </h1>
         <p data-intro className="mt-7 max-w-md text-[length:var(--text-lead)] font-light leading-relaxed text-ivory/80">
           A sanctuary of sacred trees, perpetual fire and quiet practice, founded by H.H. Sadguru

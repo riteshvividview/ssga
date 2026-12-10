@@ -15,8 +15,8 @@ const josefin = Josefin_Sans({ variable: "--font-labelface", subsets: ["latin"],
 /** Display: Lora, a gentle, warm book serif with a true italic. */
 const lora = Lora({ variable: "--font-displayface", subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], display: "swap" });
 
-/** Hero title: Google Sans. */
-const googleSans = Google_Sans({ variable: "--font-heroface", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
+/** Display: Google Sans, for every heading. */
+const googleSans = Google_Sans({ variable: "--font-heroface", subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], display: "swap" });
 
 /** Body: DM Sans, a clean, warm, very readable sans. */
 const dmSans = DM_Sans({ variable: "--font-body", subsets: ["latin"], weight: ["300", "400", "500"], display: "swap" });
