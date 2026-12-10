@@ -39,14 +39,6 @@ export function PageLoader() {
   const [gone, setGone] = useState(false);
 
   useEffect(() => onReadyChange(() => setStages(readyCount())), []);
-  // every image on the page loads behind the loader too (Plate uses loading="eager"),
-  // so no section shows an image arriving late
-  const [images, setImages] = useState(false);
-  useEffect(() => {
-    const imgs = [...document.querySelectorAll<HTMLImageElement>("main img")];
-    const pending = imgs.filter((i) => !i.complete).map((i) => i.decode().catch(() => undefined));
-    Promise.all(pending).then(() => setImages(true));
-  }, []);
   useEffect(() => {
     document.fonts.ready.then(() => setFonts(true));
     const t = setTimeout(() => setTimedOut(true), MAX_WAIT);
@@ -54,11 +46,11 @@ export function PageLoader() {
   }, []);
 
   const no3D = webgl === null;
-  const done = fonts && (images || timedOut) && (no3D || stages >= STAGES.length || timedOut) && webgl !== "pending";
+  const done = fonts && (no3D || stages >= STAGES.length || timedOut) && webgl !== "pending";
   // Downloads finish fast; preparing each 3D scene (decoding, shaders, first frames) is
   // the slow part, so it carries most of the weight. While a scene is still preparing,
   // the bar creeps slowly toward the next step instead of sitting still.
-  const target = done ? 100 : no3D ? (fonts ? 100 : 40) : (assets / 100) * 25 + (stages / STAGES.length) * 75;
+  const target = done ? 100 : no3D ? (fonts ? 100 : 40) : Math.min(99, (assets / 100) * 25 + (stages / STAGES.length) * 75);
   const [shown, setShown] = useState(0);
   useEffect(() => {
     if (gone) return;
