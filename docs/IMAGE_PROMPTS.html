@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sai Geetha Ashram — Image Prompts</title>
+<style>
+  body{font:15px/1.6 system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#2b2a27;background:#f8f6f1}
+  h1{font-weight:500}h2{margin-top:48px;border-bottom:1px solid #ddd;padding-bottom:6px}
+  .slot{background:#fff;border:1px solid #e4e0d6;border-radius:6px;padding:18px 22px;margin:18px 0}
+  .slot h3{margin:0 0 6px}.meta{font:12px/1.5 ui-monospace,monospace;color:#6b675e}
+  pre{white-space:pre-wrap;background:#f3f0e8;padding:12px;border-radius:4px;font:13px/1.55 ui-monospace,monospace}
+  button{float:right;font-size:12px;cursor:pointer}
+  ul{padding-left:20px}
+</style>
+</head>
+<body>
+<h1>Image prompts</h1>
+<p>One card per image the site expects. Save each file at the exact path shown, then set <code>supplied: true</code> for that entry in <code>src/constants/images.ts</code>. Until then the slot shows a plain, neutral frame.</p>
+
+<h2>Rules for every AI image</h2>
+<ul>
+  <li><b>Nature leads, spirituality is the feeling.</b> Banyan and peepal, red earth, mist, soft Indian morning or dusk light. Yoga is never the look.</li>
+  <li><b>It must read as a photograph:</b> a real lens, natural grain, imperfect light. Avoid glossy "AI" lighting, god-rays on everything, symmetric staging, tropical stock plants (monstera, palm-leaf shadows) and window-blind shadows.</li>
+  <li><b>No text, logos, deities or recognisable faces</b> unless the card says otherwise. Never invent Ashram buildings: the six sacred places are recreated only from their real photos (see that section), and Sadguruji and the grounds need real photographs.</li>
+  <li>For transparent PNG/WebP files, generate the image on a plain background, then remove the background. Keep the edges soft, not cut out.</li>
+</ul>
+
+<h2>AI-generated images</h2>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>groveMorning (Ashram section)</h3>
+<div class="meta">public/images/nature/grove-morning.jpg · 2400×1600 · JPG · opaque</div>
+<pre>Documentary photograph of an old banyan grove in rural Andhra Pradesh just after sunrise. Aerial roots hang like curtains; red laterite earth path swept clean; low mist between trunks; warm, low-angle light catching the moisture. A single brass diya burning at the foot of a trunk, small in the frame. Muted greens, ochre earth, soft highlights. Shot on a 35mm lens at f/4, natural film grain, no people, no buildings, no text. Calm, still, devotional mood.
+
+Output: 2400×1600 px, aspect ratio 3:2, landscape (horizontal), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>natureBack (Nature section, back layer)</h3>
+<div class="meta">public/images/nature/canopy-light.jpg · 2400×3000 · JPG · opaque · portrait</div>
+<pre>Looking straight up into a dense peepal and banyan canopy, morning light filtering through layered leaves. Deep greens with soft, out-of-focus pale sky gaps; heart-shaped peepal leaves near the edges. Gentle haze. Photographic, 24mm lens, natural colour, slight vignette, no sun star, no lens flare, no birds, no text. Leave the centre third quieter (fewer details) so text can sit over it.
+
+Output: 2400×3000 px, aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>natureMist (Nature section, mid layer)</h3>
+<div class="meta">public/images/nature/mist-layer.webp · 2400×1400 · WebP · <b>transparent</b></div>
+<pre>A soft horizontal bank of morning mist drifting low, photographed against a plain black background so it can be extracted. Wispy, uneven density, thicker at the bottom and fading upward. Pure white to light grey, no colour cast, no hard edges.
+
+Output: 2400×1400 px, aspect ratio 12:7, landscape (horizontal), transparent background — generate the subject isolated on a plain background so it can be cut out cleanly to a PNG/WebP with alpha. Deliver as WebP/PNG with alpha.</pre>
+<p class="meta">After generating, use the brightness as alpha (screen-to-alpha), so the mist is white with soft transparency.</p></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>natureRoots (Nature section, side layer)</h3>
+<div class="meta">public/images/nature/aerial-roots.webp · 2000×3000 · WebP · <b>transparent</b> · portrait</div>
+<pre>Close photograph of hanging banyan aerial roots, a dense vertical cluster of thin, twisted roots with bark texture and a few thicker ropes, isolated on a plain light-grey studio background. Side lighting, earthy browns and greys, realistic detail, no leaves, no ground visible.
+
+Output: 2000×3000 px, aspect ratio 2:3, portrait (vertical), transparent background — generate the subject isolated on a plain background so it can be cut out cleanly to a PNG/WebP with alpha. Deliver as WebP/PNG with alpha.</pre>
+<p class="meta">Remove the background and feather the edges by 2–3 px.</p></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>natureLeaves (Nature section, front layer)</h3>
+<div class="meta">public/images/nature/peepal-branch.webp · 2400×1400 · WebP · <b>transparent</b></div>
+<pre>A single peepal (Ficus religiosa) branch with long-tipped heart-shaped leaves, entering the frame from the top-left corner, photographed against a plain white background. Natural backlight shows the leaf veins; a few leaves slightly out of focus for depth. Realistic botanical photograph, no flowers, no insects.
+
+Output: 2400×1400 px, aspect ratio 12:7, landscape (horizontal), transparent background — generate the subject isolated on a plain background so it can be cut out cleanly to a PNG/WebP with alpha. Deliver as WebP/PNG with alpha.</pre>
+<p class="meta">Remove the background. The branch is a foreground layer and gets blurred slightly in code.</p></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>barkHand (Nature section)</h3>
+<div class="meta">public/images/nature/hand-on-bark.jpg · 1600×2000 · JPG · opaque · portrait</div>
+<pre>Close-up photograph of a person's open palm resting gently on the bark of an ancient banyan trunk. Weathered bark texture, small moss patches, soft morning side light. Only the hand and wrist are visible, with a plain cotton sleeve in off-white. No jewellery or tattoos. 85mm lens, shallow depth of field, natural skin tones, quiet and reverent.
+
+Output: 1600×2000 px, aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>coconuts (Utsava section)</h3>
+<div class="meta">public/images/utsava/coconut-offering.jpg · 2000×2400 · JPG · opaque · portrait</div>
+<pre>Still-life photograph of freshly broken coconuts, halves showing white flesh,, mango leaves and a small heap of turmeric and kumkum on a worn brass plate, set on a stone floor beside a havan kund with low embers. Warm firelight from one side, deep shadows, smoke haze. Photographic, 50mm lens, rich but natural colour, no people, no text.
+
+Output: 2000×2400 px, aspect ratio 5:6, portrait (vertical), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>marigold (Utsava section)</h3>
+<div class="meta">public/images/utsava/marigold-strand.webp · 800×3000 · WebP · <b>transparent</b> · tall strip</div>
+<pre>A single long hanging garland of fresh orange and yellow marigolds strung with mango leaves, hanging straight down, photographed against a plain white background. Even soft light, realistic petals with slight imperfections.
+
+Output: 800×3000 px, aspect ratio 4:15, very tall vertical strip, transparent background — generate the subject isolated on a plain background so it can be cut out cleanly to a PNG/WebP with alpha. Deliver as WebP/PNG with alpha.</pre>
+<p class="meta">Remove the background. The garland must run the full height of the image.</p></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>dusk (Visit section)</h3>
+<div class="meta">public/images/nature/dusk-silhouette.jpg · 2400×1400 · JPG · opaque</div>
+<pre>Wide photograph of open countryside in coastal Andhra Pradesh at dusk: the silhouette of a large banyan tree against a soft apricot-to-lavender sky, paddy fields in the foreground, a faint path leading toward the tree. A few distant lamps glowing. Calm, inviting, quiet. 35mm lens, natural colour, low contrast, no people, no buildings in detail, no text. Leave the upper-left sky clean for the heading.
+
+Output: 2400×1400 px, aspect ratio 12:7, landscape (horizontal), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<h2>From the old website, recreated without text</h2>
+<p>These old-site images have a subject worth keeping, but they carry text, logos, circle insets or heavy filters. Attach the old file as an <b>image reference</b> for subject and composition only, then use the prompt. The result must have no text, logos, borders, circle insets or sepia filter. The originals are in <code>public/images/reference/</code> and must never be used on the site directly.</p>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>oldsite-lotus-drops (Nature texture)</h3>
+<div class="meta">Reference: public/images/reference/icon-2.jpg · save as public/images/nature/lotus-drops.jpg · 2400×1600 · JPG · opaque</div>
+<pre>Macro photograph of a broad lotus leaf seen from above, covered in clear water droplets of many sizes beading on its waxy surface, radial veins running out from the centre. Natural soft green, early morning overcast light, droplets reflecting the sky. 100mm macro lens, shallow depth of field toward the edges, real photographic texture. No circle inset, no border, no sepia, no text.
+
+Output: 2400×1600 px, aspect ratio 3:2, landscape (horizontal), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>oldsite-banyan-roots (Nature / Ashram)</h3>
+<div class="meta">Reference: the circle inset in public/images/reference/icon-2.jpg · save as public/images/nature/banyan-trunk.jpg · 1600×2000 · JPG · opaque · portrait</div>
+<pre>Photograph of a massive old banyan trunk wrapped in curtains of hanging aerial roots, dense green canopy above, soft morning light filtering in from the right. Natural, slightly muted colour. No HDR look, no oversaturation, no sun flare. 35mm lens, eye level, no people, no text.
+
+Output: 1600×2000 px, aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre>
+<p class="meta">The old inset is over-processed HDR. Keep the subject but make it look like a natural photograph.</p></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>oldsite-single-drop (Balance section)</h3>
+<div class="meta">Reference: public/images/reference/icon-3.jpg · save as public/images/nature/single-drop.jpg · 2000×1400 · JPG · opaque</div>
+<pre>Macro photograph of a single large water drop resting at the centre of a round nasturtium or lotus leaf, perfectly still, the leaf's fine veins visible around it. Soft green background of other leaves, out of focus. Quiet, balanced, meditative. 100mm macro, natural colour. No silhouette, no sun graphic, no circle inset, no text.
+
+Output: 2000×1400 px, aspect ratio 10:7, landscape (horizontal), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>oldsite-lotus-field (Nature / Places background)</h3>
+<div class="meta">Reference: public/images/reference/health-002-348x225-3.jpg · save as public/images/nature/lotus-leaves.jpg · 2400×1600 · JPG · opaque</div>
+<pre>Overhead photograph of many overlapping round lotus leaves on a dark pond, a few small water beads at their centres, deep shadows between the leaves. Natural deep green with soft highlights, calm morning light. No flowers, no logo, no circle, no sepia, no text.
+
+Output: 2400×1600 px, aspect ratio 3:2, landscape (horizontal), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>oldsite-bonfire (Fire section)</h3>
+<div class="meta">Reference: public/images/reference/yoga2-copy.jpg ("Rang Panchami" poster) · save as public/images/fire/night-fire.jpg · 2000×2400 · JPG · opaque · portrait</div>
+<pre>Photograph of a sacred bonfire of stacked logs at night in an open Ashram ground, ringed by rough stones, sparks rising into a dark blue sky, a full moon low on the right. Warm natural firelight on the earth, no coloured flames. 35mm lens, real night exposure with slight grain. No people, no text, no poster graphics.
+
+Output: 2000×2400 px, aspect ratio 5:6, portrait (vertical), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>oldsite-clay-pot (Utsava / Seva)</h3>
+<div class="meta">Reference: public/images/reference/newlife.jpg ("Chetna" poster) · save as public/images/utsava/clay-pot-offering.jpg · 2000×2400 · JPG · opaque · portrait</div>
+<pre>Still-life photograph of a carved terracotta pot overflowing with freshly cooked white rice (Pongal style), standing on a banana leaf with sugarcane stalks behind, a lit clay diya, a broken coconut, bananas and marigold flowers around it. Soft warm daylight, earthy backdrop. 50mm lens, natural colour, real food photography. No mandala pattern, no text, no logo.
+
+Output: 2000×2400 px, aspect ratio 5:6, portrait (vertical), opaque, full-frame photograph with no transparency. Deliver as high-quality JPG.</pre></div>
+
+<h3>Old-site images to clean up, not regenerate</h3>
+<ul>
+  <li><b>public/images/reference/1562739797guruji4-1148x456.jpg</b> is the portrait of Sadguruji. Do not AI-generate a real person. Ask the Ashram for the original, untexted photo. If that isn't available, retouch this one: remove the quote text and the "60" logo, then extend the background. Save it as <b>public/images/ashram/sadguruji-portrait.jpg</b> (1600×2000; recrop to portrait).</li>
+</ul>
+
+<h3>Old-site images to skip</h3>
+<ul>
+  <li><b>navaratri.jpg</b>: an AI-made deity illustration. We don't generate deities, so use a real photo of the Ashram's Navaratri puja instead.</li>
+  <li><b>zoom.jpg</b>: a satsang poster made from a collage of real people and a Sai Baba painting. Use real Ashram satsang photos instead.</li>
+  <li><b>ph-balance.jpg</b>: a cartoon yoga illustration, against the direction (yoga is not the look).</li>
+  <li><b>SGAlogo1.png</b> and <b>contribution.jpg</b>: a logo and a UI button, not photographs.</li>
+</ul>
+
+<h2>Sacred places, regenerated from the Ashram's own photos</h2>
+<p>The only photos of the six shrines online are tiny (370–660 px). Use ChatGPT (image generation) to rebuild each one at high quality <b>from its real photo</b>. For each card: <b>attach the reference image</b> listed, paste the prompt, then check the result against the reference. If an idol's face, ornaments or the building differ from the real shrine, regenerate; never ship an invented version. ChatGPT outputs at most about 1024×1536, so upscale the chosen image to the output size (for example with an upscaler) before saving.</p>
+<p class="meta">References are in docs/references/places/ (downloaded from saigeethaashram.org/about-us). Once saved, the cards pick the files up automatically. Ideally replace these later with real 4K photos from the Ashram.</p>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>saiDarbar: Sai Darbar (Sacred Places)</h3>
+<div class="meta">Attach: docs/references/places/sai-darbar-ref.jpg · save as public/images/ashram/places/sai-darbar.jpg · 2400×3000 · 4:5 portrait · JPG · opaque</div>
+<pre>Faithful recreation of the attached reference photo of a real shrine at Sai Geetha Ashram, Medchal (Hyderabad). Keep the real subject exactly as it is in the reference: the same idol or structure, its pose, proportions, colours, ornaments, materials and surroundings. Do not add, remove or redesign any deity, ornament, architecture or object. Only improve the photograph itself: sharper detail, clean natural light, true colour, a portrait 4:5 composition.
+
+Subject: the Sai Darbar sanctum, a 5½ ft white marble idol of Shirdi Sai Baba seated on a throne, framed by the ornate silver-white arch behind it, dressed in the robe and garlands shown in the reference, with the lamps and flower decorations around the altar. Eye-level view from the devotees' side, the idol centred and filling the upper two-thirds of the frame. Warm, soft temple light from the lamps, no harsh flash. 50mm lens, f/4, documentary temple photography, no people.
+
+Photographic and real: natural grain, true-to-life colour, no glossy AI look, no added halos or god-rays, no text, no logo, no border.
+
+Output: 2400×3000 px (4K-class), aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>abhaya: Abhaya Murthula Kshetra (Sacred Places)</h3>
+<div class="meta">Attach: docs/references/places/abhaya-murthula-kshetra-ref.jpg · save as public/images/ashram/places/abhaya-murthula-kshetra.jpg · 2400×3000 · 4:5 portrait · JPG · opaque</div>
+<pre>Faithful recreation of the attached reference photo of a real shrine at Sai Geetha Ashram, Medchal (Hyderabad). Keep the real subject exactly as it is in the reference: the same idol or structure, its pose, proportions, colours, ornaments, materials and surroundings. Do not add, remove or redesign any deity, ornament, architecture or object. Only improve the photograph itself: sharper detail, clean natural light, true colour, a portrait 4:5 composition.
+
+Subject: the shrine with three black stone idols side by side under one roof, Hanuman, Ganesha (centre) and Garuda, garlanded as in the reference, with the three framed paintings above them and the small lamp-fire on the floor in front. All three idols must stay fully in frame: compose a taller portrait view by including more of the floor with its lamps below and the paintings above. Calm, even devotional light, 35mm lens, no people.
+
+Photographic and real: natural grain, true-to-life colour, no glossy AI look, no added halos or god-rays, no text, no logo, no border.
+
+Output: 2400×3000 px (4K-class), aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>garuda: Garuda Kshetra (Sacred Places)</h3>
+<div class="meta">Attach: docs/references/places/garuda-kshetra-ref.png · save as public/images/ashram/places/garuda-kshetra.jpg · 2400×3000 · 4:5 portrait · JPG · opaque</div>
+<pre>Faithful recreation of the attached reference photo of a real shrine at Sai Geetha Ashram, Medchal (Hyderabad). Keep the real subject exactly as it is in the reference: the same idol or structure, its pose, proportions, colours, ornaments, materials and surroundings. Do not add, remove or redesign any deity, ornament, architecture or object. Only improve the photograph itself: sharper detail, clean natural light, true colour, a portrait 4:5 composition.
+
+Subject: the tall black stone statue of Garuda standing with palms joined in namaskar, outspread wings behind the shoulders, the red-and-white tilak and garland as in the reference, standing in an open-air courtyard of the Ashram with trees and dappled daylight behind. Remove the beige vignette / faded border of the reference: show the full natural scene. Low three-quarter angle looking slightly up, statue centred. 35mm lens, natural daylight, no people.
+
+Photographic and real: natural grain, true-to-life colour, no glossy AI look, no added halos or god-rays, no text, no logo, no border.
+
+Output: 2400×3000 px (4K-class), aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>navagrahaKund: Navagraha Shanti Kund (Sacred Places)</h3>
+<div class="meta">Attach: docs/references/places/navagraha-shanti-kund-ref.png · save as public/images/ashram/places/navagraha-shanti-kund.jpg · 2400×3000 · 4:5 portrait · JPG · opaque</div>
+<pre>Faithful recreation of the attached reference photo of a real shrine at Sai Geetha Ashram, Medchal (Hyderabad). Keep the real subject exactly as it is in the reference: the same idol or structure, its pose, proportions, colours, ornaments, materials and surroundings. Do not add, remove or redesign any deity, ornament, architecture or object. Only improve the photograph itself: sharper detail, clean natural light, true colour, a portrait 4:5 composition.
+
+Subject: the Vasishta Navagraha Shanti Kund, a perpetual sacred fire (dhuni) burning in a low white platform under an open stone-pillared pavilion with a white flat roof, surrounded by a black metal railing with brass finials, a black wrought-iron canopy over the fire, and large shade trees around, exactly as in the reference. Frame vertically: pavilion roof at the top, the small living flame at the centre, the railing in the foreground. Soft morning daylight, 28mm lens, no people.
+
+Photographic and real: natural grain, true-to-life colour, no glossy AI look, no added halos or god-rays, no text, no logo, no border.
+
+Output: 2400×3000 px (4K-class), aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>divineClock: The Divine Clock (Sacred Places)</h3>
+<div class="meta">Attach: docs/references/places/divine-clock-ref.jpg · save as public/images/ashram/places/divine-clock.jpg · 2400×3000 · 4:5 portrait · JPG · opaque</div>
+<pre>Faithful recreation of the attached reference photo of a real shrine at Sai Geetha Ashram, Medchal (Hyderabad). Keep the real subject exactly as it is in the reference: the same idol or structure, its pose, proportions, colours, ornaments, materials and surroundings. Do not add, remove or redesign any deity, ornament, architecture or object. Only improve the photograph itself: sharper detail, clean natural light, true colour, a portrait 4:5 composition.
+
+Subject: the Divine Clock's bell-ringer: the large painted statue of a man (Bojja Raja) in a light cap with a moustache and a black cord across his bare chest, raising a wooden mallet to strike the huge bronze bell beside him, as in the reference, high above the treetops. Frame vertically so BOTH the bell and the figure's face and mallet are in view (step back / looking up from below), with the sky and the tops of trees at the bottom. Bright clear daylight, 35mm lens, no other people.
+
+Photographic and real: natural grain, true-to-life colour, no glossy AI look, no added halos or god-rays, no text, no logo, no border.
+
+Output: 2400×3000 px (4K-class), aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>drishtiKund: Drishti Kund (Sacred Places)</h3>
+<div class="meta">Attach: docs/references/places/drishti-kund-ref.jpg · save as public/images/ashram/places/drishti-kund.jpg · 2400×3000 · 4:5 portrait · JPG · opaque</div>
+<pre>Faithful recreation of the attached reference photo of a real shrine at Sai Geetha Ashram, Medchal (Hyderabad). Keep the real subject exactly as it is in the reference: the same idol or structure, its pose, proportions, colours, ornaments, materials and surroundings. Do not add, remove or redesign any deity, ornament, architecture or object. Only improve the photograph itself: sharper detail, clean natural light, true colour, a portrait 4:5 composition.
+
+Subject: the Drishti Kund, a square sacred fire pit with a raised, white-edged stepped rim, holding a strong orange fire of stacked wood, with the red-and-gold decorated floor around it as in the reference. Slight high angle, the fire centred with flames rising into the upper frame, embers and soft smoke. Warm firelight with natural shadows, 35mm lens, no people.
+
+Photographic and real: natural grain, true-to-life colour, no glossy AI look, no added halos or god-rays, no text, no logo, no border.
+
+Output: 2400×3000 px (4K-class), aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<h2>Gatherings: one image per event (replaces the old posters)</h2>
+<p>The old site used text-heavy posters. These are calm photographs, one per gathering, shown as a small 4:5 card beside the event details. All text (dates, names) stays in the site itself, never in the image. Save into public/images/events/ and set <code>supplied: true</code> for that slot in src/constants/images.ts.</p>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>evSatsang: Zoom Satsang (Gatherings)</h3>
+<div class="meta">Save as public/images/events/zoom-satsang.jpg · 1600×2000 · 4:5 portrait · JPG · opaque</div>
+<pre>A quiet evening satsang at an Indian ashram: a small framed picture of Shirdi Sai Baba on a low wooden altar with marigold garland, a single brass diya burning in front, a few devotees seen softly from behind sitting cross-legged on mats, hands folded, out of focus. Intimate, devotional, close framing on the lamp and the picture. 50mm lens, f/2, warm lamplight.
+
+Photographic and real: natural grain, true-to-life colour, warm low-key light that sits well on a dark ember-brown page, no glossy AI look, no text, no lettering, no logo, no poster layout, no border.
+
+Output: 1600×2000 px, aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>evSdny: Sarva Dosha Nivarana Maha Yajna (Gatherings)</h3>
+<div class="meta">Save as public/images/events/sdny-coconuts.jpg · 1600×2000 · 4:5 portrait · JPG · opaque</div>
+<pre>Close-up of whole coconuts freshly broken open on a stone slab, white flesh and splashes of coconut water catching the light, kumkuma and turmeric smeared on the shells, a havan fire glowing out of focus behind with smoke rising. Dusk, warm firelight. 50mm lens, f/2.8, documentary ritual photography, no faces.
+
+Photographic and real: natural grain, true-to-life colour, warm low-key light that sits well on a dark ember-brown page, no glossy AI look, no text, no lettering, no logo, no poster layout, no border.
+
+Output: 1600×2000 px, aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>evNavaratri: Navaratri · Shakti Homam (Gatherings)</h3>
+<div class="meta">Save as public/images/events/navaratri.jpg · 1600×2000 · 4:5 portrait · JPG · opaque</div>
+<pre>A devotional still life for Navaratri: a brass plate heaped with kumkuma powder and red hibiscus and rose petals, nine small clay diyas lit in a curve around it, a red silk cloth with gold border, the edge of a Sri Chakra yantra in brass, a small ash-gourd (kushmanda) beside. Rich reds and gold against deep shadow. Top-down three-quarter angle, 50mm, f/4. No deity figure.
+
+Photographic and real: natural grain, true-to-life colour, warm low-key light that sits well on a dark ember-brown page, no glossy AI look, no text, no lettering, no logo, no poster layout, no border.
+
+Output: 1600×2000 px, aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>evDhwani: Dhwani (for children) (Gatherings)</h3>
+<div class="meta">Save as public/images/events/dhwani.jpg · 1600×2000 · 4:5 portrait · JPG · opaque</div>
+<pre>For a children's Saraswathi Puja day: a wooden veena resting on yellow cloth, small brass bells, a slate with chalk, yellow marigolds and mustard flowers, a child's small hands reaching in to place a flower, face not shown. Soft bright morning light, joyful and gentle. 50mm, f/2.8.
+
+Photographic and real: natural grain, true-to-life colour, warm low-key light that sits well on a dark ember-brown page, no glossy AI look, no text, no lettering, no logo, no poster layout, no border.
+
+Output: 1600×2000 px, aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>evChetna: Chetna (culinary quest) (Gatherings)</h3>
+<div class="meta">Save as public/images/events/chetna.jpg · 1600×2000 · 4:5 portrait · JPG · opaque</div>
+<pre>An ancestral kitchen at an ashram: a terracotta clay pot of rice boiling over a wood fire on a mud stove, steam rising, banana leaves, fresh turmeric, coconut halves and a small brass diya beside, hands stirring with a wooden ladle, face not shown. Warm, earthy, golden firelight. 35mm, f/2.8.
+
+Photographic and real: natural grain, true-to-life colour, warm low-key light that sits well on a dark ember-brown page, no glossy AI look, no text, no lettering, no logo, no poster layout, no border.
+
+Output: 1600×2000 px, aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<div class="slot"><button onclick="copy(this)">Copy</button><h3>evPhBalance: pH Hormone Balance (The Curing Tree) (Gatherings)</h3>
+<div class="meta">Save as public/images/events/ph-balance.jpg · 1600×2000 · 4:5 portrait · JPG · opaque</div>
+<pre>A person in plain cotton clothes in a calm standing stretch on a mat under large trees at sunrise, seen from the side and slightly behind, small in the frame, with green leaves, a copper water pot and fresh fruit on a cloth in the foreground. Fresh, healthy, natural; soft golden backlight and mist. 85mm, f/2.8. Not a fitness-studio look.
+
+Photographic and real: natural grain, true-to-life colour, warm low-key light that sits well on a dark ember-brown page, no glossy AI look, no text, no lettering, no logo, no poster layout, no border.
+
+Output: 1600×2000 px, aspect ratio 4:5, portrait (vertical), opaque, full-frame photograph with no transparency, no text, no watermark. Deliver as high-quality JPG.</pre></div>
+
+<h2>Real Ashram photographs needed (do not generate)</h2>
+<p>These show a real person or the real grounds, so they must be photographs from the Ashram.</p>
+<ul>
+  <li><b>masterPortrait</b> → public/images/ashram/sadguruji-portrait.jpg · 1600×2000 · an authorised portrait of Sadguruji (currently served from skvna.org, 500×500)</li>
+  <li><b>ashramGate</b> → public/images/ashram/ashram-grounds.jpg · 2400×1600 landscape · the Ashram grounds</li>
+</ul>
+<p class="meta">Check the exact paths in src/constants/images.ts if any are renamed.</p>
+
+<script>
+function copy(b){navigator.clipboard.writeText(b.parentElement.querySelector('pre').innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}
+</script>
+</body>
+</html>

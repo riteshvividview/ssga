@@ -1,0 +1,61 @@
+/**
+ * Every image slot on the site. `supplied: false` renders an atmospheric placeholder
+ * (in dev it also shows the expected filename). When you drop a file into
+ * /public/images/..., flip `supplied` to true. Prompts live in docs/IMAGE_PROMPTS.html.
+ */
+export type ImageSlot = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  transparent: boolean;
+  /** "ai" = generate from prompt; "ashram" = must be a real photograph from the Ashram */
+  source: "ai" | "ashram";
+  supplied: boolean;
+};
+
+export const IMAGES = {
+  // ── II · The Ashram
+  masterPortrait: { src: "https://www.skvna.org/assets/site/images/1655914946.png", alt: "H.H. Sadguru Sri Sri Sri Sai Kumarji", width: 500, height: 500, transparent: false, source: "ashram", supplied: true },
+  groveMorning: { src: "/images/nature/grove-morning.jpg", alt: "Morning light falling through an old sacred grove", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
+  ashramGate: { src: "/images/ashram/ashram-grounds.jpg", alt: "The grounds of Sai Geetha Ashram", width: 2400, height: 1600, transparent: false, source: "ashram", supplied: false },
+
+  // ── III · Sync with Nature (deep parallax stack, back → front)
+  natureBack: { src: "/images/nature/canopy-light.jpg", alt: "Sunlight through a banyan canopy", width: 1672, height: 941, transparent: false, source: "ai", supplied: true },
+  natureMist: { src: "/images/nature/mist-layer.webp", alt: "", width: 2172, height: 724, transparent: true, source: "ai", supplied: true },
+  natureRoots: { src: "/images/nature/aerial-roots.webp", alt: "", width: 1024, height: 1535, transparent: true, source: "ai", supplied: true },
+  natureLeaves: { src: "/images/nature/peepal-branch.webp", alt: "", width: 1536, height: 1024, transparent: true, source: "ai", supplied: true },
+  barkHand: { src: "/images/nature/hand-on-bark.jpg", alt: "A hand resting on the bark of an old tree", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
+
+  // ── V · Sacred Places (real photographs only)
+  saiDarbar: { src: "/images/ashram/places/sai-darbar-hq.jpg", alt: "Sai Darbar", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
+  abhaya: { src: "/images/ashram/places/abhaya-murthula-kshetra-hq.jpg", alt: "Abhaya Murthula Kshetra", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
+  garuda: { src: "/images/ashram/places/garuda-kshetra-hq.jpg", alt: "Garuda Kshetra", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
+  navagrahaKund: { src: "/images/ashram/places/navagraha-shanti-kund-hq.jpg", alt: "Vasishta Navagraha Shanti Kund", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
+  divineClock: { src: "/images/ashram/places/divine-clock-hq.jpg", alt: "The Divine Clock", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
+  drishtiKund: { src: "/images/ashram/places/drishti-kund-hq.jpg", alt: "Drishti Kund", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
+
+  // ── VII · Utsava
+  coconuts: { src: "/images/utsava/coconut-offering.jpg", alt: "Broken coconuts offered at a ritual", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
+  marigold: { src: "/images/utsava/marigold-strand.webp", alt: "", width: 1024, height: 1535, transparent: true, source: "ai", supplied: true },
+
+  // ── VIII · Visit
+  dusk: { src: "/images/nature/dusk-silhouette.jpg", alt: "Trees in silhouette at dusk", width: 1672, height: 941, transparent: false, source: "ai", supplied: true },
+
+  // Recreated (text-free) from old-site subjects; see docs/IMAGE_PROMPTS.html.
+  lotusDrops: { src: "/images/nature/lotus-drops.jpg", alt: "Water drops beading on a lotus leaf", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
+  banyanTrunk: { src: "/images/nature/banyan-trunk.jpg", alt: "An old banyan trunk wrapped in hanging roots", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  singleDrop: { src: "/images/nature/single-drop.jpg", alt: "A single drop of water resting on a leaf", width: 1499, height: 1049, transparent: false, source: "ai", supplied: true },
+  lotusLeaves: { src: "/images/nature/lotus-leaves.jpg", alt: "Lotus leaves floating on a dark pond", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
+  nightFire: { src: "/images/fire/night-fire.jpg", alt: "A sacred fire burning at night under the moon", width: 1145, height: 1374, transparent: false, source: "ai", supplied: true },
+  clayPot: { src: "/images/utsava/clay-pot-offering.jpg", alt: "A clay pot of fresh rice offered with a diya and coconut", width: 1145, height: 1374, transparent: false, source: "ai", supplied: true },
+  // ── VI · Gatherings (one poster image per event, no text; prompts in docs/IMAGE_PROMPTS.html)
+  evSatsang: { src: "/images/events/zoom-satsang.jpg", alt: "Devotees joined in satsang before a lit lamp and Sai Baba's picture", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  evSdny: { src: "/images/events/sdny-coconuts.jpg", alt: "Coconuts broken open on stone beside a sacred fire", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  evNavaratri: { src: "/images/events/navaratri.jpg", alt: "Kumkuma, red flowers and nine small lamps before the Devi", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  evDhwani: { src: "/images/events/dhwani.jpg", alt: "A veena, bells and a child's hands among yellow flowers for Saraswathi Puja", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  evChetna: { src: "/images/events/chetna.jpg", alt: "A clay pot of rice cooking over a wood fire with banana leaves", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  evPhBalance: { src: "/images/events/ph-balance.jpg", alt: "A person stretching on a mat under trees at sunrise", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+} satisfies Record<string, ImageSlot>;
+
+export type ImageKey = keyof typeof IMAGES;

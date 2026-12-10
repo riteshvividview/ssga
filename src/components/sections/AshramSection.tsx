@@ -1,0 +1,77 @@
+"use client";
+
+import { useRef } from "react";
+import { Eyebrow, Sanskrit } from "@/components/ui/Type";
+import { Plate } from "@/components/ui/Plate";
+import { useParallax } from "@/animations/scroll/useChapter";
+import { useReveal } from "@/animations/gsap/useReveal";
+
+const TIMELINE = [
+  ["1950s", "As a boy of twelve, Sadguruji lives in the forests of Kerala among the trees."],
+  ["1973", "Dr. Sai Kumar Vyadhi Nivarana Ashram is founded at Padmarao Nagar, Secunderabad."],
+  ["1987", "Sai Geetha Ashram is founded near Medchal. Over 500 sacred trees are planted."],
+  ["1991", "The Navagraha Shanti Kund is kindled with sunlight. It has burned ever since."],
+  ["2010", "Ma Srikeerthi is anointed Uttaradhikari, spiritual successor."],
+] as const;
+
+/** II · The Ashram: editorial, ivory, with layered parallax plates. */
+export function AshramSection() {
+  const ref = useRef<HTMLElement>(null);
+  useParallax(ref);
+  useReveal(ref);
+
+  return (
+    <section
+      ref={ref}
+      id="ashram"
+      data-tone="#F8F6F1"
+      data-tone-early
+      aria-label="The Ashram"
+      className="relative overflow-hidden px-[var(--space-gutter)] py-[var(--space-section)] text-ink"
+    >
+      <Sanskrit className="right-[-2rem] top-24 text-[12rem] text-earth/10 md:text-[20rem]">आश्रम</Sanskrit>
+
+      <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-12">
+        <div className="md:col-span-6 md:col-start-1">
+          <div data-reveal>
+            <Eyebrow className="text-earth">II · The Ashram</Eyebrow>
+          </div>
+          <h2 data-reveal className="mt-6 font-display text-[length:var(--text-h1)] font-light leading-[1.02]">
+            A forest, planted as <em className="text-earth">a prayer.</em>
+          </h2>
+          <p data-reveal className="mt-8 max-w-[var(--measure)] text-[length:var(--text-lead)] leading-relaxed text-ink/75">
+            Sai Geetha Ashram was founded in 1987 by H.H. Sadguru Sri Sri Sri Sai Kumarji, to help
+            people through the cosmic divine trees and to revive our respect for Mother Nature.
+          </p>
+          <p data-reveal className="mt-5 max-w-[var(--measure)] leading-relaxed text-ink/65">
+            His teaching is one of oneness: the same air, water, fire, ether and earth hold every
+            faith. Here, devotion takes the shape of a grove.
+          </p>
+        </div>
+
+        {/* Deep parallax composition: three plates at different depths */}
+        <div className="relative h-[80svh] md:col-span-6 md:col-start-7">
+          <div data-speed="-8" className="absolute right-0 top-0 h-[70%] w-[78%]">
+            <Plate name="groveMorning" className="h-full w-full rounded-sm" sizes="40vw" />
+          </div>
+          <div data-speed="14" className="absolute bottom-0 left-0 z-10 h-[58%] w-[52%] shadow-[0_40px_80px_-30px_rgba(28,26,22,0.45)]">
+            <Plate name="masterPortrait" className="h-full w-full rounded-sm" sizes="30vw" position="center 20%" />
+          </div>
+          <div data-speed="26" className="absolute bottom-[18%] right-[6%] z-20 max-w-[15rem] border-l border-earth/40 bg-ivory/80 py-3 pl-5 pr-3 backdrop-blur-sm">
+            <p className="font-display text-xl italic leading-snug text-ink">&ldquo;The Tree Master&rdquo;</p>
+            <p className="mt-1 text-xs text-ink/60">The story of Sadguruji&apos;s forest years</p>
+          </div>
+        </div>
+      </div>
+
+      <ol className="mx-auto mt-[var(--space-section)] grid max-w-7xl gap-10 border-t border-earth/25 pt-12 md:grid-cols-5">
+        {TIMELINE.map(([year, text]) => (
+          <li data-reveal key={year}>
+            <span className="font-display text-4xl font-light text-earth">{year}</span>
+            <p className="mt-3 text-sm leading-relaxed text-ink/70">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

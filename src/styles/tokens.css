@@ -1,0 +1,41 @@
+/*
+ * Sai Geetha Ashram — design tokens (single source of truth).
+ * Documented in docs/DESIGN_SYSTEM.md. Mirror JS-side values in src/constants/theme.ts.
+ */
+:root {
+  /* Core palette */
+  --color-forest: #183d2b;
+  --color-forest-deep: #0f2a1d;
+  --color-forest-soft: #2a5a41;
+  --color-gold: #c49a52;
+  --color-gold-soft: #eddcbd;
+  --color-ivory: #f2ebdd;
+  --color-ivory-deep: #e6dcc8;
+  --color-earth: #73513a;
+  --color-earth-deep: #4e3627;
+  --color-ink: #1c1a16;
+
+  /* Hairlines */
+  --line-gold: color-mix(in oklab, var(--color-gold) 40%, transparent);
+  --line-ink: color-mix(in oklab, var(--color-ink) 12%, transparent);
+
+  /* Type scale (fluid) */
+  --text-hero: clamp(2.3rem, 1.5rem + 2.5vw, 4rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --text-h2: clamp(1.7rem, 1.3rem + 1.6vw, 2.9rem);
+  --text-h3: clamp(1.4rem, 1.15rem + 0.9vw, 2rem);
+  --text-lead: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  --text-body: 1rem;
+  --text-small: 0.8125rem;
+
+  /* Spacing rhythm */
+  --space-section: clamp(6rem, 4rem + 8vw, 12rem);
+  --space-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --measure: 62ch;
+
+  /* Motion */
+  --ease-sacred: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-breath: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-slow: 1.4s;
+  --duration-base: 0.8s;
+}
