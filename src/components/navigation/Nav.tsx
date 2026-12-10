@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLenis } from "@/animations/scroll/SmoothScroll";
 
 const LINKS = [
@@ -20,9 +21,15 @@ export function Nav() {
   };
 
   return (
+    <>
+    {/* the emblem sits outside the blended header so its colours are never inverted */}
+    <div className="pointer-events-none fixed left-[var(--space-gutter)] top-6 z-40 flex h-9 items-center">
+      <Image src="/images/brand-emblem.png" alt="" width={72} height={74} priority className="size-9 rounded-full" />
+    </div>
     <header className="fixed inset-x-0 top-0 z-40 mix-blend-difference">
       <nav className="flex items-center justify-between px-[var(--space-gutter)] py-6 text-[#F2EBDD]">
-        <a href="#welcome" onClick={(e) => go(e, "#welcome")} className="font-label text-sm tracking-[0.28em]">
+        <a href="#welcome" onClick={(e) => go(e, "#welcome")} className="flex items-center gap-3 font-label text-sm tracking-[0.28em]">
+          <span aria-hidden className="size-9" />
           SAI GEETHA ASHRAM
         </a>
         <ul className="hidden gap-8 md:flex">
@@ -39,5 +46,6 @@ export function Nav() {
         </a>
       </nav>
     </header>
+    </>
   );
 }

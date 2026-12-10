@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons";
 import { faFacebookF, faInstagram, faYoutube } from "@fortawesome/free-brands-svg-icons";
@@ -96,7 +97,10 @@ export function VisitSection() {
 
       <footer className="border-t border-gold/15 px-[var(--space-gutter)] py-8 text-xs text-ivory/45">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4">
-          <span>© {SITE.name}</span>
+          <span className="flex items-center gap-3">
+            <Image src="/images/brand-emblem.png" alt="Sai Geetha Ashram emblem" width={72} height={74} className="size-8 rounded-full" />
+            © {SITE.name}
+          </span>
           <span>3D models from Sketchfab (CC BY 4.0) · Dawn HDRI by Greg Zaal, Poly Haven (CC0). Full credits in the repository.</span>
         </div>
       </footer>

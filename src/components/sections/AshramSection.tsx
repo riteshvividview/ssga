@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
 import { Eyebrow, Sanskrit } from "@/components/ui/Type";
 import { Plate } from "@/components/ui/Plate";
 import { useParallax } from "@/animations/scroll/useChapter";
@@ -20,6 +21,26 @@ export function AshramSection() {
   useParallax(ref);
   useReveal(ref);
 
+  // As the page colour turns green for Nature (BackgroundFlow: Nature's top travels from
+  // 85% to 15% of the viewport), the ink and earth text lighten to ivory and soft gold.
+  useGSAP(() => {
+    const el = ref.current;
+    const nature = document.getElementById("nature");
+    if (!el || !nature) return;
+    const mix = gsap.utils.interpolate;
+    const paint = () => {
+      const vh = window.innerHeight;
+      const bg = gsap.utils.clamp(0, 1, (vh * 0.85 - nature.getBoundingClientRect().top) / (vh * 0.7));
+      // switch quickly around the middle, so the text is never mid-grey on mid-green for long
+      const p = gsap.utils.clamp(0, 1, (bg - 0.3) / 0.25);
+      el.style.setProperty("--color-ink", mix("#1c1a16", "#f2ebdd", p));
+      el.style.setProperty("--color-earth", mix("#73513a", "#eddcbd", p));
+    };
+    paint();
+    const st = ScrollTrigger.create({ start: 0, end: "max", onUpdate: paint, onRefresh: paint });
+    return () => st.kill();
+  });
+
   return (
     <section
       ref={ref}
@@ -27,7 +48,7 @@ export function AshramSection() {
       data-tone="#F8F6F1"
       data-tone-early
       aria-label="The Ashram"
-      className="relative overflow-hidden px-[var(--space-gutter)] py-[var(--space-section)] text-ink"
+      className="relative overflow-hidden px-[var(--space-gutter)] pt-[var(--space-section)] pb-12 text-ink"
     >
       <Sanskrit className="right-[-2rem] top-24 text-[12rem] text-earth/10 md:text-[20rem]">आश्रम</Sanskrit>
 
@@ -57,14 +78,14 @@ export function AshramSection() {
           <div data-speed="14" className="absolute bottom-0 left-0 z-10 h-[58%] w-[52%] shadow-[0_40px_80px_-30px_rgba(28,26,22,0.45)]">
             <Plate name="masterPortrait" className="h-full w-full rounded-sm" sizes="30vw" position="center 20%" />
           </div>
-          <div data-speed="26" className="absolute bottom-[18%] right-[6%] z-20 max-w-[15rem] border-l border-earth/40 bg-ivory/80 py-3 pl-5 pr-3 backdrop-blur-sm">
+          <div data-speed="26" className="absolute bottom-[18%] right-[6%] z-20 max-w-[15rem] border-l border-earth/40 bg-ivory/80 [--color-ink:#1c1a16] [--color-earth:#73513a] py-3 pl-5 pr-3 backdrop-blur-sm">
             <p className="font-display text-xl italic leading-snug text-ink">&ldquo;The Tree Master&rdquo;</p>
             <p className="mt-1 text-xs text-ink/60">The story of Sadguruji&apos;s forest years</p>
           </div>
         </div>
       </div>
 
-      <ol className="mx-auto mt-[var(--space-section)] grid max-w-7xl gap-10 border-t border-earth/25 pt-12 md:grid-cols-5">
+      <ol className="mx-auto mt-14 grid max-w-7xl gap-10 border-t border-earth/25 pt-10 md:grid-cols-5">
         {TIMELINE.map(([year, text]) => (
           <li data-reveal key={year}>
             <span className="font-display text-4xl font-light text-earth">{year}</span>
