@@ -16,6 +16,8 @@ export const journey = {
   /** Events section: flame flare 0..1 (decays in the scene) and the diya's screen anchor */
   flare: 0,
   eventAnchor: { x: 0, y: 0, r: 0, ok: false },
+  /** performance.now() when the page loader finished revealing the site (null before) */
+  revealedAt: null as number | null,
   chakraScreen: Array.from({ length: 7 }, () => ({ x: 0, y: 0, ok: false })),
 };
 

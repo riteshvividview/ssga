@@ -406,6 +406,8 @@ export function HeroScene({ progress }: { progress: Progress }) {
   const cover = useMemo(() => ({ value: 0 }), []);
   useScrollCamera(progress, KEYS, {
     parallax: 0.3,
+    // opening: the hall eases in from a little higher and further back, slightly wider
+    intro: { offset: [0.6, 0.9, 2.4], look: [0, 0.4, 0], fov: 6, duration: 3.2 },
     onFrame: (t) => {
       const x = Math.min(Math.max((t - 0.7) / 0.28, 0), 1);
       cover.value = x * x * (3 - 2 * x);

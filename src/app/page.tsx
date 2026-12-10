@@ -1,5 +1,6 @@
 import { preload } from "react-dom";
 import { BackgroundFlow } from "@/components/layout/BackgroundFlow";
+import { TextMotion } from "@/components/layout/TextMotion";
 import { PageLoader } from "@/components/layout/PageLoader";
 import { Nav } from "@/components/navigation/Nav";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -35,6 +36,7 @@ export default function Home() {
   return (
     <>
       <PageLoader />
+      <TextMotion />
       <BackgroundFlow />
       <Nav />
       <main>

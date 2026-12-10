@@ -49,7 +49,13 @@ export function sampleKeys(keys: Key[], t: number, pos: Vector3, look: Vector3) 
 export function useScrollCamera(
   progress: Progress,
   keys: Key[],
-  opts: { parallax?: number; onFrame?: (t: number, time: number, dt: number) => void } = {},
+  opts: {
+    parallax?: number;
+    onFrame?: (t: number, time: number, dt: number) => void;
+    /** Opening move after the page reveal: the camera starts offset by this much (and with
+     *  a wider fov) and glides into its first key over `duration` seconds. */
+    intro?: { offset: [number, number, number]; look?: [number, number, number]; fov?: number; duration: number };
+  } = {},
 ) {
   const state = useRef({ t: progress.value }).current;
   useFrame(({ camera, clock }, dt) => {
@@ -57,7 +63,24 @@ export function useScrollCamera(
     const k = 1 - Math.exp(-Math.min(dt, 0.05) * 2.6);
     state.t += (progress.value - state.t) * k;
     journey.pointerSmooth.lerp(journey.pointer, 1 - Math.exp(-dt * 3));
-    const fov = sampleKeys(keys, state.t, _p, _l);
+    let fov = sampleKeys(keys, state.t, _p, _l);
+    if (opts.intro) {
+      // 1 until the reveal, then eases to 0 (ease-out cubic)
+      const since = journey.revealedAt === null ? 0 : (performance.now() - journey.revealedAt) / 1000;
+      const k = Math.min(since / opts.intro.duration, 1);
+      const w = journey.revealedAt === null ? 1 : Math.pow(1 - k, 3);
+      if (w > 0) {
+        _p.x += opts.intro.offset[0] * w;
+        _p.y += opts.intro.offset[1] * w;
+        _p.z += opts.intro.offset[2] * w;
+        if (opts.intro.look) {
+          _l.x += opts.intro.look[0] * w;
+          _l.y += opts.intro.look[1] * w;
+          _l.z += opts.intro.look[2] * w;
+        }
+        fov += (opts.intro.fov ?? 0) * w;
+      }
+    }
     const par = opts.parallax ?? 0.2;
     _p.x += journey.pointerSmooth.x * par;
     _p.y += journey.pointerSmooth.y * par * 0.5;

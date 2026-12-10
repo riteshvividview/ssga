@@ -56,6 +56,13 @@ body {
   overflow-x: clip;
 }
 
+/* the hero text waits for the loader's reveal, then GSAP brings it in (TextMotion) */
+html:not(.revealed) #welcome h1,
+html:not(.revealed) #welcome h1 ~ p,
+html:not(.revealed) #welcome [data-intro] > * {
+  visibility: hidden;
+}
+
 h1,
 h2,
 h3 {
