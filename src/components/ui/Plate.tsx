@@ -27,7 +27,7 @@ export function Plate({
   if (img.supplied) {
     return (
       <div className={cn("relative overflow-hidden", className)}>
-        <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority}
+        <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} loading={priority ? undefined : "eager"}
           className={(fit ?? (img.transparent ? "contain" : "cover")) === "contain" ? "object-contain" : "object-cover"}
           style={position ? { objectPosition: position } : undefined}
         />

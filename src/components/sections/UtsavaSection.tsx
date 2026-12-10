@@ -56,7 +56,7 @@ function UtsavaOverlay() {
 
       <div data-sdny className="absolute left-0 top-[16svh] max-w-md">
         <div className="invisible"><Eyebrow className="text-gold-soft">Sarva Dosha Nivarana Maha Yajna</Eyebrow></div>
-        <p className="invisible mt-4 font-display text-[length:var(--text-h2)] font-light leading-tight text-ivory">
+        <p className="invisible mt-4 font-display text-2xl font-light leading-tight md:text-3xl text-ivory">
           Sunday, 27 December 2026 <span className="text-gold-soft">· 3 PM</span>
         </p>
         <p className="invisible mt-4 text-ivory/75">
