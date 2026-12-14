@@ -11,3 +11,7 @@ All from Sketchfab under CC Attribution 4.0. The credit line is in the page foot
 | `images/our-master/grove-atlas.webp` | Chinese Banyan, and [Big banyan tree](https://sketchfab.com/3d-models/730023dc312a45668e0734bf6c66c265) | Valery.Li, iGauravRajput | Rendered to four images in Blender |
 
 `models/trees/revival-leaves.bin` is our own data: the twig positions on the dry tree where leaves and fruit grow.
+
+## About us page
+
+`images/about-us/crowns*.webp` are our own Blender renders (from above, lit from four sides, and from the side) of: Poly Haven `jacaranda_tree`, `tree_small_02`, `island_tree_01`, `island_tree_02` (all CC0), and `forest-banyan.glb` (credited above) and `bodhi-tree.glb` from this repository. `ground.webp` is made from Poly Haven `aerial_sand` and `aerial_grass_rock` (CC0).

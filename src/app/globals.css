@@ -141,6 +141,12 @@ html:not(.revealed) #threshold [data-sub] {
   visibility: hidden;
 }
 
+/* About us */
+html:not(.revealed) #about h1,
+html:not(.revealed) #about [data-intro-text] {
+  visibility: hidden;
+}
+
 /* Our Master: the opening title waits for the loader too */
 html:not(.revealed) [data-master-intro] > * {
   visibility: hidden;

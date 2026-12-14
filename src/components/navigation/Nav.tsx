@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useLenis } from "@/animations/scroll/SmoothScroll";
 
 const LINKS = [
+  ["About us", "/about-us"],
   ["Our Master", "/our-master"],
   ["Uttaradhikari", "/uttaradhikari"],
   ["The Ashram", "#ashram"],
