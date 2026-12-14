@@ -14,7 +14,7 @@ const DPR_BY_TIER = { low: [1, 1.25], mid: [1, 1.5], high: [1, 2] } as const;
  * Shared Canvas: transparent (the page colour shows through), filmic tone mapping,
  * tiered DPR, adaptive quality. Client-only — mount through <Stage>.
  */
-export default function SceneCanvas({ children, ...props }: SceneCanvasProps) {
+export default function SceneCanvas({ children, onCreated, ...props }: SceneCanvasProps) {
   const tier = useMemo(() => detectDeviceTier(), []);
 
   return (
@@ -31,7 +31,10 @@ export default function SceneCanvas({ children, ...props }: SceneCanvasProps) {
       shadows={tier !== "low"}
       camera={{ fov: 35, near: 0.05, far: 200, position: [0, 2, 10] }}
       eventPrefix="client"
-      onCreated={() => performance.mark("canvas-created")}
+      onCreated={(state) => {
+        performance.mark("canvas-created");
+        onCreated?.(state);
+      }}
       {...props}
     >
       <PerformanceMonitor>

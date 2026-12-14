@@ -47,3 +47,6 @@ next-env.d.ts
 # old-site reference images: information only, never shipped
 /public/images/reference/
 /docs/references/
+
+# reference photos (client media, not for the repo)
+/video-production/refs/

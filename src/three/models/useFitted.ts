@@ -44,9 +44,13 @@ export const MODEL_URLS = {
   om: "/models/spiritual/om.glb",
   lotus: "/models/spiritual/lotus-bloom.glb",
   /** "Lotus Leaf 3d model free" on Sketchfab (92dcdba1…), CC Attribution: credit required */
+  leaf: "/models/trees/leaf.glb",
   lotusLeaf: "/models/spiritual/lotus-leaf.glb",
   diya: "/models/spiritual/diya.glb",
   bell: "/models/spiritual/temple-bell.glb",
   shankha: "/models/spiritual/shankha.glb",
   incense: "/models/spiritual/incense.glb",
+  /* Our Master page. All CC Attribution (Sketchfab): credits in docs/MODEL_CREDITS.md */
+  dryTree: "/models/trees/dry-tree.glb",
+  forestBanyan: "/models/trees/forest-banyan.glb",
 } as const;

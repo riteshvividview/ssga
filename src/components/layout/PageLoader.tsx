@@ -6,7 +6,7 @@ import { useProgress } from "@react-three/drei";
 import { useLenis } from "@/animations/scroll/SmoothScroll";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import { journey } from "@/three/journey/store";
-import { STAGES, onReadyChange, readyCount } from "@/three/readiness";
+import { HOME_STAGES, onReadyChange, readyCount } from "@/three/readiness";
 
 /** Fired once the page is revealed; the hero entrance and text reveals start on it. */
 export const REVEAL_EVENT = "site:revealed";
@@ -29,16 +29,16 @@ function announce() {
   window.dispatchEvent(new Event(REVEAL_EVENT));
 }
 
-export function PageLoader() {
+export function PageLoader({ stages: wanted = HOME_STAGES }: { /** Ids of the 3D stages this page waits for */ stages?: readonly string[] }) {
   const webgl = useWebGLSupport();
   const lenis = useLenis();
   const { progress: assets } = useProgress();
-  const [stages, setStages] = useState(readyCount);
+  const [stages, setStages] = useState(() => readyCount(wanted));
   const [fonts, setFonts] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [gone, setGone] = useState(false);
 
-  useEffect(() => onReadyChange(() => setStages(readyCount())), []);
+  useEffect(() => onReadyChange(() => setStages(readyCount(wanted))), [wanted]);
   useEffect(() => {
     document.fonts.ready.then(() => setFonts(true));
     const t = setTimeout(() => setTimedOut(true), MAX_WAIT);
@@ -46,18 +46,18 @@ export function PageLoader() {
   }, []);
 
   const no3D = webgl === null;
-  const done = fonts && (no3D || stages >= STAGES.length || timedOut) && webgl !== "pending";
+  const done = fonts && (no3D || stages >= wanted.length || timedOut) && webgl !== "pending";
   // Downloads finish fast; preparing each 3D scene (decoding, shaders, first frames) is
   // the slow part, so it carries most of the weight. While a scene is still preparing,
   // the bar creeps slowly toward the next step instead of sitting still.
-  const target = done ? 100 : no3D ? (fonts ? 100 : 40) : Math.min(99, (assets / 100) * 25 + (stages / STAGES.length) * 75);
+  const target = done ? 100 : no3D ? (fonts ? 100 : 40) : Math.min(99, (assets / 100) * 25 + (stages / wanted.length) * 75);
   const [shown, setShown] = useState(0);
   useEffect(() => {
     if (gone) return;
     let raf = 0;
     const tick = () => {
       setShown((v) => {
-        const next = done ? 100 : Math.min(target + 75 / STAGES.length - 2, 99);
+        const next = done ? 100 : Math.min(target + 75 / wanted.length - 2, 99);
         const goal = v < target ? target : next;
         const rate = v < target ? 0.12 : 0.004; // catch up quickly, creep slowly
         return v + (goal - v) * rate;
@@ -66,7 +66,7 @@ export function PageLoader() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, done, gone]);
+  }, [target, done, gone, wanted.length]);
   const pct = Math.min(100, Math.round(shown));
 
   // lock scrolling while loading; start from the top
@@ -74,6 +74,12 @@ export function PageLoader() {
     if (done) {
       lenis?.start();
       document.documentElement.style.overflow = "";
+      // arriving from another page at a section ("/#visit"): start there, not at the top
+      const at = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+      if (at) {
+        if (lenis) lenis.scrollTo(at, { immediate: true, force: true });
+        else at.scrollIntoView();
+      }
       // the loader slides up like a curtain; once it has cleared the screen the hero
       // opens (camera move) and the text animations begin
       const a = setTimeout(announce, 900);

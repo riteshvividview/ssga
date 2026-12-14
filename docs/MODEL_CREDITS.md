@@ -1,0 +1,13 @@
+# Model credits: Our Master page
+
+All from Sketchfab under CC Attribution 4.0. The credit line is in the page footer.
+
+| File | Original | Author | Changes |
+|---|---|---|---|
+| `models/trees/dry-tree.glb` | [Skeleton old Tree](https://sketchfab.com/3d-models/bd523d5b8ec243a0989ba18f69ebbf70) | iGauravRajput | 1.1M → 82k triangles, floating pieces removed, textures 1536 px |
+| `models/trees/forest-banyan.glb` | [Chinese Banyan](https://sketchfab.com/3d-models/2a0dbcdf8f5d48f5ad79987c7a8170ce) | Valery.Li | Trunk reduced, textures 512 px |
+| `models/trees/leaf.glb` | [Peepal Green Tree Leaf](https://sketchfab.com/3d-models/4c210fc6bd8b4da7bb0d558012765600) | Model Wala | Textures compressed |
+| `models/spiritual/shankha.glb` | [Blowing Shankh](https://sketchfab.com/3d-models/b13af7f42b6e441292979930e7a8bfcc) | het0 | Compressed |
+| `images/our-master/grove-atlas.webp` | Chinese Banyan, and [Big banyan tree](https://sketchfab.com/3d-models/730023dc312a45668e0734bf6c66c265) | Valery.Li, iGauravRajput | Rendered to four images in Blender |
+
+`models/trees/revival-leaves.bin` is our own data: the twig positions on the dry tree where leaves and fruit grow.

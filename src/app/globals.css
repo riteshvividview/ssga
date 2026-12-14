@@ -134,3 +134,8 @@ h3 {
 #welcome h1 em, #welcome h1 .font-serif {
   font-family: var(--font-serif);
 }
+
+/* Our Master: the opening title waits for the loader too */
+html:not(.revealed) [data-master-intro] > * {
+  visibility: hidden;
+}

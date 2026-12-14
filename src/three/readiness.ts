@@ -2,7 +2,8 @@
  * Which 3D stages have finished loading their models and drawn their first frames.
  * The page loader waits for all of them, so the site opens fully ready.
  */
-export const STAGES = ["welcome", "inner-balance", "utsava"] as const;
+export const HOME_STAGES: readonly string[] = ["welcome", "inner-balance", "utsava"];
+export const MASTER_STAGES: readonly string[] = ["master", "unseen-hand", "forest", "grove"];
 
 const ready = new Set<string>();
 const listeners = new Set<() => void>();
@@ -14,8 +15,8 @@ export function markStageReady(id: string) {
   listeners.forEach((l) => l());
 }
 
-export function readyCount() {
-  return STAGES.filter((s) => ready.has(s)).length;
+export function readyCount(stages: readonly string[]) {
+  return stages.filter((s) => ready.has(s)).length;
 }
 
 export function onReadyChange(l: () => void) {

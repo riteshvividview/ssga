@@ -7,6 +7,9 @@ import { Plate } from "@/components/ui/Plate";
 import { useParallax } from "@/animations/scroll/useChapter";
 import { useReveal } from "@/animations/gsap/useReveal";
 
+/** A full page load on purpose: see Nav. */
+const OUR_MASTER = "/our-master";
+
 const TIMELINE = [
   ["1950s", "As a boy of twelve, Sadguruji lives in the forests of Kerala among the trees."],
   ["1973", "Dr. Sai Kumar Vyadhi Nivarana Ashram is founded at Padmarao Nagar, Secunderabad."],
@@ -81,6 +84,7 @@ export function AshramSection() {
           <div data-speed="26" className="absolute bottom-[18%] right-[6%] z-20 max-w-[15rem] border-l border-earth/40 bg-ivory/80 [--color-ink:#1c1a16] [--color-earth:#73513a] py-3 pl-5 pr-3 backdrop-blur-sm">
             <p className="font-display text-xl italic leading-snug text-ink">&ldquo;The Tree Master&rdquo;</p>
             <p className="mt-1 text-xs text-ink/60">The story of Sadguruji&apos;s forest years</p>
+            <a href={OUR_MASTER} className="mt-3 inline-block border-b border-earth/50 pb-0.5 text-sm text-earth transition-colors hover:border-earth hover:text-ink">Our Master</a>
           </div>
         </div>
       </div>
