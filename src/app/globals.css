@@ -135,6 +135,12 @@ h3 {
   font-family: var(--font-serif);
 }
 
+/* Uttaradhikari: so do her name and title */
+html:not(.revealed) #threshold h1,
+html:not(.revealed) #threshold [data-sub] {
+  visibility: hidden;
+}
+
 /* Our Master: the opening title waits for the loader too */
 html:not(.revealed) [data-master-intro] > * {
   visibility: hidden;

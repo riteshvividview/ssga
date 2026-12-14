@@ -9,6 +9,17 @@ export const SITE = {
     "Via Bowenpally, Medchal N.H.-44, Medchal Road, Opp. Kandlakoya bus stop, Devaryamzal, 500078",
 } as const;
 
+/** Contact numbers published by the Ashram. */
+export const CONTACTS = [
+  ["General Enquiry", "040-27500127"],
+  ["Utsavas / SDNMY", "9095383940"],
+  ["Contributions", "9095383940"],
+  ["Health and wellness", "9491720099"],
+  ["Shwasa Dhyana Kriya", "9095777879"],
+  ["Hamsa Mandala Kriya", "9095777879"],
+  ["Yoga", "9095777879"],
+] as const;
+
 /** Primary navigation — see docs/WEBSITE_ARCHITECTURE.md */
 export const NAV = [
   { label: "The Ashram", href: "/ashram" },

@@ -5,6 +5,7 @@ import { useLenis } from "@/animations/scroll/SmoothScroll";
 
 const LINKS = [
   ["Our Master", "/our-master"],
+  ["Uttaradhikari", "/uttaradhikari"],
   ["The Ashram", "#ashram"],
   ["Nature", "#nature"],
   ["Inner Balance", "#inner-balance"],
@@ -39,10 +40,10 @@ export function Nav({ current }: { current?: string }) {
           <span aria-hidden className="size-9" />
           SAI GEETHA ASHRAM
         </a>
-        <ul className="hidden gap-5 lg:flex xl:gap-8">
+        <ul className="hidden gap-4 whitespace-nowrap min-[1180px]:flex min-[1400px]:gap-7">
           {LINKS.map(([label, href]) => (
             <li key={href}>
-              <a href={to(href)} aria-current={href === current ? "page" : undefined} onClick={(e) => go(e, to(href))} className="group relative inline-block py-1 font-label text-[0.7rem] uppercase tracking-[0.24em] opacity-80 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100">
+              <a href={to(href)} aria-current={href === current ? "page" : undefined} onClick={(e) => go(e, to(href))} className="group relative inline-block py-1 font-label text-[0.62rem] uppercase tracking-[0.14em] opacity-80 min-[1400px]:text-[0.7rem] min-[1400px]:tracking-[0.2em] transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100">
                 {label}
                 <span aria-hidden className="absolute inset-x-0 -bottom-0.5 h-px origin-right scale-x-0 bg-current transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100" />
               </a>

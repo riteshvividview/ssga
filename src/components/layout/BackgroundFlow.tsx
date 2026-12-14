@@ -18,6 +18,9 @@ export function BackgroundFlow() {
     if (!el || !sections.length) return;
     const tones = sections.map((s) => s.dataset.tone!);
 
+    // line drawings that hide what is behind them are filled with the page colour
+    const fills = gsap.utils.toArray<SVGElement>("[data-page-fill]");
+
     const paint = () => {
       const vh = window.innerHeight;
       let color = tones[0]!;
@@ -34,6 +37,7 @@ export function BackgroundFlow() {
         color = p >= 1 ? tones[i]! : gsap.utils.interpolate(tones[i - 1]!, tones[i]!, p);
       }
       el.style.backgroundColor = color;
+      for (const s of fills) s.style.color = color;
     };
 
     paint();

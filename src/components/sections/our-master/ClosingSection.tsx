@@ -5,18 +5,7 @@ import Image from "next/image";
 import { useParallax } from "@/animations/scroll/useChapter";
 import { MASTER_TONES } from "@/constants/ourMaster";
 import { SacredDrawing } from "@/components/ui/svg/SacredDrawing";
-import { SITE } from "@/constants/site";
-
-/** Contact lines as published on the Ashram's own page. */
-const CONTACTS = [
-  ["General Enquiry", "040-27500127"],
-  ["Utsavas / SDNMY", "9095383940"],
-  ["Contributions", "9095383940"],
-  ["Health and wellness", "9491720099"],
-  ["Shwasa Dhyana Kriya", "9095777879"],
-  ["Hamsa Mandala Kriya", "9095777879"],
-  ["Yoga", "9095777879"],
-] as const;
+import { CONTACTS, SITE } from "@/constants/site";
 
 /** Sadguruji under the banyan, and how to reach the Ashram. */
 export function ClosingSection() {
