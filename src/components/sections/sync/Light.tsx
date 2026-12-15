@@ -35,7 +35,7 @@ export const BreathRings = ({ className }: { className?: string }) => (
 /** Looking up into the canopy: the light breathes. */
 export function BreatheSection() {
   return (
-    <Stage id="breathe" label="Sync with Nature" flow tone={SYNC_TONES.sky} edges="none" Scene={CanopyScene} fallback={<Image src="/images/sync-with-nature/still-canopy.webp" alt="" fill sizes="100vw" unoptimized className="object-cover" />}>
+    <Stage id="breathe" label="Sync with Nature" flow tone={SYNC_TONES.light} edges="none" Scene={CanopyScene} fallback={<Image src="/images/sync-with-nature/still-canopy.webp" alt="" fill sizes="100vw" unoptimized className="object-cover" />}>
       <Opening />
     </Stage>
   );
@@ -67,10 +67,15 @@ const ON_LEAVES = "text-[#fffaf0] [text-shadow:0_1px_2px_rgb(10_30_16/0.35),0_2p
 
 function Opening() {
   const ref = useRef<HTMLDivElement>(null);
+  const words = useRef<HTMLDivElement>(null);
   useIntro(ref);
+  // the words go with the canopy, as the mist rises over it
+  useGSAP(() => {
+    gsap.fromTo(words.current, { opacity: 1, y: 0 }, { opacity: 0, y: -40, ease: "none", immediateRender: false, scrollTrigger: { trigger: ref.current, start: "bottom bottom", end: "bottom 55%", scrub: true } });
+  });
   return (
     <div ref={ref} className="mx-auto max-w-[96rem] text-[#17301f]">
-      <div className={cn("relative flex min-h-svh flex-col justify-end pb-[10svh]", ON_LEAVES)}>
+      <div ref={words} className={cn("relative flex min-h-svh flex-col justify-end pb-[10svh]", ON_LEAVES)}>
         <h1 data-no-split className="relative text-[clamp(3rem,1.4rem+6.4vw,8.6rem)] leading-[0.94]! tracking-[-0.045em]">
           <span className="block">{SYNC_INTRO.title[0]}</span>
           <span className="block font-serif text-[#f6e2a8] italic">{SYNC_INTRO.title[1]}</span>
@@ -84,7 +89,7 @@ function Opening() {
           <BreathRings className="w-16 text-[#fffaf0] md:w-20" />
         </div>
       </div>
-      <div aria-hidden className="h-[45svh]" />
+      <div aria-hidden className="h-[34svh]" />
     </div>
   );
 }

@@ -19,3 +19,8 @@ All from Sketchfab under CC Attribution 4.0. The credit line is in the page foot
 ## Sync with Nature, VSK and Plug-in pages
 
 `images/sync-with-nature/canopy.webp` and `trunk.webp` are our own Blender (Cycles) renders, looking up into Poly Haven `jacaranda_tree` with `island_tree_01` around it (CC0). The root network on the Plug-in page is generated in code. `still-*.webp` are screenshots of the scenes, shown without WebGL.
+
+
+- `public/images/sync-with-nature/forest-sunbeams.webp`: photo by Mark Olsen, Unsplash (https://unsplash.com/photos/P4f7H2B7aF4), Unsplash License.
+- `public/images/sync-with-nature/foggy-morning-tree.webp`: photo by Pascal Debrunner, Unsplash (https://unsplash.com/photos/fLWI5AUO5pw), Unsplash License.
+- `public/images/sync-with-nature/mossy-roots.webp`: photo by Eilis Garvey, Unsplash (https://unsplash.com/photos/MskbR8VLNrA), Unsplash License.

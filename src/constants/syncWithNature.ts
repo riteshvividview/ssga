@@ -37,6 +37,9 @@ export const VSK = {
   evident: "It’s Evident & Tangible",
   calm: {
     title: "Calm Mind",
+    /** sentences quoted on their own */
+    shwasa: "Shwasa means to inhale and exhale. Life is absolutely dependent upon breath.",
+    prana: "Shwasa is the external manifestation of the prana shakti in us.",
     /** split around the three numbers, which are set large */
     text: [
       "Shwasa means to inhale and exhale. Life is absolutely dependent upon breath. From the first faint breath of the infant to the last gasp of the dying person, it is one long stretch of continued shwasa or breath. From the womb to the tomb, life is totally dependent upon shwasa. Shwasa is the external manifestation of the prana shakti in us.",

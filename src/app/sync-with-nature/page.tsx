@@ -28,7 +28,7 @@ export default function SyncWithNature() {
         <VskWay />
         <PlugInWay />
       </main>
-      <SyncFooter tone={SYNC_TONES.earth} />
+      <SyncFooter tone={SYNC_TONES.light} light />
     </>
   );
 }

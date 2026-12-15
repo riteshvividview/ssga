@@ -49,6 +49,8 @@ export function TextMotion() {
           if (el.closest("#welcome") || el.closest(SKIP)) return;
           const s = SplitText.create(el, { type: "words,lines", mask: "lines" });
           splits.push(s);
+          // room under each line mask so descenders (g, p, y) are not cut off
+          for (const m of s.masks as HTMLElement[]) Object.assign(m.style, { paddingBottom: "0.16em", marginBottom: "-0.16em" });
           gsap.from(s.words, {
             yPercent: 115,
             duration: 0.75,
