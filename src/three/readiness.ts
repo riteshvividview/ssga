@@ -5,6 +5,7 @@
 export const HOME_STAGES: readonly string[] = ["welcome", "inner-balance", "utsava"];
 export const SYNC_STAGES: readonly string[] = ["breathe"];
 export const VSK_STAGES: readonly string[] = [];
+export const INNER_STAGES: readonly string[] = [];
 export const PLUG_IN_STAGES: readonly string[] = ["plug-in"];
 export const ABOUT_STAGES: readonly string[] = ["about", "contact"];
 export const UTTARADHIKARI_STAGES: readonly string[] = ["petals"];

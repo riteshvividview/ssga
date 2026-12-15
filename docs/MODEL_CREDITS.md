@@ -29,3 +29,8 @@ All from Sketchfab under CC Attribution 4.0. The credit line is in the page foot
 VSK page photographs (`public/images/vsk/`):
 - touch: Benjamin Ranger, Unsplash (https://unsplash.com/photos/6u9oyn7yKn0); sun: Unsplash (https://unsplash.com/photos/wS6inIxJ9Z0); breath-in: Brooke Cagle, Unsplash (https://unsplash.com/photos/wsyu66SOdVw); breath-out: Sonny Mauricio, Unsplash (https://unsplash.com/photos/g1KMadCxC64); origin: Unsplash (https://unsplash.com/photos/MvWLPt39sTo); s-sun: Unsplash (https://unsplash.com/photos/vp8NvPahX80); s-tree: Uran Wang, Unsplash (https://unsplash.com/photos/MLtk0pADzBY); s-you: Edmund Lou, Unsplash (https://unsplash.com/photos/idAehIxCJAw); s-chakra: Unsplash (https://unsplash.com/photos/ppEWJpVnEBY). Unsplash License.
 - arjuna: Adityamadhav83, Wikimedia Commons, CC BY-SA 4.0. jamun: Salil Kumar Mukherjee, Wikimedia Commons, CC BY-SA 4.0. adusa: H. Zell, Wikimedia Commons, CC BY-SA 3.0. Credited on the page beside each photo.
+
+## Inner Balance
+
+- `public/images/inner-balance/light-sky.webp`: "A barren, cracked landscape… Sunbeams pierce through gaps in the clouds" by AldenVoss, Wikimedia Commons, CC0. Cropped to the sky and tinted warm.
+- `public/models/inner-balance/musk-deer.bin`: Siberian Musk Deer (NHMW-ZOO-MAMM-ST480), Natural History Museum Vienna, Sketchfab, CC BY-NC 4.0. Male only, exported from Blender as 42k points. Credit shown on the page.

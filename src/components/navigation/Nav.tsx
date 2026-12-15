@@ -12,6 +12,7 @@ const LINKS = [
   ["Our Master", "/our-master"],
   ["Uttaradhikari", "/uttaradhikari"],
   ["Sync with Nature", "/sync-with-nature"],
+  ["Inner Balance", "/inner-balance"],
 ] as const;
 
 /**
