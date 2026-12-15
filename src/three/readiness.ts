@@ -30,3 +30,8 @@ export function onReadyChange(l: () => void) {
   listeners.add(l);
   return () => void listeners.delete(l);
 }
+
+/** A page is opened again: its scenes mount afresh and have to report ready again. */
+export function resetStages(stages: readonly string[]) {
+  stages.forEach((s) => ready.delete(s));
+}

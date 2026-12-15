@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cinzel, DM_Sans, Google_Sans, Josefin_Sans, Lora, Tiro_Devanagari_Sanskrit } from "next/font/google";
 import { config as faConfig } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import { SmoothScroll } from "@/animations/scroll/SmoothScroll";
 import { palette } from "@/constants/theme";
 import { SITE } from "@/constants/site";
@@ -49,7 +50,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       {/* Extensions (e.g. Grammarly) inject attributes into <body> before hydration */}
       <body suppressHydrationWarning>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          {children}
+          <RouteTransition />
+        </SmoothScroll>
       </body>
     </html>
   );

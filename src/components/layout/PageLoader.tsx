@@ -6,7 +6,7 @@ import { useProgress } from "@react-three/drei";
 import { useLenis } from "@/animations/scroll/SmoothScroll";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import { journey } from "@/three/journey/store";
-import { HOME_STAGES, onReadyChange, readyCount } from "@/three/readiness";
+import { HOME_STAGES, onReadyChange, readyCount, resetStages } from "@/three/readiness";
 
 /** Fired once the page is revealed; the hero entrance and text reveals start on it. */
 export const REVEAL_EVENT = "site:revealed";
@@ -29,7 +29,68 @@ function announce() {
   window.dispatchEvent(new Event(REVEAL_EVENT));
 }
 
-export function PageLoader({ stages: wanted = HOME_STAGES }: { /** Ids of the 3D stages this page waits for */ stages?: readonly string[] }) {
+export function PageLoader(props: { /** Ids of the 3D stages this page waits for */ stages?: readonly string[] }) {
+  // the loader runs once, on the first page of a visit; later pages open behind the route veil
+  const [first] = useState(() => !isRevealed());
+  return first ? <FirstLoad {...props} /> : <Arrive {...props} />;
+}
+
+/**
+ * A later page: a short veil while its 3D scenes get ready (cached by then, so it is quick), never
+ * longer than a few seconds. Then scrolling is unlocked, the page starts at the top (or the linked
+ * section) and its entrance plays.
+ */
+const ARRIVE_MAX = 3500;
+
+function Arrive({ stages: wanted = HOME_STAGES }: { stages?: readonly string[] }) {
+  const lenis = useLenis();
+  const webgl = useWebGLSupport();
+  const [stages, setStages] = useState(() => {
+    resetStages(wanted);
+    return 0;
+  });
+  const [timedOut, setTimedOut] = useState(false);
+  const [gone, setGone] = useState(false);
+  useEffect(() => onReadyChange(() => setStages(readyCount(wanted))), [wanted]);
+  useEffect(() => {
+    const t = setTimeout(() => setTimedOut(true), ARRIVE_MAX);
+    return () => clearTimeout(t);
+  }, []);
+  const done = webgl !== "pending" && (webgl === null || stages >= wanted.length || timedOut);
+
+  useEffect(() => {
+    const at = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    if (!done) {
+      window.scrollTo(0, 0);
+      lenis?.scrollTo(0, { immediate: true, force: true });
+      lenis?.stop();
+      document.documentElement.style.overflow = "hidden";
+      return;
+    }
+    lenis?.start();
+    document.documentElement.style.overflow = "";
+    if (at) {
+      if (lenis) lenis.scrollTo(at, { immediate: true, force: true });
+      else at.scrollIntoView();
+    }
+    journey.revealedAt = performance.now();
+    const t = setTimeout(() => setGone(true), 500);
+    return () => clearTimeout(t);
+  }, [done, lenis]);
+
+  if (gone) return null;
+  return (
+    <div
+      role="status"
+      aria-label={done ? "Loaded" : "Loading"}
+      className={`fixed inset-0 z-[60] flex items-center justify-center bg-[#1B140E] transition-opacity duration-500 ${done ? "pointer-events-none opacity-0" : "opacity-100"}`}
+    >
+      <Image src="/images/brand-emblem.png" alt="" width={72} height={74} className="size-12 rounded-full motion-safe:animate-pulse" />
+    </div>
+  );
+}
+
+function FirstLoad({ stages: wanted = HOME_STAGES }: { stages?: readonly string[] }) {
   const webgl = useWebGLSupport();
   const lenis = useLenis();
   const { progress: assets } = useProgress();
