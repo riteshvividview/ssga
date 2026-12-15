@@ -17,7 +17,7 @@ import { MortarCanvas } from "./Mortar";
  * from root to crown.
  */
 const LABEL = "font-label text-xs tracking-[0.34em] uppercase";
-const PAD = "py-[clamp(3rem,9svh,7rem)]";
+const PAD = "py-[clamp(2rem,5svh,4rem)]";
 const INK = "text-[#1d3a2a]";
 const mail = (subject: string) => `mailto:${HW_CONTACT.email}?subject=${encodeURIComponent(subject)}`;
 
@@ -248,7 +248,7 @@ export function Why() {
     { scope: ref },
   );
   return (
-    <section ref={ref} data-tone={HW_TONES.sap} aria-labelledby="hw-why" className={cn("relative h-[340svh] bg-[#e6ecd9] motion-reduce:h-auto", INK)}>
+    <section ref={ref} data-tone={HW_TONES.sap} aria-labelledby="hw-why" className={cn("relative h-[260svh] bg-[#e6ecd9] motion-reduce:h-auto", INK)}>
       <div className="sticky top-0 flex h-svh items-center overflow-hidden motion-reduce:relative motion-reduce:h-auto">
         <div className={cn("relative mx-auto grid w-full max-w-[96rem] items-center gap-8 md:grid-cols-12", GUTTER)}>
           <div className="md:col-span-5">
@@ -290,12 +290,12 @@ export function Programs() {
     () => {
       if (still()) return;
       gsap.fromTo("[data-ring]", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2, ease: "power2.out", stagger: 0.03, scrollTrigger: { trigger: ref.current, start: "top 65%" } });
-      gsap.from("[data-card]", { y: 60, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.12, scrollTrigger: { trigger: "[data-cards]", start: "top 80%" } });
+      gsap.from("[data-card]", { y: 30, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.12, scrollTrigger: { trigger: "[data-cards]", start: "top 80%" } });
     },
     { scope: ref },
   );
   return (
-    <section ref={ref} id="programs" data-tone={HW_TONES.leaf} aria-labelledby="hw-programs" className={cn("relative bg-gradient-to-b from-[#e6ecd9] via-[#f4f1e4] to-[#f4f1e4]", INK, GUTTER)}>
+    <section ref={ref} id="programs" data-tone={HW_TONES.leaf} aria-labelledby="hw-programs" className={cn("relative z-10 bg-gradient-to-b from-[#e6ecd9] via-[#f4f1e4] to-[#f4f1e4]", INK, GUTTER)}>
       <div className={cn("mx-auto max-w-[96rem]", PAD)}>
         <div className="grid items-center gap-10 md:grid-cols-12">
           <div className="md:col-span-7">
@@ -305,14 +305,14 @@ export function Programs() {
             </h2>
           </div>
           <div className="relative md:col-span-4 md:col-start-9">
-            <Rings active={active} className="mx-auto w-full max-w-[18rem]" />
+            <Rings active={active} className="mx-auto w-full max-w-[12rem]" />
             <p className="absolute inset-0 grid place-content-center text-center font-display text-4xl tabular-nums transition-opacity duration-300" style={{ opacity: active == null ? 0 : 1 }}>
               {active != null && HW_PROGRAMS.list[active]!.days}
             </p>
           </div>
         </div>
 
-        <ol data-cards className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <ol data-cards className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {HW_PROGRAMS.list.map((p, i) => {
             const soon = p.cta.startsWith("Coming");
             return (

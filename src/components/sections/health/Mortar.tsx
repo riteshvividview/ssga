@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
-import { Box3, Color, DoubleSide, Object3D, Shape, ShapeGeometry, Vector3, type Group, type InstancedMesh, type Mesh, type MeshStandardMaterial, type Points } from "three";
+import { Box3, Color, DoubleSide, Object3D, Shape, ShapeGeometry, Vector3, type Group, type InstancedMesh, type Mesh, type Points } from "three";
 import SceneCanvas from "@/three/canvas/SceneCanvas";
 import { WarmUp } from "@/three/canvas/WarmUp";
 import { useFitted } from "@/three/models/useFitted";
@@ -18,11 +18,11 @@ const MORTAR = "/models/health/mortar.glb";
  * A remedy being made, on a loop of LOOP seconds:
  *   0 – 1.2   the pestle lifts out of the bowl
  *   0.6 – 4   tulsi leaves, peppercorns and turmeric fall in, tumbling
- *   4 – 10    the pestle grinds; the ingredients break down into a green-gold paste, dust puffs at the rim
- *   10 – 12   the pestle rests in the paste, which settles back for the next round
+ *   4 – 10    the pestle grinds; the ingredients break down into a heap of green-gold grains, dust puffs at the rim
+ *   10 – 12   the pestle rests in the ground herbs, which settles back for the next round
  */
 const LOOP = 12;
-const LEAVES = 16, PEPPER = 22, ROOTS = 6, DUST = 70;
+const LEAVES = 16, PEPPER = 22, ROOTS = 6, DUST = 70, GRAINS = 260;
 
 const rand = (i: number, k: number) => {
   const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
@@ -53,7 +53,7 @@ function Remedy({ spin }: { spin: React.RefObject<number> }) {
   const leaves = useRef<InstancedMesh>(null);
   const pepper = useRef<InstancedMesh>(null);
   const roots = useRef<InstancedMesh>(null);
-  const paste = useRef<Mesh>(null);
+  const paste = useRef<InstancedMesh>(null);
   const dust = useRef<Points>(null);
 
   // measure the bowl and find the pestle, in the root's own units
@@ -90,7 +90,8 @@ function Remedy({ spin }: { spin: React.RefObject<number> }) {
   const dustPos = useMemo(() => new Float32Array(DUST * 3), []);
   const tmp = useMemo(() => new Object3D(), []);
   const pasteRaw = useMemo(() => new Color("#5f7f2f"), []);
-  const pasteDone = useMemo(() => new Color("#a7a043"), []);
+  const pasteDone = useMemo(() => new Color("#9a9a3c"), []);
+  const tmp2 = useMemo(() => new Color(), []);
 
   useFrame(({ pointer, clock }, dt) => {
     const o = g.current;
@@ -145,12 +146,21 @@ function Remedy({ spin }: { spin: React.RefObject<number> }) {
 
     // the paste rises as it is ground, greens to gold, settles at the end
     const made = ease((t - 4.6) / 5.5) * (1 - ease((t - 10.6) / 1.2));
+    // the ground herbs: grains heaped in the bowl, more of them as the grinding goes on
     if (paste.current) {
-      paste.current.visible = made > 0.01;
-      paste.current.position.set(cx, floor + made * H * 0.12, cz);
-      paste.current.scale.set(0.75 + made * 0.2, 1, 0.75 + made * 0.2);
-      paste.current.rotation.y = t * 0.6;
-      (paste.current.material as MeshStandardMaterial).color.lerpColors(pasteRaw, pasteDone, made);
+      for (let i = 0; i < GRAINS; i++) {
+        const on = made > rand(i, 20) ? 1 : 0;
+        const r = Math.sqrt(rand(i, 21)) * R * 0.8, th = rand(i, 22) * Math.PI * 2 + (grinding ? t * 1.2 : 0);
+        const heap = (1 - r / R) * H * 0.05 * made;
+        tmp.position.set(cx + Math.cos(th) * r, floor + H * 0.03 + heap + rand(i, 23) * H * 0.02, cz + Math.sin(th) * r);
+        tmp.rotation.set(rand(i, 24) * 6, rand(i, 25) * 6, 0);
+        tmp.scale.setScalar(on * (0.6 + rand(i, 26) * 0.8) + 1e-4);
+        tmp.updateMatrix();
+        paste.current.setMatrixAt(i, tmp.matrix);
+        paste.current.setColorAt(i, tmp2.lerpColors(pasteRaw, pasteDone, made * (0.5 + rand(i, 27) * 0.5)));
+      }
+      paste.current.instanceMatrix.needsUpdate = true;
+      if (paste.current.instanceColor) paste.current.instanceColor.needsUpdate = true;
     }
 
     // dust puffs at the rim while grinding
@@ -169,7 +179,7 @@ function Remedy({ spin }: { spin: React.RefObject<number> }) {
     }
   });
 
-  const { H, R } = rig;
+  const { H } = rig;
   return (
     <group ref={g} position={[0, -1.1, 0]}>
       <primitive object={root} />
@@ -186,10 +196,10 @@ function Remedy({ spin }: { spin: React.RefObject<number> }) {
           <capsuleGeometry args={[H * 0.022, H * 0.07, 4, 8]} />
           <meshStandardMaterial color="#d8861a" roughness={0.7} />
         </instancedMesh>
-        <mesh ref={paste} visible={false}>
-          <cylinderGeometry args={[R * 0.95, R * 0.7, H * 0.05, 32]} />
-          <meshStandardMaterial color="#5f7f2f" roughness={0.95} />
-        </mesh>
+        <instancedMesh ref={paste} args={[undefined, undefined, GRAINS]} frustumCulled={false}>
+          <icosahedronGeometry args={[H * 0.014, 0]} />
+          <meshStandardMaterial roughness={0.9} flatShading />
+        </instancedMesh>
         <points ref={dust} frustumCulled={false}>
           <bufferGeometry>
             <bufferAttribute attach="attributes-position" args={[dustPos, 3]} />

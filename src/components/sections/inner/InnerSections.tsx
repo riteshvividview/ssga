@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/animations/gsap";
-import { HMK, IB_CONTACT, IB_INTRO, IB_TONES, SDK } from "@/constants/innerBalance";
+import { HMK, IB_INTRO, IB_ROUTES, IB_TONES, SDK } from "@/constants/innerBalance";
 import { VSK } from "@/constants/syncWithNature";
 import { cn } from "@/lib/cn";
 import { GUTTER, H2, READ, useIntro } from "../sync/Light";
@@ -15,13 +15,13 @@ import { CloudBand, MindLake, MuskDeer, TattvamLight } from "./Shaders";
  * is the surface already crossed), clears the turbulent mind (Shwasa Dhyana Kriya), meets the
  * musk deer in the dark, and surfaces into light and sound (Hamsa Mandala Kriya, Tattvam Asi).
  */
-const LABEL = "font-label text-xs tracking-[0.34em] uppercase";
-const PAD = "py-[clamp(3rem,9svh,7rem)]";
-const tel = `tel:${IB_CONTACT.phone}`;
+export const LABEL = "font-label text-xs tracking-[0.34em] uppercase";
+export const PAD = "py-[clamp(3rem,9svh,7rem)]";
 
-const Button = ({ href, children, dark }: { href: string; children: React.ReactNode; dark?: boolean }) => (
+export const Button = ({ href, children, dark, newTab }: { href: string; children: React.ReactNode; dark?: boolean; newTab?: boolean }) => (
   <a
     href={href}
+    {...(newTab ? { target: "_blank", rel: "noopener" } : {})}
     className={cn(
       "inline-flex items-center gap-3 rounded-full border px-7 py-3 font-label text-xs tracking-[0.24em] uppercase transition-colors duration-300",
       dark ? "border-[#e8c27a]/70 text-[#f3dca8] hover:bg-[#e8c27a] hover:text-[#08161c]" : "border-[#0f2b33]/40 text-[#0f2b33] hover:bg-[#0f2b33] hover:text-[#eef0ea]",
@@ -33,7 +33,7 @@ const Button = ({ href, children, dark }: { href: string; children: React.ReactN
 );
 
 /** Every "you" on the page in leaf green: the reader is the one diving within. */
-const You = ({ text, light }: { text: string; light?: boolean }) =>
+export const You = ({ text, light }: { text: string; light?: boolean }) =>
   text.split(/\b(you)\b/i).map((part, i) =>
     i % 2 ? (
       <span key={i} className={light ? "text-[#4f7f4a]" : "text-[#b9dcb0]"}>
@@ -96,8 +96,8 @@ export function Dive() {
 
 const DIMENSIONS = [
   { n: "I", name: VSK.name, line: null, href: "/vsk" },
-  { n: "II", name: SDK.name, line: SDK.dimension, href: "#sdk" },
-  { n: "III", name: HMK.name, line: HMK.dimension, href: "#hmk" },
+  { n: "II", name: SDK.name, line: SDK.dimension, href: IB_ROUTES.sdk },
+  { n: "III", name: HMK.name, line: HMK.dimension, href: IB_ROUTES.hmk },
 ] as const;
 
 /** The depths ahead: each awakening one dimension further in. */
@@ -196,8 +196,8 @@ export function Shwasa() {
             <span className="mt-3 block max-w-[30rem] font-display text-[clamp(1.4rem,1.1rem+1vw,2rem)] leading-tight">{SDK.duration[1]}</span>
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button href={tel}>{SDK.cta}</Button>
-            <Button href={`mailto:${IB_CONTACT.email}`}>{SDK.details}</Button>
+            <Button href={IB_ROUTES.sdk}>{SDK.cta}</Button>
+            <Button href={IB_ROUTES.guidelines} newTab>{SDK.details}</Button>
           </div>
         </div>
       </div>
@@ -251,7 +251,7 @@ export function Musk() {
             </p>
           ))}
           <div className="flex justify-center">
-            <Button href={tel} dark>{HMK.cta}</Button>
+            <Button href={IB_ROUTES.hmk} dark>{HMK.cta}</Button>
           </div>
         </div>
       </div>
@@ -281,7 +281,7 @@ const tri = (r: number, rot: number) =>
  * ticks, eighteen great petals (each topic draws six), eighteen inner petals between them, a
  * hexagram, a small eight-petalled lotus and the bindu.
  */
-function Mandala() {
+export function Mandala() {
   return (
     <svg aria-hidden viewBox="-250 -250 500 500" className="mx-auto w-full max-w-[36rem] text-[#a8741f]">
       <g data-layer fill="none" stroke="currentColor">
@@ -414,8 +414,8 @@ export function Retreat() {
           <p className="mt-6 text-sm text-[#dfe9e7]/65">{HMK.retreat.note}</p>
         </div>
         <div className="flex flex-wrap gap-4 md:col-span-5 md:justify-end">
-          <Button href={tel} dark>{HMK.cta}</Button>
-          <Button href={`mailto:${IB_CONTACT.email}`} dark>{HMK.guide}</Button>
+          <Button href={IB_ROUTES.hmk} dark>{HMK.cta}</Button>
+          <Button href={IB_ROUTES.guidelines} dark>{HMK.guide}</Button>
         </div>
       </div>
       <p className="mx-auto max-w-[96rem] pb-6 text-xs text-[#dfe9e7]/45">
