@@ -13,6 +13,7 @@ const LINKS = [
   ["Uttaradhikari", "/uttaradhikari"],
   ["Sync with Nature", "/sync-with-nature"],
   ["Inner Balance", "/inner-balance"],
+  ["Health & Wellness", "/health-and-wellness"],
 ] as const;
 
 /**
@@ -91,7 +92,7 @@ export function Nav({ current }: { current?: string }) {
     <>
       <header className={cn("fixed inset-x-0 top-6 z-40 px-[max(0.75rem,calc(var(--space-gutter)-1.25rem))] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]", hidden && "-translate-y-[calc(100%+2rem)]")}>
         <nav
-          className="relative mx-auto flex w-full max-w-[68rem] items-center justify-between gap-6 rounded-full py-3 pr-3 pl-3 shadow-[0_10px_40px_-18px_rgba(0,0,0,0.45)] ring-1 ring-black/5 backdrop-blur-2xl backdrop-saturate-150 transition-[background-color,color] duration-700 ease-out sm:pr-3 sm:pl-3"
+          className="relative mx-auto flex w-full max-w-full items-center justify-between gap-6 rounded-full xl:w-fit xl:gap-10 py-3 pr-3 pl-3 shadow-[0_10px_40px_-18px_rgba(0,0,0,0.45)] ring-1 ring-black/5 backdrop-blur-2xl backdrop-saturate-150 transition-[background-color,color] duration-700 ease-out sm:pr-3 sm:pl-3"
           style={{ backgroundColor: shade.bg, color: shade.ink }}
         >
           <NavAura dark={shade.solid === "#1B140E"} paused={hidden} />
@@ -99,7 +100,7 @@ export function Nav({ current }: { current?: string }) {
             <Image src="/images/brand-emblem.png" alt="" width={72} height={74} priority className="size-9 rounded-full" />
             SAI GEETHA ASHRAM
           </a>
-          <ul className="relative hidden gap-6 whitespace-nowrap md:flex lg:gap-8">
+          <ul className="relative hidden gap-7 whitespace-nowrap xl:flex 2xl:gap-9">
             {LINKS.map(([label, href]) => (
               <li key={href}>
                 <a href={href} aria-current={href === current ? "page" : undefined} className="group relative inline-block py-1 font-label text-[0.68rem] tracking-[0.2em] uppercase opacity-75 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:opacity-100 lg:text-[0.72rem]">
@@ -118,7 +119,7 @@ export function Nav({ current }: { current?: string }) {
             >
               Visit
             </a>
-            <button type="button" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)} className="grid size-10 place-content-center gap-[6px] rounded-full border border-current/40 md:hidden">
+            <button type="button" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)} className="grid size-10 place-content-center gap-[6px] rounded-full border border-current/40 xl:hidden">
               <span className="block h-px w-4 bg-current" />
               <span className="block h-px w-4 bg-current" />
             </button>
@@ -134,7 +135,7 @@ export function Nav({ current }: { current?: string }) {
         aria-label="Menu"
         inert={!open}
         className={cn(
-          "fixed inset-0 z-[55] flex flex-col bg-[#1B140E] px-[var(--space-gutter)] pt-6 pb-10 text-[#F2EBDD] transition-[clip-path] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] md:hidden",
+          "fixed inset-0 z-[55] flex flex-col bg-[#1B140E] px-[var(--space-gutter)] pt-6 pb-10 text-[#F2EBDD] transition-[clip-path] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] xl:hidden",
           open ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]",
         )}
       >

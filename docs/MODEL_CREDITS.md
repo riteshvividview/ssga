@@ -34,3 +34,17 @@ VSK page photographs (`public/images/vsk/`):
 
 - `public/images/inner-balance/light-sky.webp`: "A barren, cracked landscape… Sunbeams pierce through gaps in the clouds" by AldenVoss, Wikimedia Commons, CC0. Cropped to the sky and tinted warm.
 - `public/models/inner-balance/musk-deer.bin`: Siberian Musk Deer (NHMW-ZOO-MAMM-ST480), Natural History Museum Vienna, Sketchfab, CC BY-NC 4.0. Male only, exported from Blender as 42k points. Credit shown on the page.
+
+## Health & Wellness (`public/images/health-wellness/`)
+
+All from Wikimedia Commons, resized to webp.
+
+- renew-smoothie: "Preparing a healthy smoothie with fresh fruits", Shixart1985, CC BY 2.0
+- relax-canopy: "Sunlight Through Leaves Minggir", Nerissa Lyra, CC BY-SA 4.0
+- rejoice-marigold: "Marigold Flowers as garland in India", SnapMeUp, CC BY 4.0
+- new-life-juice: "Orange juice", Scott Bauer, USDA, public domain
+- toxins-turmeric: "Turmeric Roots Madagascar", Équinoxe Madagascar, CC BY-SA 4.0
+- ph-lemon: "Lemon - whole and split", Ivar Leidus, CC BY-SA 4.0
+- diabetes-mint: "Fresh Mint leaves", Mangosapiens, CC BY-SA 4.0
+
+- mortar.glb (`public/models/health/`): "Mortar With Pestle" by MOHMAX1, Sketchfab 6b4b1cb6…, CC Attribution; brass material retuned, Draco
