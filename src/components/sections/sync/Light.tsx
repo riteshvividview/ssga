@@ -49,6 +49,8 @@ export function useIntro(ref: React.RefObject<HTMLElement | null>) {
       let split: SplitText | undefined;
       const start = contextSafe!(() => {
         split = SplitText.create(ref.current!.querySelectorAll("h1 > span"), { type: "words", mask: "words" });
+        // room under each mask so descenders (g, p, y) are not cut off
+        for (const m of split.masks as HTMLElement[]) Object.assign(m.style, { paddingBottom: "0.18em", marginBottom: "-0.18em" });
         gsap.from(split.words, { yPercent: 115, duration: 1.2, ease: "expo.out", stagger: 0.09, delay: 0.2 });
         gsap.from("[data-sub] > *", { autoAlpha: 0, y: 16, duration: 1, ease: "power3.out", stagger: 0.14, delay: 0.9 });
       });

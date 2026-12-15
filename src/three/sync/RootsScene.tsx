@@ -73,6 +73,7 @@ function tubes(roots: Root[]) {
   const nor: number[] = [];
   const dist: number[] = [];
   const kind: number[] = [];
+  const grid: number[] = [];
   const idx: number[] = [];
   const S = 6;
   const n1 = new Vector3();
@@ -90,19 +91,21 @@ function tubes(roots: Root[]) {
       const r = (root.r0 + (root.r1 - root.r0) * t) * (i === segs && root.kind === 0 ? 0.25 : 1) * (1 + 0.25 * Math.max(0, 1 - t * 6));
       n1.copy(frames.normals[i]!);
       n2.copy(frames.binormals[i]!);
-      for (let k = 0; k < S; k++) {
+      // S + 1 points round each ring: the seam is doubled so the wire grid does not smear across it
+      for (let k = 0; k <= S; k++) {
         const a = (k / S) * Math.PI * 2;
         ref.copy(n1).multiplyScalar(Math.cos(a)).addScaledVector(n2, Math.sin(a));
         pos.push(p.x + ref.x * r, p.y + ref.y * r, p.z + ref.z * r);
         nor.push(ref.x, ref.y, ref.z);
         dist.push(root.d0 + root.len * t);
         kind.push(root.kind);
+        grid.push(k, i);
       }
       if (i)
         for (let k = 0; k < S; k++) {
-          const a = start + (i - 1) * S + k;
-          const b = start + (i - 1) * S + ((k + 1) % S);
-          idx.push(a, a + S, b, b, a + S, b + S);
+          const a = start + (i - 1) * (S + 1) + k;
+          const b = a + 1;
+          idx.push(a, a + S + 1, b, b, a + S + 1, b + S + 1);
         }
     }
   }
@@ -111,14 +114,18 @@ function tubes(roots: Root[]) {
   g.setAttribute("normal", new BufferAttribute(new Float32Array(nor), 3));
   g.setAttribute("aDist", new BufferAttribute(new Float32Array(dist), 1));
   g.setAttribute("aKind", new BufferAttribute(new Float32Array(kind), 1));
+  g.setAttribute("aGrid", new BufferAttribute(new Float32Array(grid), 2));
   g.setIndex(idx);
   return g;
 }
 
 const VERT = /* glsl */ `
 attribute float aDist, aKind;
+attribute vec2 aGrid;
 varying float vDist, vKind, vRim, vDepth, vUp;
+varying vec2 vGrid;
 void main() {
+  vGrid = aGrid;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   vec3 n = normalize(normalMatrix * normal);
   vRim = 1.0 - abs(dot(n, normalize(-mv.xyz)));
@@ -130,6 +137,7 @@ void main() {
 const FRAG = /* glsl */ `
 precision highp float;
 varying float vDist, vKind, vRim, vDepth, vUp;
+varying vec2 vGrid;
 uniform float uTime, uDay, uFar;
 uniform vec3 uBg;
 uniform float uH, uEdge;
@@ -143,7 +151,16 @@ void main() {
   vec3 day = mix(vec3(0.24, 0.15, 0.09), vec3(0.52, 0.38, 0.25), vUp * 0.7 + vRim * 0.3) + vec3(0.95, 0.66, 0.22) * pulse * 0.9;
   vec3 wood = mix(night, day, uDay);
   vec3 thread = mix(vec3(0.95, 0.88, 0.66) * (0.3 + pulse * 2.2), vec3(0.75, 0.55, 0.2) * (0.6 + pulse), uDay);
-  gl_FragColor = vec4(mix(uBg, mix(wood, thread, vKind), fog * edge), 1.0);
+  /* wireframe: the tube's own rings and seams drawn as fine lines, anti-aliased by screen-space width */
+  vec2 g = abs(fract(vGrid - 0.5) - 0.5) / max(fwidth(vGrid), 1e-4);
+  float wire = 1.0 - smoothstep(0.0, 1.2, min(g.x, g.y));
+  vec3 col = mix(wood, thread, vKind);
+  vec3 lineCol = mix(vec3(1.0, 0.78, 0.42) * (0.55 + 0.9 * vRim) + vec3(1.0, 0.85, 0.5) * pulse * 2.0, vec3(0.42, 0.27, 0.14) + vec3(0.9, 0.6, 0.2) * pulse, uDay);
+  vec3 face = mix(uBg, col, mix(0.22, 0.35, uDay));
+  col = mix(face, lineCol, wire * (1.0 - vKind * 0.3));
+  /* threads are already thin: keep them as glowing lines */
+  col = mix(col, mix(wood, thread, vKind), vKind * 0.6);
+  gl_FragColor = vec4(mix(uBg, col, fog * edge), 1.0);
 }`;
 
 function Roots({ progress, plan, day, bg, frame }: { progress: Progress; plan: Plan; day: boolean; bg: string; frame: (p: number, tall: boolean) => { pos: [number, number, number]; look: [number, number, number] } }) {
