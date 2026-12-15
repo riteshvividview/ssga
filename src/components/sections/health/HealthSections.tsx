@@ -8,6 +8,9 @@ import { cn } from "@/lib/cn";
 import { still } from "../inner/gl";
 import { GUTTER, H2, READ, useIntro } from "../sync/Light";
 import { CanopyEdge, Cleanse } from "./Shaders";
+import { HP_ROUTES } from "./ProgramPages";
+
+const PROGRAM_PAGES = [HP_ROUTES.newLife, HP_ROUTES.taming, HP_ROUTES.ph];
 import { MortarCanvas } from "./Mortar";
 
 /*
@@ -328,7 +331,7 @@ export function Programs() {
                     <You text={p.text} />
                   </p>
                   <div className="mt-6">
-                    {soon ? <span className={cn(LABEL, "text-[0.68rem] text-[#b9741c]")}>{p.cta}</span> : <Pill href={mail(p.name)}>{p.cta}</Pill>}
+                    {soon ? <span className={cn(LABEL, "text-[0.68rem] text-[#b9741c]")}>{p.cta}</span> : <Pill href={PROGRAM_PAGES[i] ?? mail(p.name)}>{p.cta}</Pill>}
                   </div>
                 </div>
               </li>
@@ -431,7 +434,9 @@ export function Register() {
     <section ref={ref} id="register" data-tone={HW_TONES.grove} aria-label="Register" className={cn("relative bg-[#1d3a2a] text-[#f4f1e4]", GUTTER)}>
       <div className={cn("mx-auto grid max-w-[96rem] items-end gap-10 md:grid-cols-12", PAD)}>
         <div className="md:col-span-7">
-          <p className={cn(LABEL, "text-[#f2c98a]")}>{HW_CONTACT.extra}</p>
+          <a href={HP_ROUTES.extra} className={cn(LABEL, "inline-flex items-center gap-2 text-[#f2c98a] underline-offset-4 hover:underline")}>
+            {HW_CONTACT.extra} <span aria-hidden>→</span>
+          </a>
           <p className="mt-6 font-display text-[clamp(2.4rem,1.4rem+3.6vw,5rem)] leading-[1.02] tracking-[-0.035em]">The Curing Tree</p>
           <a href={`tel:${HW_CONTACT.phone}`} className="mt-6 block font-display text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] tabular-nums hover:text-[#f2c98a]">
             Contact : {HW_CONTACT.phone}

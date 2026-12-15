@@ -129,3 +129,49 @@ export function CanopyEdge() {
     </div>
   );
 }
+
+/* ---------------------------------------------------------------- indicator ink */
+
+/*
+ * Drops of pH indicator spreading through clear water. The ink takes the colour of the value on the
+ * scale (`tint`), curls in slow domain-warped plumes and thins out towards the bottom, where the
+ * canvas becomes fully transparent so the section runs into the cream below without an edge.
+ */
+const INK = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o;
+uniform vec2 res; uniform float t; uniform vec3 tint;
+${NOISE}
+void main() {
+  vec2 p = uv * vec2(res.x / res.y, 1.0) * 1.6;
+  float s = t * 0.045;
+  vec2 q = vec2(fbm(p + vec2(0.0, s)), fbm(p + vec2(5.2, 1.3) - s));
+  vec2 r = vec2(fbm(p + 3.0 * q + vec2(1.7, 9.2) + s * 1.3), fbm(p + 3.0 * q + vec2(8.3, 2.8) - s));
+  float f = fbm(p + 3.2 * r);
+  // plumes, denser to the right and top, where the drops fall in
+  float dens = smoothstep(0.38, 0.8, f) * (0.35 + 0.65 * smoothstep(0.0, 1.0, uv.x * 0.8 + uv.y * 0.5));
+  // thin filaments along the curls
+  float fil = smoothstep(0.02, 0.0, abs(f - 0.6)) * 0.5;
+  vec3 deep = tint * 0.75;
+  vec3 c = mix(tint, deep, smoothstep(0.6, 1.0, f)) ;
+  float a = clamp(dens * 1.05 + fil * 0.45, 0.0, 0.9);
+  // light through the water
+  a *= 0.85 + 0.15 * n(p * 6.0 + t * 0.2);
+  // fade to nothing at the bottom edge
+  a *= smoothstep(0.0, 0.45, uv.y);
+  o = vec4(c * a, a);
+}`;
+
+export function IndicatorInk({ tint }: { tint: React.RefObject<[number, number, number]> }) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  const cur = useRef<[number, number, number]>([0.25, 0.68, 0.35]);
+  const frame = (gl: WebGL2RenderingContext, u: (n: string) => WebGLUniformLocation | null, t: number, w: number, h: number) => {
+    const c = cur.current, g = tint.current ?? c;
+    for (let i = 0; i < 3; i++) c[i]! += (g[i]! - c[i]!) * 0.06;
+    gl.uniform2f(u("res"), w, h);
+    gl.uniform1f(u("t"), t);
+    gl.uniform3f(u("tint"), c[0], c[1], c[2]);
+  };
+  useShaderCanvas(cv, INK, frame, 1);
+  return <canvas ref={cv} aria-hidden className="absolute inset-0 size-full opacity-0 transition-opacity duration-1000 data-[ready]:opacity-100" />;
+}
