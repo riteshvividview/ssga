@@ -24,3 +24,8 @@ All from Sketchfab under CC Attribution 4.0. The credit line is in the page foot
 - `public/images/sync-with-nature/forest-sunbeams.webp`: photo by Mark Olsen, Unsplash (https://unsplash.com/photos/P4f7H2B7aF4), Unsplash License.
 - `public/images/sync-with-nature/foggy-morning-tree.webp`: photo by Pascal Debrunner, Unsplash (https://unsplash.com/photos/fLWI5AUO5pw), Unsplash License.
 - `public/images/sync-with-nature/mossy-roots.webp`: photo by Eilis Garvey, Unsplash (https://unsplash.com/photos/MskbR8VLNrA), Unsplash License.
+- `public/images/sync-with-nature/vsk-dawn-tree.webp`: photo by Caleb Riston, Unsplash (https://unsplash.com/photos/QUV3tTElRSo), Unsplash License.
+
+VSK page photographs (`public/images/vsk/`):
+- touch: Benjamin Ranger, Unsplash (https://unsplash.com/photos/6u9oyn7yKn0); sun: Unsplash (https://unsplash.com/photos/wS6inIxJ9Z0); breath-in: Brooke Cagle, Unsplash (https://unsplash.com/photos/wsyu66SOdVw); breath-out: Sonny Mauricio, Unsplash (https://unsplash.com/photos/g1KMadCxC64); origin: Unsplash (https://unsplash.com/photos/MvWLPt39sTo); s-sun: Unsplash (https://unsplash.com/photos/vp8NvPahX80); s-tree: Uran Wang, Unsplash (https://unsplash.com/photos/MLtk0pADzBY); s-you: Edmund Lou, Unsplash (https://unsplash.com/photos/idAehIxCJAw); s-chakra: Unsplash (https://unsplash.com/photos/ppEWJpVnEBY). Unsplash License.
+- arjuna: Adityamadhav83, Wikimedia Commons, CC BY-SA 4.0. jamun: Salil Kumar Mukherjee, Wikimedia Commons, CC BY-SA 4.0. adusa: H. Zell, Wikimedia Commons, CC BY-SA 3.0. Credited on the page beside each photo.

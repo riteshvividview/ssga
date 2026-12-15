@@ -107,7 +107,7 @@ export function SyncFooter({ tone = SYNC_TONES.earth, lead = true, register, lig
   const ink = light ? { "--fi": "#17301f", "--fa": "#2f6a45", "--fh": "#8a5a12", "--fb": "#F4EFD8" } : { "--fi": "#f1e6cf", "--fa": "#f2b45c", "--fh": "#f2c98a", "--fb": "#120d09" };
   return (
     <footer id="contact" data-tone={tone} aria-label="Contact" style={ink as React.CSSProperties} className={cn("relative text-[var(--fi)]", GUTTER)}>
-      <div className="mx-auto grid max-w-[96rem] gap-12 py-[12svh] md:grid-cols-12">
+      <div className="mx-auto grid max-w-[96rem] gap-12 py-[clamp(2.5rem,7svh,5rem)] md:grid-cols-12">
         <div className="md:col-span-5">
           {lead && (
             <>
