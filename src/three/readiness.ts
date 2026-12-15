@@ -3,6 +3,9 @@
  * The page loader waits for all of them, so the site opens fully ready.
  */
 export const HOME_STAGES: readonly string[] = ["welcome", "inner-balance", "utsava"];
+export const SYNC_STAGES: readonly string[] = ["breathe", "web"];
+export const VSK_STAGES: readonly string[] = ["vsk"];
+export const PLUG_IN_STAGES: readonly string[] = ["plug-in"];
 export const ABOUT_STAGES: readonly string[] = ["about", "contact"];
 export const UTTARADHIKARI_STAGES: readonly string[] = ["petals"];
 export const MASTER_STAGES: readonly string[] = ["master", "unseen-hand", "forest", "grove"];

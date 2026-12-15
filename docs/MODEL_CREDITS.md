@@ -15,3 +15,7 @@ All from Sketchfab under CC Attribution 4.0. The credit line is in the page foot
 ## About us page
 
 `images/about-us/crowns*.webp` are our own Blender renders (from above, lit from four sides, and from the side) of: Poly Haven `jacaranda_tree`, `tree_small_02`, `island_tree_01`, `island_tree_02` (all CC0), and `forest-banyan.glb` (credited above) and `bodhi-tree.glb` from this repository. `ground.webp` is made from Poly Haven `aerial_sand` and `aerial_grass_rock` (CC0).
+
+## Sync with Nature, VSK and Plug-in pages
+
+`images/sync-with-nature/canopy.webp` and `trunk.webp` are our own Blender (Cycles) renders, looking up into Poly Haven `jacaranda_tree` with `island_tree_01` around it (CC0). The root network on the Plug-in page is generated in code. `still-*.webp` are screenshots of the scenes, shown without WebGL.
