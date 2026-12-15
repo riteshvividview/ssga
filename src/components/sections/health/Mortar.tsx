@@ -110,9 +110,9 @@ function Remedy({ spin }: { spin: React.RefObject<number> }) {
     const grinding = clamp01((t - 4.4) / 0.4) * (1 - clamp01((t - 10) / 0.5));
     if (pestle.current) {
       const p = pestle.current;
-      p.position.set(cx - lift * R * 1.5, lift * H * 0.62 - grinding * 0.025 * Math.abs(Math.sin(t * 10.4)) * H, cz);
-      // sweeps round while grinding, and comes to rest where it started
-      p.rotation.y = grinding > 0 ? (t - 4.4) * 3.2 * grinding : 0;
+      p.position.set(cx - lift * R * 1.5, lift * H * 0.62 - grinding * 0.015 * Math.abs(Math.sin(t * 2.8)) * H, cz);
+      // rocks gently to and fro while grinding, and comes to rest where it started
+      p.rotation.y = Math.sin((t - 4.4) * 1.4) * 0.45 * grinding;
     }
 
     // how far each ingredient is ground: 0 whole, 1 gone into the paste
