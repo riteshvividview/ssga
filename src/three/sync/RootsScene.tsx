@@ -160,7 +160,9 @@ void main() {
   col = mix(face, lineCol, wire * (1.0 - vKind * 0.3));
   /* threads are already thin: keep them as glowing lines */
   col = mix(col, mix(wood, thread, vKind), vKind * 0.6);
-  gl_FragColor = vec4(mix(uBg, col, fog * edge), 1.0);
+  /* at night the roots sit back behind the words: a quiet presence, the pulses a little brighter */
+  float amt = mix(0.38 + 0.3 * pulse, 1.0, uDay);
+  gl_FragColor = vec4(mix(uBg, col, fog * edge * amt), 1.0);
 }`;
 
 function Roots({ progress, plan, day, bg, frame }: { progress: Progress; plan: Plan; day: boolean; bg: string; frame: (p: number, tall: boolean) => { pos: [number, number, number]; look: [number, number, number] } }) {

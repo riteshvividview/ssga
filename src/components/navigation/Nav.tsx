@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useLenis } from "@/animations/scroll/SmoothScroll";
 import { cn } from "@/lib/cn";
+import { NavAura } from "./NavAura";
 
 /** The site's pages. Sections of the home page are not listed. */
 const LINKS = [
@@ -14,7 +15,7 @@ const LINKS = [
 ] as const;
 
 /**
- * Minimal fixed navigation. Blends with whatever tone is behind it. On phones the links
+ * A floating pill at the top, light over dark sections and dark over light ones. On phones the links
  * open from a menu button. Links between pages are plain links on purpose: each page
  * opens behind its own loader and the previous page's WebGL contexts are released.
  */
@@ -27,6 +28,51 @@ export function Nav({ current }: { current?: string }) {
     e.preventDefault();
     lenis.scrollTo(href, { duration: 1.8 });
   };
+
+  // the bar reads against the section beneath it
+  const [shade, setShade] = useState({ bg: "rgba(27,20,14,0.94)", ink: "#F2EBDD", solid: "#1B140E" });
+  useEffect(() => {
+    let raf = 0;
+    let last = "";
+    const pick = () => {
+      raf = 0;
+      const y = 36;
+      let tone = "";
+      for (const el of document.querySelectorAll<HTMLElement>("[data-tone]")) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= y && r.bottom > y) tone = el.dataset.tone || tone;
+      }
+      if (!tone || tone === last) return;
+      last = tone;
+      const hex = tone.replace("#", "");
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+      if ([r, g, b].some(Number.isNaN)) return;
+      const lum = (0.299 * r! + 0.587 * g! + 0.114 * b!) / 255;
+      const dark = lum < 0.55;
+      // the bar is the opposite of the section: light over dark, dark over light
+      setShade(dark ? { bg: "rgba(242,235,221,0.95)", ink: "#1B140E", solid: "#F2EBDD" } : { bg: "rgba(27,20,14,0.94)", ink: "#F2EBDD", solid: "#1B140E" });
+    };
+    const on = () => (raf ||= requestAnimationFrame(pick));
+    pick();
+    addEventListener("scroll", on, { passive: true });
+    addEventListener("resize", on);
+    return () => (removeEventListener("scroll", on), removeEventListener("resize", on), cancelAnimationFrame(raf));
+  }, []);
+
+  // hides while scrolling down, returns on the first move back up (always shown near the top)
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let lastY = scrollY;
+    const on = () => {
+      const y = scrollY;
+      const d = y - lastY;
+      if (Math.abs(d) < 4) return;
+      setHidden(d > 0 && y > 120);
+      lastY = y;
+    };
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, []);
 
   // the page stays still while the menu is open; Escape closes it
   useEffect(() => {
@@ -42,31 +88,36 @@ export function Nav({ current }: { current?: string }) {
 
   return (
     <>
-      {/* the emblem sits outside the blended header so its colours are never inverted */}
-      <div className="pointer-events-none fixed left-[var(--space-gutter)] top-6 z-40 flex h-9 items-center">
-        <Image src="/images/brand-emblem.png" alt="" width={72} height={74} priority className="size-9 rounded-full" />
-      </div>
-      <header className="fixed inset-x-0 top-0 z-40 mix-blend-difference">
-        <nav className="flex items-center justify-between gap-6 px-[var(--space-gutter)] py-6 text-[#F2EBDD]">
-          <a href={current ? "/" : "#welcome"} onClick={(e) => go(e, to("#welcome"))} className="flex shrink-0 items-center gap-2 font-label text-[0.68rem] tracking-[0.16em] whitespace-nowrap sm:gap-3 sm:text-sm sm:tracking-[0.28em]">
-            <span aria-hidden className="size-9" />
+      <header className={cn("fixed inset-x-0 top-6 z-40 px-[max(0.75rem,calc(var(--space-gutter)-1.25rem))] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]", hidden && "-translate-y-[calc(100%+2rem)]")}>
+        <nav
+          className="relative mx-auto flex w-full max-w-[68rem] items-center justify-between gap-6 rounded-full py-3 pr-3 pl-3 shadow-[0_10px_40px_-18px_rgba(0,0,0,0.45)] ring-1 ring-black/5 backdrop-blur-2xl backdrop-saturate-150 transition-[background-color,color] duration-700 ease-out sm:pr-3 sm:pl-3"
+          style={{ backgroundColor: shade.bg, color: shade.ink }}
+        >
+          <NavAura dark={shade.solid === "#1B140E"} paused={hidden} />
+          <a href={current ? "/" : "#welcome"} onClick={(e) => go(e, to("#welcome"))} className="relative flex shrink-0 items-center gap-2 font-label text-[0.68rem] tracking-[0.16em] whitespace-nowrap sm:gap-3 sm:text-sm sm:tracking-[0.28em]">
+            <Image src="/images/brand-emblem.png" alt="" width={72} height={74} priority className="size-9 rounded-full" />
             SAI GEETHA ASHRAM
           </a>
-          <ul className="hidden gap-7 whitespace-nowrap md:flex lg:gap-10">
+          <ul className="relative hidden gap-6 whitespace-nowrap md:flex lg:gap-8">
             {LINKS.map(([label, href]) => (
               <li key={href}>
-                <a href={href} aria-current={href === current ? "page" : undefined} className="group relative inline-block py-1 font-label text-[0.68rem] tracking-[0.2em] uppercase opacity-80 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:opacity-100 lg:text-[0.72rem]">
+                <a href={href} aria-current={href === current ? "page" : undefined} className="group relative inline-block py-1 font-label text-[0.68rem] tracking-[0.2em] uppercase opacity-75 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:opacity-100 lg:text-[0.72rem]">
                   {label}
                   <span aria-hidden className="absolute inset-x-0 -bottom-0.5 h-px origin-right scale-x-0 bg-current transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-aria-[current=page]:scale-x-100" />
                 </a>
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-3">
-            <a href={to("#visit")} onClick={(e) => go(e, to("#visit"))} className="rounded-full border border-current px-5 py-2 font-label text-[0.68rem] tracking-[0.24em] uppercase transition-colors duration-300 hover:bg-[#F2EBDD] hover:text-[#1B140E] focus-visible:bg-[#F2EBDD] focus-visible:text-[#1B140E] max-[380px]:hidden">
+          <div className="relative flex items-center gap-2">
+            <a
+              href={to("#visit")}
+              onClick={(e) => go(e, to("#visit"))}
+              className="rounded-full px-5 py-2.5 font-label text-[0.68rem] tracking-[0.24em] uppercase transition-opacity duration-300 hover:opacity-85 max-[380px]:hidden"
+              style={{ backgroundColor: shade.ink, color: shade.solid }}
+            >
               Visit
             </a>
-            <button type="button" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)} className="grid size-10 place-content-center gap-[6px] rounded-full border border-current md:hidden">
+            <button type="button" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)} className="grid size-10 place-content-center gap-[6px] rounded-full border border-current/40 md:hidden">
               <span className="block h-px w-4 bg-current" />
               <span className="block h-px w-4 bg-current" />
             </button>
