@@ -47,13 +47,6 @@ export function VisitSection() {
             <li className="flex gap-3"><FontAwesomeIcon icon={faPhone} className="mt-1 size-3.5 text-gold" /><a href="tel:+919491248247" className="hover:text-ivory">+91 94912 48247</a></li>
             <li className="flex gap-3"><FontAwesomeIcon icon={faEnvelope} className="mt-1 size-3.5 text-gold" /><a href="mailto:saigeethaashram@gmail.com" className="hover:text-ivory">saigeethaashram@gmail.com</a></li>
           </ul>
-          <div data-reveal className="mt-8 flex gap-3">
-            {SOCIAL.map(([icon, label, href]) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex size-10 items-center justify-center rounded-full border border-gold/40 text-ivory/80 transition hover:border-gold hover:text-gold">
-                <FontAwesomeIcon icon={icon} className="size-3.5" />
-              </a>
-            ))}
-          </div>
         </div>
 
         <div className="md:col-span-6 md:col-start-7">
@@ -81,11 +74,18 @@ export function VisitSection() {
       </div>
 
       <footer className="border-t border-gold/15 px-[var(--space-gutter)] py-5 text-xs text-ivory/45">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <span className="flex items-center gap-3">
             <Image src="/images/brand-emblem.png" alt="Sai Geetha Ashram emblem" width={72} height={74} className="size-8 rounded-full" />
             © {SITE.name}
           </span>
+          <div className="flex gap-3">
+            {SOCIAL.map(([icon, label, href]) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex size-10 items-center justify-center rounded-full border border-gold/40 text-ivory/80 transition hover:border-gold hover:text-gold">
+                <FontAwesomeIcon icon={icon} className="size-3.5" />
+              </a>
+            ))}
+          </div>
           <span>3D models from Sketchfab (CC BY 4.0) · Dawn HDRI by Greg Zaal, Poly Haven (CC0). Full credits in the repository.</span>
         </div>
       </footer>
