@@ -39,7 +39,7 @@ function UtsavaOverlay() {
         <Plate name="marigold" className="h-full w-full" position="center top" sizes="10vw" />
       </div>
 
-      <div data-sdny-img className="invisible absolute bottom-[18svh] right-0 hidden aspect-[3/2] w-[min(36vw,34rem)] md:block">
+      <div data-sdny-img className="invisible absolute bottom-[18svh] right-0 hidden aspect-[3/2] w-[min(29vw,27rem)] md:block">
         <Plate name="coconuts" className="h-full w-full rounded-sm" sizes="36vw" />
       </div>
 
@@ -84,7 +84,7 @@ function UtsavaOverlay() {
 
 export function UtsavaSection() {
   return (
-    <Stage id="utsava" label="Utsava, the celebration of life" length={2.6} tone="#24110A" Scene={UtsavaScene}>
+    <Stage id="utsava" label="Utsava, the celebration of life" length={2.6} tone="#24110A" edges="none" Scene={UtsavaScene}>
       <UtsavaOverlay />
     </Stage>
   );

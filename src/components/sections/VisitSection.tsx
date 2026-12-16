@@ -6,10 +6,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons";
 import { faFacebookF, faInstagram, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { Eyebrow } from "@/components/ui/Type";
-import { Plate } from "@/components/ui/Plate";
-import { CloudSeam } from "@/components/ui/CloudSeam";
 import { useParallax } from "@/animations/scroll/useChapter";
 import { useReveal } from "@/animations/gsap/useReveal";
+import { CloudSeam } from "@/components/ui/CloudSeam";
 import { SITE } from "@/constants/site";
 
 const PROGRAMMES = [
@@ -34,24 +33,10 @@ export function VisitSection() {
 
   return (
     <section ref={ref} id="visit" data-tone="#0F2A1D" aria-label="Programmes and visit" className="relative overflow-hidden text-ivory">
-      <div className="relative h-[90svh] overflow-hidden">
-        {/* no top edge: the dusk photo and tint fade in from the live page colour,
-            and a cloud band hides any remaining line (as in Nature) */}
-        <div data-speed="-10" className="absolute inset-[-10%_0] [mask-image:linear-gradient(to_bottom,transparent_8%,black_45%)]">
-          <Plate name="dusk" className="h-full w-full" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-forest-deep/30 to-forest-deep" />
-        <CloudSeam className="absolute left-0 top-0 h-[24svh] w-full" />
-        <div className="relative mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-[var(--space-gutter)] text-center">
-          <p data-reveal className="font-display text-[length:var(--text-h2)] font-light italic leading-snug">
-            When there is no separate Buddhist air, Christian water, Muslim ether, Zoroastrian fire
-            or Hindu earth, is your God different from mine? Are you different from me?
-          </p>
-          <p data-reveal className="mt-8 font-label text-xs uppercase tracking-[0.32em] text-gold-soft">Sadguru Sai Kumar Babaji</p>
-        </div>
-      </div>
+      {/* the same mist, from the Seva ground into the forest */}
+      <CloudSeam className="pointer-events-none absolute left-0 top-0 h-[22svh] w-full" />
 
-      <div className="mx-auto grid max-w-7xl gap-16 px-[var(--space-gutter)] pb-24 md:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl gap-16 px-[var(--space-gutter)] relative pt-[10svh] pb-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <div data-reveal><Eyebrow className="text-gold-soft">VIII · Visit</Eyebrow></div>
           <h2 data-reveal className="mt-5 font-display text-[length:var(--text-h1)] font-light leading-none">
@@ -95,7 +80,7 @@ export function VisitSection() {
         </div>
       </div>
 
-      <footer className="border-t border-gold/15 px-[var(--space-gutter)] py-8 text-xs text-ivory/45">
+      <footer className="border-t border-gold/15 px-[var(--space-gutter)] py-5 text-xs text-ivory/45">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4">
           <span className="flex items-center gap-3">
             <Image src="/images/brand-emblem.png" alt="Sai Geetha Ashram emblem" width={72} height={74} className="size-8 rounded-full" />

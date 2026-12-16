@@ -10,6 +10,7 @@ import { BalanceSection } from "@/components/sections/BalanceSection";
 import { PlacesSection } from "@/components/sections/PlacesSection";
 import { EventsSection } from "@/components/sections/EventsSection";
 import { UtsavaSection } from "@/components/sections/UtsavaSection";
+import { ServiceSection } from "@/components/sections/ServiceSection";
 import { VisitSection } from "@/components/sections/VisitSection";
 
 /**
@@ -18,10 +19,6 @@ import { VisitSection } from "@/components/sections/VisitSection";
  */
 /** Every model the 3D stages use: fetched from the first byte of HTML, in parallel with the JS. */
 const PRELOAD = [
-  "/models/architecture/yoga-barn.glb",
-  "/models/people/meditating-man.glb",
-  "/models/people/meditating-woman-saree.glb",
-  "/models/people/seated-meditation.glb",
   "/models/spiritual/diya.glb",
   "/models/meditation/meditating-figure.glb",
   "/models/spiritual/lotus-bloom.glb",
@@ -46,6 +43,7 @@ export default function Home() {
         <PlacesSection />
         <EventsSection />
         <UtsavaSection />
+        <ServiceSection />
         <VisitSection />
       </main>
     </>

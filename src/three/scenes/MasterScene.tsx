@@ -32,7 +32,7 @@ import { journey, type Progress } from "@/three/journey/store";
  */
 const PORTRAIT = "/images/our-master/sadguruji-portrait.jpg";
 
-function Portrait({ progress }: { progress: Progress }) {
+function Portrait({ progress, shift = 0 }: { progress: Progress; shift?: number }) {
   const map = useTexture(PORTRAIT);
   const size = useThree((s) => s.size);
   const material = useMemo(() => {
@@ -66,9 +66,9 @@ function Portrait({ progress }: { progress: Progress }) {
     const o = open.current;
     u.uOpen!.value = o * o * (3 - 2 * o);
     u.uTime!.value = clock.elapsedTime;
-    u.uScale!.value = (tall ? 0.86 : 1.16) * (1.05 - 0.05 * o + t * 0.22);
-    u.uFocus!.value.set(0.5 + journey.pointerSmooth.x * 0.004, (tall ? 0.77 : 0.665) + t * 0.1);
-    u.uFade!.value = 1 - MathUtils.smoothstep(t, 0.2, 0.42);
+    u.uScale!.value = (tall ? 0.86 : 1.16) * (1.05 - 0.05 * o + t * (shift ? 0.45 : 0.22));
+    u.uFocus!.value.set(0.5 - (tall ? 0 : shift) + journey.pointerSmooth.x * 0.004, (tall ? 0.77 : shift ? 0.56 : 0.665) + t * (shift ? 0.18 : 0.1));
+    u.uFade!.value = 1 - (shift ? MathUtils.smoothstep(t, 0.68, 1.02) : MathUtils.smoothstep(t, 0.2, 0.42));
   });
   return (
     <mesh material={material} frustumCulled={false} renderOrder={-10}>
@@ -176,7 +176,7 @@ function Branch({ twig, seed }: { twig: Twig; seed: number }) {
   );
 }
 
-function Branches({ progress }: { progress: Progress }) {
+function Branches({ progress, home = false }: { progress: Progress; home?: boolean }) {
   const refs = useRef<(Group | null)[]>([]);
   const size = useThree((s) => s.size);
   const eased = useRef(0);
@@ -191,7 +191,10 @@ function Branches({ progress }: { progress: Progress }) {
       const side = TWIGS[i]!.side;
       const k = tall ? 0.42 : 1;
       g.scale.setScalar(k);
-      g.position.set(side * (part * 2.6 - (tall ? -(size.width / size.height) * 1.9 + 3.45 * k : inset)), part * 0.7 - (tall ? 0.42 : 0), part * 1.2);
+      // Home: the right-hand twigs keep clear of the face, and each layer drifts at its own depth
+      const clear = home && !tall && side === 1 ? 0.75 : 0;
+      const depth = home ? (TWIGS[i]!.back ? 0.5 : 1.25) : 1;
+      g.position.set(side * (clear + part * 2.6 * depth - (tall ? -(size.width / size.height) * 1.9 + 3.45 * k : inset)), part * 0.7 * depth - (tall ? 0.42 : 0), part * 1.2 * depth);
       g.rotation.z = Math.sin(clock.elapsedTime * 0.4 + i * 1.9) * 0.012 + side * part * 0.12;
       g.visible = part < 0.999 && !(tall && ![0, 2, 6, 7].includes(i)); // on a phone: one branch and one faint one a side
     });
@@ -230,7 +233,7 @@ function Conch({ progress }: { progress: Progress }) {
   );
 }
 
-export function MasterScene({ progress }: { progress: Progress }) {
+export function MasterScene({ progress, shift = 0, conch = true }: { progress: Progress; /** Moves the portrait to the right on wide screens (Home) */ shift?: number; conch?: boolean }) {
   useFrame(({ camera }, dt) => {
     journey.pointerSmooth.lerp(journey.pointer, 1 - Math.exp(-dt * 3));
     camera.position.set(journey.pointerSmooth.x * 0.14, journey.pointerSmooth.y * 0.08, 6);
@@ -238,12 +241,15 @@ export function MasterScene({ progress }: { progress: Progress }) {
   });
   return (
     <>
-      <Portrait progress={progress} />
+      <Portrait progress={progress} shift={shift} />
       <hemisphereLight args={["#cfe0d2", "#2c2014", 0.55]} />
       <directionalLight position={[3, 5, 4]} intensity={2.6} color="#ffe2b0" />
       <directionalLight position={[-5, 1, -3]} intensity={2.2} color="#e0a75a" />
-      <Branches progress={progress} />
-      <Conch progress={progress} />
+      <Branches progress={progress} home={shift !== 0} />
+      {conch && <Conch progress={progress} />}
     </>
   );
 }
+
+/** Home: the same opening, with the portrait to the right so the welcome reads on the left. */
+export const HomeMasterScene = ({ progress }: { progress: Progress }) => <MasterScene progress={progress} shift={-0.2} conch={false} />;
