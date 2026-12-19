@@ -95,7 +95,7 @@ export function Nav({ current }: { current?: string }) {
       <header className={cn("fixed inset-x-0 top-6 z-40 px-[max(0.75rem,calc(var(--space-gutter)-1.25rem))] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]", hidden && "-translate-y-[calc(100%+2rem)]")}>
         <div className="relative mx-auto w-full xl:w-fit">
         <nav
-          className="relative mx-auto flex w-full max-w-full items-center justify-between gap-6 rounded-full xl:w-fit xl:gap-10 py-3 pr-3 pl-3 shadow-[0_10px_40px_-18px_rgba(0,0,0,0.45)] ring-1 ring-black/5 backdrop-blur-2xl backdrop-saturate-150 transition-[background-color,color] duration-700 ease-out sm:pr-3 sm:pl-3"
+          className="relative mx-auto flex w-full max-w-full items-center justify-between gap-6 rounded-full xl:w-fit xl:gap-10 py-3 pr-3 pl-3 shadow-[0_10px_40px_-18px_rgba(0,0,0,0.45)] ring-1 ring-black/5 backdrop-blur-2xl backdrop-saturate-150 transition-[background-color,color] duration-700 ease-out sm:pl-3 xl:pr-8"
           style={{ backgroundColor: shade.bg, color: shade.ink }}
         >
           <NavAura dark={shade.solid === "#1B140E"} paused={hidden} />
@@ -113,20 +113,10 @@ export function Nav({ current }: { current?: string }) {
               </li>
             ))}
           </ul>
-          <div className="relative flex items-center gap-2">
-            <a
-              href={to("#visit")}
-              onClick={(e) => go(e, to("#visit"))}
-              className="rounded-full px-5 py-2.5 font-label text-[0.68rem] tracking-[0.24em] uppercase transition-opacity duration-300 hover:opacity-85 max-[380px]:hidden"
-              style={{ backgroundColor: shade.ink, color: shade.solid }}
-            >
-              Visit
-            </a>
-            <button type="button" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)} className="grid size-10 place-content-center gap-[6px] rounded-full border border-current/40 xl:hidden">
-              <span className="block h-px w-4 bg-current" />
-              <span className="block h-px w-4 bg-current" />
-            </button>
-          </div>
+          <button type="button" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)} className="relative grid shrink-0 size-10 place-content-center gap-[6px] rounded-full border border-current/40 xl:hidden">
+            <span className="block h-px w-4 bg-current" />
+            <span className="block h-px w-4 bg-current" />
+          </button>
         </nav>
         {/* part of the header, but its own pill: tucked under the bar's right end */}
         <a
@@ -143,26 +133,27 @@ export function Nav({ current }: { current?: string }) {
         </div>
       </header>
 
-      {/* phone menu: the four pages, large */}
+      {/* phone menu: the pages, large */}
       <div
         id="menu"
+        data-lenis-prevent
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
         inert={!open}
         className={cn(
-          "fixed inset-0 z-[55] flex flex-col bg-[#1B140E] px-[var(--space-gutter)] pt-6 pb-10 text-[#F2EBDD] transition-[clip-path] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] xl:hidden",
+          "fixed inset-0 z-[55] flex flex-col overflow-y-auto overscroll-contain bg-[#1B140E] px-[var(--space-gutter)] pt-6 pb-10 text-[#F2EBDD] transition-[clip-path] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] xl:hidden",
           open ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]",
         )}
       >
-        <div className="flex h-10 items-center justify-between">
+        <div className="flex h-10 shrink-0 items-center justify-between">
           <span className="font-label text-[0.68rem] tracking-[0.16em]">SAI GEETHA ASHRAM</span>
           <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="relative size-10 rounded-full border border-current">
             <span className="absolute top-1/2 left-1/2 h-px w-4 -translate-x-1/2 rotate-45 bg-current" />
             <span className="absolute top-1/2 left-1/2 h-px w-4 -translate-x-1/2 -rotate-45 bg-current" />
           </button>
         </div>
-        <ul className="mt-auto grid gap-2">
+        <ul className="mt-auto grid gap-2 pt-8">
           {LINKS.map(([label, href], i) => (
             <li key={href} className={cn("transition-all duration-700 ease-out", open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0")} style={{ transitionDelay: open ? `${200 + i * 70}ms` : "0ms" }}>
               <a href={href} aria-current={href === current ? "page" : undefined} onClick={() => setOpen(false)} className="flex items-baseline gap-4 border-b border-[#F2EBDD]/15 py-4 font-display text-[clamp(2rem,9vw,3rem)] leading-none tracking-[-0.03em] aria-[current=page]:text-[#e8c27a]">
@@ -172,12 +163,9 @@ export function Nav({ current }: { current?: string }) {
             </li>
           ))}
         </ul>
-        <a href="https://saigeethaashram.org/donations-2/" target="_blank" rel="noreferrer" className="mt-10 self-start flex items-center gap-2 rounded-full border border-current/40 px-6 py-3 font-label text-xs tracking-[0.24em] uppercase">
+        <a href="https://saigeethaashram.org/donations-2/" target="_blank" rel="noreferrer" className="mt-8 self-start flex items-center gap-2 rounded-full border border-current/40 px-6 py-3 font-label text-xs tracking-[0.24em] uppercase">
           <FontAwesomeIcon icon={faHandHoldingHeart} className="size-3.5" />
           Contributions
-        </a>
-        <a href={to("#visit")} onClick={(e) => (setOpen(false), go(e, to("#visit")))} className="mt-4 self-start rounded-full border border-current px-6 py-3 font-label text-xs tracking-[0.24em] uppercase">
-          Visit
         </a>
       </div>
     </>
