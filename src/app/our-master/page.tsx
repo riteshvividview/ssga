@@ -3,7 +3,9 @@ import { BackgroundFlow } from "@/components/layout/BackgroundFlow";
 import { PageLoader } from "@/components/layout/PageLoader";
 import { TextMotion } from "@/components/layout/TextMotion";
 import { Nav } from "@/components/navigation/Nav";
-import { AshramsSection, BlessedSection, ClosingSection, ForestSection, MasterSection, UnseenHandSection } from "@/components/sections/our-master/OurMaster";
+import { AshramsSection, BlessedSection, ForestSection, MasterSection, UnseenHandSection } from "@/components/sections/our-master/OurMaster";
+import { PlainContact } from "@/components/sections/PlainContact";
+import { MASTER_TONES } from "@/constants/ourMaster";
 import { MASTER_STAGES } from "@/three/readiness";
 
 export const metadata: Metadata = {
@@ -25,8 +27,8 @@ export default function OurMasterPage() {
         <UnseenHandSection />
         <ForestSection />
         <AshramsSection />
-        <ClosingSection />
       </main>
+      <PlainContact background={MASTER_TONES.close} />
     </>
   );
 }

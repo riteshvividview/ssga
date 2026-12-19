@@ -9,7 +9,7 @@ export const INNER_STAGES: readonly string[] = [];
 export const HEALTH_STAGES: readonly string[] = ["mortar"];
 export const PLUG_IN_STAGES: readonly string[] = ["plug-in"];
 export const ABOUT_STAGES: readonly string[] = ["contact"];
-export const UTTARADHIKARI_STAGES: readonly string[] = ["petals"];
+export const UTTARADHIKARI_STAGES: readonly string[] = [];
 export const MASTER_STAGES: readonly string[] = [];
 
 const ready = new Set<string>();

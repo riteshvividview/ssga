@@ -3,7 +3,7 @@
  * Do not reword. Source: https://saigeethaashram.org/uttaradhikari/
  */
 export const GURU_PARENT = [
-  "It is the rare and unique indeed to have a GURU who himself is a parent.",
+  "It is rare and unique indeed to have a GURU who himself is a parent.",
   "The greatness and significance of daughter/disciple relationship with the GURU is beyond description.",
 ] as const;
 
@@ -68,17 +68,5 @@ export const FOOTSTEPS = {
   steps: "Walking in the footsteps of Sadguruji, she has undertaken all his projects and is on the path of completing them successfully.",
 } as const;
 
-/** Page colours: jasmine, kumkum, turmeric, morning sky, the dark of the temple door. */
-export const UTTARA_TONES = { jasmine: "#FFF9EE", kumkum: "#56090F", turmeric: "#F6D68F", sky: "#DDEBE9", door: "#0C0604" } as const;
-
-/**
- * Pictures still to be made (prompts: uttaradhikaripageimgprompts.html). Save a file with the
- * given name in public/images/uttaradhikari/ and the page shows it; it is complete without them.
- */
-export const UTTARA_SLOTS = {
-  kriya: { file: "hands-on-tree.jpg", alt: "Two open palms resting on the bark of an old tree" },
-  herbs: { file: "ayurvedic-herbs.jpg", alt: "Fresh ayurvedic herbs and a brass mortar on stone" },
-  school: { file: "school-under-tree.jpg", alt: "Wooden slates and sunflowers on a mat under a tree" },
-} as const;
-export type UttaraSlot = keyof typeof UTTARA_SLOTS;
-export type UttaraPhotos = Partial<Record<UttaraSlot, true>>;
+/** Page colours: jasmine, and kumkum for one passage and the foot of the page. */
+export const UTTARA_TONES = { jasmine: "#FFF9EE", kumkum: "#56090F" } as const;

@@ -135,12 +135,6 @@ h3 {
   font-family: var(--font-serif);
 }
 
-/* Uttaradhikari: so do her name and title */
-html:not(.revealed) #threshold h1,
-html:not(.revealed) #threshold [data-sub] {
-  visibility: hidden;
-}
-
 /* Sync with Nature */
 html:not(.revealed) :is(#breathe, #vsk, #plug-in) h1,
 html:not(.revealed) :is(#breathe, #vsk, #plug-in) [data-sub] {
