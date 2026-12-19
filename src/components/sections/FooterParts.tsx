@@ -1,0 +1,61 @@
+import Image from "next/image";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faFacebookF, faInstagram, faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { Eyebrow } from "@/components/ui/Type";
+import { SITE } from "@/constants/site";
+import { cn } from "@/lib/cn";
+
+const PAGES = [
+  ["About Us", "/about-us"],
+  ["Our Master", "/our-master"],
+  ["Uttaradhikari", "/uttaradhikari"],
+  ["Sync with Nature", "/sync-with-nature"],
+  ["Inner Balance", "/inner-balance"],
+  ["Health & Wellness", "/health-and-wellness"],
+] as const;
+
+const SOCIAL = [
+  [faFacebookF, "Facebook", "https://www.facebook.com/saigeethaashram.org"],
+  [faYoutube, "YouTube", "https://www.youtube.com/user/sgashram"],
+  [faInstagram, "Instagram", "https://www.instagram.com/saigeethaashram/"],
+] as const;
+
+/** The site's pages, in two columns read downwards. `compact` has lower rows, for the plain pages. */
+export function FooterPages({ current, compact }: { current?: string; compact?: boolean }) {
+  return (
+    <>
+      <Eyebrow className="text-gold-soft">Pages</Eyebrow>
+      <ul className={cn("grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-8 md:gap-x-12", compact ? "mt-3" : "mt-5")}>
+        {PAGES.map(([label, href]) => (
+          <li key={href} className="border-t border-gold/20">
+            <a href={href} aria-current={href === current ? "page" : undefined} className={cn("group flex h-full items-center justify-between gap-3 font-display leading-tight text-ivory/85 transition-colors hover:text-gold-soft aria-[current=page]:text-gold-soft", compact ? "py-3 text-base md:py-3.5 md:text-xl" : "py-5 text-lg md:py-7 md:text-2xl")}>
+              {label}
+              <span aria-hidden className="text-base text-gold/60 transition-transform group-hover:translate-x-1 max-sm:hidden">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export function FooterBrand() {
+  return (
+    <span className="flex items-center gap-3">
+      <Image src="/images/brand-emblem.png" alt="Sai Geetha Ashram emblem" width={72} height={74} className="size-8 rounded-full" />
+      © {SITE.name}
+    </span>
+  );
+}
+
+export function SocialLinks() {
+  return (
+    <div className="flex gap-3">
+      {SOCIAL.map(([icon, label, href]) => (
+        <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex size-10 items-center justify-center rounded-full border border-gold/40 text-ivory/80 transition hover:border-gold hover:text-gold">
+          <FontAwesomeIcon icon={icon} className="size-3.5" />
+        </a>
+      ))}
+    </div>
+  );
+}

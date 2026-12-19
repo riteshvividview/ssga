@@ -1,30 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons";
-import { faFacebookF, faInstagram, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { Eyebrow } from "@/components/ui/Type";
 import { useParallax } from "@/animations/scroll/useChapter";
 import { useReveal } from "@/animations/gsap/useReveal";
 import { CloudSeam } from "@/components/ui/CloudSeam";
 import { SITE } from "@/constants/site";
-
-const PAGES = [
-  ["About Us", "/about-us"],
-  ["Our Master", "/our-master"],
-  ["Uttaradhikari", "/uttaradhikari"],
-  ["Sync with Nature", "/sync-with-nature"],
-  ["Inner Balance", "/inner-balance"],
-  ["Health & Wellness", "/health-and-wellness"],
-] as const;
-
-const SOCIAL = [
-  [faFacebookF, "Facebook", "https://www.facebook.com/saigeethaashram.org"],
-  [faYoutube, "YouTube", "https://www.youtube.com/user/sgashram"],
-  [faInstagram, "Instagram", "https://www.instagram.com/saigeethaashram/"],
-] as const;
+import { FooterBrand, FooterPages, SocialLinks } from "./FooterParts";
 
 /** VII · Visit: how to reach the Ashram, the site links and the footer. */
 export function VisitSection() {
@@ -52,35 +36,15 @@ export function VisitSection() {
         </div>
 
         <nav data-reveal aria-label="Pages" className="md:col-span-7">
-          <Eyebrow className="text-gold-soft">Pages</Eyebrow>
-          {/* two columns, read downwards */}
-          <ul className="mt-5 grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-8 md:gap-x-12">
-            {PAGES.map(([label, href]) => (
-              <li key={href} className="border-t border-gold/20">
-                <a href={href} className="group flex h-full items-center justify-between gap-3 py-5 font-display text-lg leading-tight text-ivory/85 transition-colors hover:text-gold-soft md:py-7 md:text-2xl">
-                  {label}
-                  <span aria-hidden className="text-base text-gold/60 transition-transform group-hover:translate-x-1 max-sm:hidden">→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <FooterPages />
         </nav>
       </div>
       </div>
 
       <footer className="border-t border-gold/15 px-[var(--space-gutter)] py-5 text-xs text-ivory/45">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-          <span className="flex items-center gap-3">
-            <Image src="/images/brand-emblem.png" alt="Sai Geetha Ashram emblem" width={72} height={74} className="size-8 rounded-full" />
-            © {SITE.name}
-          </span>
-          <div className="flex gap-3">
-            {SOCIAL.map(([icon, label, href]) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex size-10 items-center justify-center rounded-full border border-gold/40 text-ivory/80 transition hover:border-gold hover:text-gold">
-                <FontAwesomeIcon icon={icon} className="size-3.5" />
-              </a>
-            ))}
-          </div>
+          <FooterBrand />
+          <SocialLinks />
           <span>3D models from Sketchfab (CC BY 4.0) · Dawn HDRI by Greg Zaal, Poly Haven (CC0). Full credits in the repository.</span>
         </div>
       </footer>

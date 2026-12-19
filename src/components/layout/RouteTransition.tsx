@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useLayoutEffect, useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useLenis } from "@/animations/scroll/SmoothScroll";
 import { REVEAL_EVENT, isRevealed } from "./PageLoader";
 
 /*
@@ -49,6 +50,18 @@ const ASSETS = [
 
 export function RouteTransition() {
   const router = useRouter();
+  const pathname = usePathname();
+  const lenis = useLenis();
+  const shownPath = useRef(pathname);
+
+  // Every page opens at its top, before it is painted. (A link to a section, "/#visit", is
+  // scrolled to afterwards by the PageLoader.)
+  useLayoutEffect(() => {
+    if (shownPath.current === pathname) return;
+    shownPath.current = pathname;
+    window.scrollTo(0, 0);
+    lenis?.scrollTo(0, { immediate: true, force: true });
+  }, [pathname, lenis]);
 
   // catch internal links and open them in place
   useEffect(() => {

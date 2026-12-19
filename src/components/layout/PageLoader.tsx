@@ -70,6 +70,7 @@ function Arrive({ stages: wanted = HOME_STAGES }: { stages?: readonly string[] }
     lenis?.start();
     document.documentElement.style.overflow = "";
     if (at) {
+      lenis?.resize(); // it still holds the last page's height
       if (lenis) lenis.scrollTo(at, { immediate: true, force: true });
       else at.scrollIntoView();
     }

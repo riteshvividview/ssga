@@ -28,7 +28,7 @@ export default function OurMasterPage() {
         <ForestSection />
         <AshramsSection />
       </main>
-      <PlainContact background={MASTER_TONES.close} />
+      <PlainContact background={MASTER_TONES.close} current="/our-master" />
     </>
   );
 }

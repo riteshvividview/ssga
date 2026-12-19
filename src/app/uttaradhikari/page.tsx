@@ -40,7 +40,7 @@ export default function Uttaradhikari() {
         <CareSection />
         <FootstepsSection />
       </main>
-      <PlainContact background={UTTARA_TONES.kumkum} />
+      <PlainContact background={UTTARA_TONES.kumkum} current="/uttaradhikari" />
     </>
   );
 }

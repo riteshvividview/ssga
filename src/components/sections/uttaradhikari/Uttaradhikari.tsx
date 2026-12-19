@@ -17,7 +17,7 @@ export function OpeningSection() {
   return (
     <section id="threshold" data-tone={TONE} data-no-split aria-labelledby="uttara-title" className={cn(SECTION, "pt-[clamp(7.5rem,15svh,9rem)]")}>
       <div className={cn(ROW, "items-start md:grid-cols-[5fr_7fr]! md:gap-x-[clamp(2rem,4vw,4rem)]")}>
-        <div>
+        <div className="md:pt-8">
           <h1 id="uttara-title" className="text-[clamp(2.8rem,1.6rem+3.8vw,5.2rem)] leading-none! tracking-[-0.04em] text-[#8c0f18]">Ma Srikeerthi</h1>
           <p className="mt-5 font-label text-sm tracking-[0.3em] uppercase">Uttaradhikari</p>
           <p className={cn(LINE, "mt-8")}>{GURU_PARENT[0]}</p>
