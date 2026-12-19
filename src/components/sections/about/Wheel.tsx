@@ -3,8 +3,13 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
+import { EB_Garamond, Marcellus } from "next/font/google";
 import { PLACES } from "@/constants/aboutUs";
 import { cn } from "@/lib/cn";
+
+/** Only for the words of this section (client's wish): a classic, temple-inscription face for the names, an old book face for the text. */
+const nameFace = Marcellus({ subsets: ["latin"], weight: "400", display: "swap" });
+const textFace = EB_Garamond({ subsets: ["latin"], weight: ["500"], display: "swap" });
 
 const SRC = "/images/ashram/places/";
 const STEP = 360 / PLACES.length;
@@ -93,15 +98,17 @@ export function WheelSection() {
               <Image src={SRC + p.image} alt={p.alt} width={1121} height={1402} sizes="(min-width: 768px) 1px, 80vw" className="relative mx-auto w-[82%] rounded-[0.4rem]" />
             </div>
             <span className="sr-only max-md:hidden">{p.alt}</span>
-            <h2 id={`${p.id}-name`} className="relative text-[clamp(2.3rem,1.3rem+3.6vw,5rem)] leading-[1.14]! tracking-[-0.035em] text-balance" style={{ color: p.strong }}>
+            <h2 id={`${p.id}-name`} className="relative text-[clamp(2.3rem,1.3rem+3.6vw,5rem)] leading-[1.14]! tracking-[-0.01em] text-balance" style={{ color: p.strong, ...nameFace.style }}>
               {p.name}
             </h2>
             {p.text.map((t) => (
               <p
                 key={t}
                 className={cn(
-                  "relative mt-6 max-w-[40rem] text-pretty",
-                  t[0] === "!" ? "font-display text-[clamp(1.2rem,1rem+0.95vw,1.75rem)] leading-[1.34] tracking-[-0.012em]" : "text-[clamp(1.02rem,0.97rem+0.28vw,1.18rem)] leading-[1.62]",
+                  textFace.className,
+                  // Garamond draws small: match the size the text had before
+                  "relative mt-6 max-w-[40rem] text-pretty [font-size-adjust:0.47]",
+                  t[0] === "!" ? "text-[clamp(1.2rem,1rem+0.95vw,1.75rem)] leading-[1.34]" : "text-[clamp(1.02rem,0.97rem+0.28vw,1.18rem)] leading-[1.62]",
                 )}
               >
                 {t.replace(/^!/, "")}
