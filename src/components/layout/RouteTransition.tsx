@@ -24,6 +24,8 @@ const ROUTES = [
   "/inner-balance/guidelines",
   "/health-and-wellness",
   "/contributions",
+  "/utsava",
+  "/sarva-dosha",
   "/health-and-wellness/new-life",
   "/health-and-wellness/taming-the-toxins",
   "/health-and-wellness/ph-balance",

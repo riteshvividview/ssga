@@ -36,14 +36,19 @@ export function UtsavaSection() {
                 On the last Sunday of every December, lakhs of devotees gather beneath the divine trees and
                 break coconuts together to shatter negativity and honour the five elements and Mother Earth.
               </p>
-              <a
-                href="https://saigeethaashram.org/register/sdny_puja_list"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-3 border-b border-gold/60 pb-1 font-label text-xs uppercase tracking-[0.28em] text-gold-soft transition-colors hover:text-ivory"
-              >
-                Register for the Saptah Homam <FontAwesomeIcon icon={faArrowRight} className="size-3" />
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <a href="/sarva-dosha" className="inline-flex items-center gap-3 border-b border-gold/60 pb-1 font-label text-xs uppercase tracking-[0.28em] text-gold-soft transition-colors hover:text-ivory">
+                  Learn more <FontAwesomeIcon icon={faArrowRight} className="size-3" />
+                </a>
+                <a
+                  href="https://saigeethaashram.org/register/sdny_puja_list"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-3 border-b border-gold/60 pb-1 font-label text-xs uppercase tracking-[0.28em] text-gold-soft transition-colors hover:text-ivory"
+                >
+                  Register for the Saptah Homam <FontAwesomeIcon icon={faArrowRight} className="size-3" />
+                </a>
+              </div>
             </div>
           </div>
 
@@ -52,7 +57,12 @@ export function UtsavaSection() {
           </div>
         </div>
 
-        <ul data-reveal className="mt-12 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-gold/25 pt-7">
+        <div data-reveal className="mt-12 flex justify-center">
+          <a href="/utsava" className="inline-flex items-center gap-3 rounded-full border border-gold-soft/50 px-6 py-3 font-label text-xs uppercase tracking-[0.3em] text-ivory transition-colors hover:bg-gold-soft hover:text-[#1b140e]">
+            All the celebrations <span aria-hidden>→</span>
+          </a>
+        </div>
+        <ul data-reveal className="mt-8 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-gold/25 pt-7">
           {FESTIVALS.map((f) => (
             <li key={f} className="font-display text-lg italic text-ivory/70">{f}</li>
           ))}
