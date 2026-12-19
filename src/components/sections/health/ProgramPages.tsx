@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/animations/gsap";
-import { HW_CONTACT } from "@/constants/healthWellness";
+import { HW_CONTACT, HW_PROGRAMMES } from "@/constants/healthWellness";
 import { EXTRA, NEW_LIFE, PH, TAMING } from "@/constants/healthPrograms";
 import { cn } from "@/lib/cn";
 import { still } from "../inner/gl";
@@ -30,7 +30,9 @@ export const HP_TONES = { leaf: "#f4f1e4", sap: "#e6ecd9", grove: "#1d3a2a", dus
 const LABEL = "font-label text-xs tracking-[0.34em] uppercase";
 const PAD = "py-[clamp(2.5rem,6svh,4.5rem)]";
 const INK = "text-[#1d3a2a]";
-const join = (name: string) => `mailto:${HW_CONTACT.email}?subject=${encodeURIComponent(`Join our program: ${name}`)}`;
+/** Programmes that take bookings on thecuringtree.in: "Join" opens the guidelines page there. */
+const GUIDELINES: Record<string, string> = Object.fromEntries(HW_PROGRAMMES.map((p) => [p.name, p.join]));
+const join = (name: string) => GUIDELINES[name] ?? `mailto:${HW_CONTACT.email}?subject=${encodeURIComponent(`Join our program: ${name}`)}`;
 
 const Leaf = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 16 16" aria-hidden className={cn("size-3.5 shrink-0", className)}>
@@ -75,7 +77,7 @@ function JoinBack({ name, join: label, back }: { name: string; join: string; bac
         <a href="/health-and-wellness#programs" className="group inline-flex items-center gap-3 font-label text-xs tracking-[0.28em] text-[#f4f1e4]/70 uppercase hover:text-[#f4f1e4]">
           <span aria-hidden className="transition-transform group-hover:-translate-x-1">←</span> {back}
         </a>
-        <a href={join(name)} className="inline-flex items-center gap-3 rounded-full bg-[#f2c98a] px-8 py-3.5 font-label text-xs tracking-[0.26em] text-[#1d3a2a] uppercase transition-colors hover:bg-[#f4f1e4]">
+        <a href={join(name)} {...(GUIDELINES[name] ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex items-center gap-3 rounded-full bg-[#f2c98a] px-8 py-3.5 font-label text-xs tracking-[0.26em] text-[#1d3a2a] uppercase transition-colors hover:bg-[#f4f1e4]">
           {label} <span aria-hidden>→</span>
         </a>
       </div>

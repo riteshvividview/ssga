@@ -42,16 +42,15 @@ export const HW_WHY = {
   ],
 } as const;
 
-export const HW_PROGRAMS = {
-  pre: "Choose Your",
-  title: "WELLNESS PROGRAM...",
-  list: [
-    { name: "New Life", tag: "A quick fix matching your busy schedule", days: 3, text: "stay @ TCT , Including Colon Cleansing, Fasting , jucing, Detox Ayurvedic supplements, alternative treatments.", cta: "Step-into-Newlife", img: "/images/health-wellness/new-life-juice.webp" },
-    { name: "Taming the Toxins", tag: null, days: 7, text: "7 days deep cellular level cleansing program designed on the guidelines of Panchakarma & Panchabhuta effectively promoting tridosha balance, liver, kidney, lung, skin, blood, gut and colon detoxification.", cta: "Tame your Toxins", img: "/images/health-wellness/toxins-turmeric.webp" },
-    { name: "pH Balance", tag: null, days: 14, text: "14 days deep cellular level cleansing program designed on the principles of Naturotherapy and an integrated approach, effectively promoting body’s Acid-Alkaline balance to weed out the root cause of hormonal imbalance, stubborn weight, organ degeneration and dysfunction.", cta: "Balance pH", img: "/images/health-wellness/ph-lemon.webp" },
-    { name: "Reverse Diabetes", tag: "Diabetes De-coded.", days: 21, text: "21 days deep cellular level cleansing program designed to defeat type 2 diabetes naturally with a healthy lifestyle. Live a drug free, pain free, healthy life.", cta: "Coming Soon....", img: "/images/health-wellness/diabetes-mint.webp" },
-  ],
-} as const;
+const TCT = "https://thecuringtree.in/programmes/";
+
+/** The four current programmes, word for word from thecuringtree.in/programmes. "Join In" opens each one's guidelines page there. */
+export const HW_PROGRAMMES = [
+  { name: "DIA-Beat / SPINE Reset", tag: "14 Days | Metabolic Reset", text: "Restores cellular alkalinity to weed out insulin resistance and reverse metabolic dysfunction.", img: "/images/health-wellness/tct-diabeat.webp", details: `${TCT}diabeat/`, join: `${TCT}diabeat/guidelines/` },
+  { name: "Inflame-Ease", tag: "7 Days | Elevate Your Vitality", text: "A precision biological reset – transformation at the molecular level for individuals whose health has been silently – and systemically – compromised by chronic inflammation", img: "/images/health-wellness/tct-inflame-ease.webp", details: `${TCT}inflame-ease/`, join: `${TCT}inflame-ease/guidelines/` },
+  { name: "Taming the Toxins", tag: "Reclaim Your Health.", text: "A premium 7-day Ayurvedic systemic intervention, purifying your source, not managing your symptoms.", img: "/images/health-wellness/tct-taming-toxins.webp", details: "/health-and-wellness/taming-the-toxins", join: `${TCT}taming-the-toxins/guidelines/` },
+  { name: "New Life", tag: "3 Days | Pause the Busy. Purify the Source.", text: "An exclusive, short-term wellness program engineered for individuals who need a profound physical reset without a strain on their schedules.", img: "/images/health-wellness/tct-new-life.webp", details: "/health-and-wellness/new-life", join: `${TCT}new-life/guidelines/` },
+] as const;
 
 export const HW_HOW = {
   title: "How our cleanse programs work?",
@@ -96,5 +95,5 @@ export const HW_PHASES = [
 
 export const HW_CONTACT = { phone: "9491720099", email: "tct.tree@gmail.com", register: "REGISTER", extra: "Extra Services :" } as const;
 
-/** Morning light: the brightest page on the site. */
-export const HW_TONES = { leaf: "#f4f1e4", sap: "#e6ecd9", grove: "#1d3a2a" } as const;
+/** The Curing Tree's own colours (thecuringtree.in): cream, peach, deep brown. Its gold is #84550f. */
+export const HW_TONES = { cream: "#fdfbf8", peach: "#fdf0e1", brown: "#301003" } as const;

@@ -61,8 +61,8 @@ export const PLACES: readonly Place[] = [
   {
     id: "sai-darbar",
     name: "Sai Darbar",
-    image: "sai-darbar-hq.jpg",
-    alt: "The marble idol of Sai Baba in the Sai Darbar, dressed in silk and garlands",
+    image: "sai-darbar-gold.jpg",
+    alt: "The idol of Sai Baba in orange robes and a garland, seated on a golden throne",
     tone: "#F4E6C8",
     ...DAY,
     text: ["!A 5 1/2 ft. marble idol of Sai Baba was installed in the Sai Darbar, a sanctum sanctorum amidst the lush canopy of the cosmic divine trees where in prayers can be offered."],

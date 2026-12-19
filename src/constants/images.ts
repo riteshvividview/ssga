@@ -33,7 +33,7 @@ export const IMAGES = {
   garuda: { src: "/images/ashram/places/garuda-kshetra-hq.jpg", alt: "Garuda Kshetra", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
   navagrahaKund: { src: "/images/ashram/places/navagraha-shanti-kund-hq.jpg", alt: "Vasishta Navagraha Shanti Kund", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
   divineClock: { src: "/images/ashram/places/divine-clock-hq.jpg", alt: "The Divine Clock", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
-  drishtiKund: { src: "/images/ashram/places/drishti-kund-hq.jpg", alt: "Drishti Kund", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
+  drishtiKund: { src: "/images/ashram/places/drishti-kund-havan.jpg", alt: "A hand making an offering into the fire of the round kund", width: 1111, height: 1416, transparent: false, source: "ashram", supplied: true },
 
   // ── VII · Utsava
   utsavaOffering: { src: "/images/our-master/padmarao-nagar-idol.jpg", alt: "Sadguruji making an offering before a garlanded idol of Sai Baba", width: 2160, height: 1195, transparent: false, source: "ashram", supplied: true },

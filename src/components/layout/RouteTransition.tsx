@@ -34,7 +34,6 @@ const ROUTES = [
 const ASSETS = [
   "/draco/draco_decoder.wasm",
   "/draco/draco_wasm_wrapper.js",
-  "/models/health/mortar.glb",
   "/models/spiritual/incense.glb",
   "/models/spiritual/om.glb",
   "/models/spiritual/temple-bell.glb",
