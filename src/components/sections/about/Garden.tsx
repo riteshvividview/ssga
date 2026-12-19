@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { AshramVideo } from "@/components/sections/about/AshramVideo";
 import { Stage } from "@/components/layout/Stage";
 import { ABODE, ABOUT_TONES, GARDEN, TREES } from "@/constants/aboutUs";
 import { CONTACTS, SITE } from "@/constants/site";
@@ -11,7 +12,7 @@ const LINE = "font-display leading-[1.2]! tracking-[-0.018em] text-balance text-
 const READ = "text-[clamp(1.02rem,0.97rem+0.28vw,1.18rem)] leading-[1.65] text-pretty";
 const ROW = "mx-auto grid max-w-[80rem] items-center gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-10 md:grid-cols-2";
 
-/** About us, kept plain on the client's wish: the Ashram's own words and two photographs. */
+/** About us, kept plain on the client's wish: the Ashram's own words, a photograph and its film. */
 export function GardenSection() {
   return (
     <section id="about" data-tone={ABOUT_TONES.sand} data-no-split aria-labelledby="about-title" className="relative px-[var(--space-gutter)] pt-[clamp(7.5rem,17svh,10rem)] pb-[8svh] text-[#3a2a1c]">
@@ -35,7 +36,7 @@ export function GardenSection() {
       </div>
 
       <div className={cn(ROW, "mt-[clamp(4rem,11svh,7rem)]")}>
-        <Image src="/images/nature/banyan-trunk.jpg" alt="" width={1122} height={1402} sizes="(min-width: 768px) 45vw, 92vw" className="w-full rounded-[0.4rem] object-cover max-md:order-last max-md:aspect-[4/3] md:h-full md:max-h-[92svh]" />
+        <AshramVideo className="max-md:order-last max-md:aspect-[4/5] md:h-full md:max-h-[92svh] md:min-h-[70svh]" />
         <div>
           <p className={READ}>{TREES.lead}</p>
           <ul className="mt-3 divide-y divide-[#7a3413]/20">

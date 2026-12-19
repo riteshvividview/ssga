@@ -1,10 +1,10 @@
 /**
  * Text of the Ashram's own About us page, word for word (including its spelling).
- * Do not reword. Source: https://saigeethaashram.org/about-us/
+ * Do not reword (the second ABODE line is the client's new wording, 2026-12-19). Source: https://saigeethaashram.org/about-us/
  */
 export const ABODE = [
   "An abode for spiritual awakening and redressal of grievances, Sai Geetha Ashram offers succor and solace to the careworn individual, caught in the daily grind of life.",
-  "Here in the cool environs of the lush green trees, one feels wonderfully restored in body, mind and spirit.",
+  "Beneath a canopy of sacred greenery, the body rejuvenates, the mind finds stillness, and the spirit awakens.",
 ] as const;
 
 export const GARDEN = {
@@ -108,8 +108,8 @@ export const PLACES: readonly Place[] = [
   {
     id: "drishti-kund",
     name: "Drishti Kund",
-    image: "drishti-kund-hq.jpg",
-    alt: "Fire in the square brick kund",
+    image: "drishti-kund-havan.jpg",
+    alt: "A hand making an offering into the fire of the round kund",
     tone: "#0F1230",
     ...NIGHT,
     text: [
