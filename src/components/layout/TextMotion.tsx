@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { gsap, ScrollTrigger, SplitText } from "@/animations/gsap";
 import { REVEAL_EVENT, isRevealed } from "@/components/layout/PageLoader";
+import { isShown } from "@/lib/shown";
 
 /**
  * GSAP text motion for the whole page, started once the loader's reveal has finished.
@@ -24,7 +25,7 @@ export function TextMotion() {
     const start = () => {
       ctx = gsap.context(() => {
         // Hero entrance
-        const hero = document.getElementById("welcome");
+        const hero = [...document.querySelectorAll("#welcome")].find(isShown);
         const h1 = hero?.querySelector("h1");
         if (h1) {
           const s = SplitText.create(h1.querySelectorAll(":scope > span"), { type: "words", mask: "words" });
@@ -46,7 +47,7 @@ export function TextMotion() {
 
         // Headings across the page
         document.querySelectorAll<HTMLElement>("main h2, main h3").forEach((el) => {
-          if (el.closest("#welcome") || el.closest(SKIP)) return;
+          if (!isShown(el) || el.closest("#welcome") || el.closest(SKIP)) return;
           const s = SplitText.create(el, { type: "words,lines", mask: "lines" });
           splits.push(s);
           // room under each line mask so descenders (g, p, y) are not cut off
@@ -62,7 +63,7 @@ export function TextMotion() {
 
         // Paragraphs that no section animates yet
         document.querySelectorAll<HTMLElement>("main p").forEach((el) => {
-          if (el.closest("#welcome") || el.closest(SKIP) || el.closest("[data-reveal], [data-in], [data-arrive], [data-intro]")) return;
+          if (!isShown(el) || el.closest("#welcome") || el.closest(SKIP) || el.closest("[data-reveal], [data-in], [data-arrive], [data-intro]")) return;
           if ((el.textContent ?? "").trim().length < 24) return; // labels, chips, numbers
           const s = SplitText.create(el, { type: "lines", mask: "lines" });
           splits.push(s);

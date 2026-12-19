@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
+import { isShown } from "@/lib/shown";
 
 /**
  * One fixed background for the whole page. Sections are transparent and declare a
@@ -14,14 +15,17 @@ export function BackgroundFlow() {
 
   useGSAP(() => {
     const el = bg.current;
-    const sections = gsap.utils.toArray<HTMLElement>("[data-tone]");
-    if (!el || !sections.length) return;
-    const tones = sections.map((s) => s.dataset.tone!);
+    const all = gsap.utils.toArray<HTMLElement>("[data-tone]");
+    if (!el || !all.length) return;
 
     // line drawings that hide what is behind them are filled with the page colour
     const fills = gsap.utils.toArray<SVGElement>("[data-page-fill]");
 
     const paint = () => {
+      // only this page: visited pages stay hidden in the document
+      const sections = all.filter(isShown);
+      if (!sections.length) return;
+      const tones = sections.map((s) => s.dataset.tone!);
       const vh = window.innerHeight;
       let color = tones[0]!;
       for (let i = 1; i < sections.length; i++) {

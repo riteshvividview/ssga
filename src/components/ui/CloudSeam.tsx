@@ -1,5 +1,6 @@
 "use client";
 
+import { isShown } from "@/lib/shown";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
@@ -37,7 +38,7 @@ void main(){
 }`;
 
 function readPageColor(): [number, number, number] {
-  const el = document.querySelector<HTMLElement>("[data-page-bg]");
+  const el = [...document.querySelectorAll<HTMLElement>("[data-page-bg]")].find(isShown);
   const m = el && getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
   return m ? [+m[0]! / 255, +m[1]! / 255, +m[2]! / 255] : [0.97, 0.96, 0.94];
 }
