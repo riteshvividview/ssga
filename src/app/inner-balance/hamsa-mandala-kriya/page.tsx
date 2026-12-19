@@ -4,8 +4,7 @@ import { PageLoader } from "@/components/layout/PageLoader";
 import { TextMotion } from "@/components/layout/TextMotion";
 import { Nav } from "@/components/navigation/Nav";
 import { HmkDawnToSea, HmkDeepToDawn, HmkJourney, HmkRetreat, HmkRising, HmkTattvam } from "@/components/sections/inner/SubPages";
-import { SyncFooter } from "@/components/sections/sync/Earth";
-import { IB_TONES } from "@/constants/innerBalance";
+import { PlainContact } from "@/components/sections/PlainContact";
 
 export const metadata: Metadata = {
   title: "Hamsa Mandala Kriya",
@@ -27,8 +26,8 @@ export default function HamsaMandalaKriya() {
         <HmkDawnToSea />
         <HmkRetreat />
       </main>
-      <div className="bg-[#0f2b33]">
-        <SyncFooter tone={IB_TONES.sea} lead={false} />
+      <PlainContact background="#0f2b33" current="/inner-balance" />
+      <div className="bg-[#0f2b33]"> 
       </div>
     </>
   );

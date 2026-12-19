@@ -4,7 +4,7 @@ import { PageLoader } from "@/components/layout/PageLoader";
 import { TextMotion } from "@/components/layout/TextMotion";
 import { Nav } from "@/components/navigation/Nav";
 import { PlainContact } from "@/components/sections/PlainContact";
-import { Join, Opening, Parts, Verse } from "@/components/sections/sarva/SarvaDosha";
+import { Join, Opening, Overview, Verse } from "@/components/sections/sarva/SarvaDosha";
 
 export const metadata: Metadata = {
   title: "Sarva Dosha Nivarana Maha Yajna",
@@ -23,7 +23,7 @@ export default function Page() {
       <main>
         <Opening />
         <Verse />
-        <Parts />
+        <Overview />
         <Join />
       </main>
       <PlainContact background="#24110a" current="/sarva-dosha" />

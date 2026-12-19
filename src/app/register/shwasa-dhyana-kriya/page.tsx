@@ -3,8 +3,7 @@ import { BackgroundFlow } from "@/components/layout/BackgroundFlow";
 import { PageLoader } from "@/components/layout/PageLoader";
 import { Nav } from "@/components/navigation/Nav";
 import { RegisterForm } from "@/components/sections/inner/SubPages";
-import { SyncFooter } from "@/components/sections/sync/Earth";
-import { IB_TONES } from "@/constants/innerBalance";
+import { PlainContact } from "@/components/sections/PlainContact";
 
 export const metadata: Metadata = {
   title: "Shwasa Dhyana Kriya Registration",
@@ -20,9 +19,7 @@ export default function RegisterShwasaDhyanaKriya() {
       <main>
         <RegisterForm />
       </main>
-      <div className="bg-[#eef0ea]">
-        <SyncFooter tone={IB_TONES.pearl} lead={false} light />
-      </div>
+      <PlainContact background="#0f2b33" current="/inner-balance" />
     </>
   );
 }

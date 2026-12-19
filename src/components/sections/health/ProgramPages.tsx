@@ -808,7 +808,7 @@ export function ExtraRegister() {
           </div>
           <fieldset className="lg:col-span-7">
             <legend className={cn(LABEL, "mb-5 text-[#2f6a45]")}>Services:</legend>
-            <div className="max-h-[60svh] space-y-6 overflow-y-auto pr-2" data-lenis-prevent>
+            <div className="relative max-h-[60svh] space-y-6 overflow-y-auto pr-2" data-lenis-prevent>
               {Object.entries(groups).map(([g, list]) => (
                 <div key={g}>
                   <p className="mb-2 font-label text-[0.62rem] tracking-[0.22em] text-[#1d3a2a]/55 uppercase">{g}</p>
