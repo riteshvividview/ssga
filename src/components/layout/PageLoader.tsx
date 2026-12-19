@@ -111,14 +111,14 @@ function FirstLoad({ stages: wanted = HOME_STAGES }: { stages?: readonly string[
   // Downloads finish fast; preparing each 3D scene (decoding, shaders, first frames) is
   // the slow part, so it carries most of the weight. While a scene is still preparing,
   // the bar creeps slowly toward the next step instead of sitting still.
-  const target = done ? 100 : no3D ? (fonts ? 100 : 40) : Math.min(99, (assets / 100) * 25 + (stages / wanted.length) * 75);
+  const target = done ? 100 : no3D ? (fonts ? 100 : 40) : Math.min(99, (assets / 100) * 25 + (wanted.length ? stages / wanted.length : 1) * 75);
   const [shown, setShown] = useState(0);
   useEffect(() => {
     if (gone) return;
     let raf = 0;
     const tick = () => {
       setShown((v) => {
-        const next = done ? 100 : Math.min(target + 75 / wanted.length - 2, 99);
+        const next = done ? 100 : Math.min(target + 75 / Math.max(1, wanted.length) - 2, 99);
         const goal = v < target ? target : next;
         const rate = v < target ? 0.12 : 0.004; // catch up quickly, creep slowly
         return v + (goal - v) * rate;

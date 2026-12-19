@@ -36,7 +36,6 @@ const ASSETS = [
   "/models/health/mortar.glb",
   "/models/spiritual/incense.glb",
   "/models/spiritual/om.glb",
-  "/models/spiritual/shankha.glb",
   "/models/spiritual/temple-bell.glb",
   "/models/people/seated-meditation.glb",
   "/models/people/meditating-man.glb",
@@ -44,9 +43,6 @@ const ASSETS = [
   "/models/meditation/sahasrara.glb",
   "/models/inner-balance/musk-deer.bin",
   "/models/trees/leaf.glb",
-  "/models/trees/revival-leaves.bin",
-  "/models/trees/forest-banyan.glb",
-  "/models/trees/dry-tree.glb",
   "/models/trees/bodhi-tree.glb",
   "/models/architecture/yoga-barn.glb",
 ];

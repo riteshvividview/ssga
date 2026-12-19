@@ -60,21 +60,5 @@ export const ASHRAMS = {
   },
 } as const;
 
-/** Page colours. Neighbouring stages fade through these (see Stage `seams`). */
-export const MASTER_TONES = { shade: "#050505", forest: "#0B1517", paper: "#F3ECDD", close: "#0F2A1D" } as const;
-
-/**
- * Photographs still to be made (prompts: ourmasterpageimgprompts.html). Save a file with
- * the given name in public/images/our-master/ and the page shows it on the next build;
- * until then its place stays closed and the section is complete without it.
- */
-export const PHOTO_SLOTS = {
-  bharat: { file: "bharat-dawn.jpg", width: 2800, height: 1200, alt: "First light over a river plain and a lone old tree" },
-  sky: { file: "boy-under-stars.jpg", width: 1600, height: 2000, alt: "A small boy, seen from behind, sitting under a wide starry sky" },
-  idukki: { file: "idukki-forest.jpg", width: 1600, height: 2000, alt: "Evergreen forest in the hills of Idukki" },
-  anamudi: { file: "anamudi-peak.jpg", width: 1600, height: 2000, alt: "Anamudi peak above rolling grassland and cloud" },
-  pamba: { file: "pamba-river.jpg", width: 1600, height: 2000, alt: "The Pamba river running over stones through forest" },
-  book: { file: "the-tree-master-book.jpg", width: 1254, height: 1254, alt: "The book The Tree Master" },
-} as const;
-export type PhotoSlot = keyof typeof PHOTO_SLOTS;
-export type SuppliedPhotos = Partial<Record<PhotoSlot, true>>;
+/** Page colours: one paper tone, then the green of the contact section. */
+export const MASTER_TONES = { paper: "#F3ECDD", close: "#0F2A1D" } as const;
