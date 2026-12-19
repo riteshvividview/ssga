@@ -6,7 +6,7 @@ import { useLenis } from "@/animations/scroll/SmoothScroll";
 import { cn } from "@/lib/cn";
 import { NavAura } from "./NavAura";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowUpRightFromSquare, faHandHoldingHeart } from "@fortawesome/free-solid-svg-icons";
+import { faHandHoldingHeart } from "@fortawesome/free-solid-svg-icons";
 
 /** The site's pages. Sections of the home page are not listed. */
 const LINKS = [
@@ -120,15 +120,13 @@ export function Nav({ current }: { current?: string }) {
         </nav>
         {/* part of the header, but its own pill: tucked under the bar's right end */}
         <a
-          href="https://saigeethaashram.org/donations-2/"
-          target="_blank"
-          rel="noreferrer"
+          href="/contributions"
+          aria-current={current === "/contributions" ? "page" : undefined}
           className={cn("absolute right-3 top-full mt-2 hidden items-center gap-2 rounded-full px-4 py-2 font-label text-[0.62rem] tracking-[0.22em] uppercase shadow-[0_10px_30px_-16px_rgba(0,0,0,0.5)] ring-1 ring-black/5 backdrop-blur-2xl transition-[background-color,color,opacity,translate] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:opacity-90 md:flex", hidden && "translate-y-4")}
           style={{ backgroundColor: shade.bg, color: shade.ink }}
         >
           <FontAwesomeIcon icon={faHandHoldingHeart} className="size-3.5" />
           Contributions
-          <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="size-2.5 opacity-60" />
         </a>
         </div>
       </header>
@@ -163,7 +161,7 @@ export function Nav({ current }: { current?: string }) {
             </li>
           ))}
         </ul>
-        <a href="https://saigeethaashram.org/donations-2/" target="_blank" rel="noreferrer" className="mt-8 self-start flex items-center gap-2 rounded-full border border-current/40 px-6 py-3 font-label text-xs tracking-[0.24em] uppercase">
+        <a href="/contributions" onClick={() => setOpen(false)} className="mt-8 self-start flex items-center gap-2 rounded-full border border-current/40 px-6 py-3 font-label text-xs tracking-[0.24em] uppercase">
           <FontAwesomeIcon icon={faHandHoldingHeart} className="size-3.5" />
           Contributions
         </a>

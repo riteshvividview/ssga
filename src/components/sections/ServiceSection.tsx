@@ -22,7 +22,7 @@ const ROWS = [
     title: "Your Contribution",
     line: "keeps the fire burning",
     body: "From Sai Anna Prasada Seva to the Yajnas of every season, your support sustains the Ashram's worship, its festivals and the forest it tends.",
-    cta: ["Contribute", "https://saigeethaashram.org/donations-2/"],
+    cta: ["Contribute", "/contributions"],
     image: ["/images/seva/garlands.jpg", "Rose and marigold garlands strung for offering"],
   },
 ] as const;

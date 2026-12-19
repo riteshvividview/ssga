@@ -30,7 +30,7 @@ const away = (href: string) => (href.startsWith("http") ? { target: "_blank", re
 
 export function Welcome() {
   return (
-    <section data-tone={HW_TONES.cream} data-no-split aria-labelledby="hw-title" className="px-[var(--space-gutter)] pt-[clamp(7rem,15svh,8.5rem)] text-white">
+    <section data-tone={HW_TONES.cream} data-no-split aria-labelledby="hw-title" className="bg-[#fdfbf8] px-[var(--space-gutter)] pt-[clamp(7rem,15svh,8.5rem)] text-white">
       <div className={cn(WRAP, "relative flex min-h-[min(66svh,38rem)] items-center overflow-hidden rounded-[1.75rem] bg-[#301003]")}>
         <Image src={`${DIR}tct-hero.webp`} alt="" fill priority sizes="(min-width: 80rem) 80rem, 100vw" className="object-cover object-[72%_50%]" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(32,11,2,0.86)_0%,rgba(32,11,2,0.62)_45%,rgba(32,11,2,0.08)_80%)] max-md:bg-[rgba(32,11,2,0.62)]" />
@@ -47,7 +47,7 @@ export function Welcome() {
 
 export function AboutTree() {
   return (
-    <section data-tone={HW_TONES.cream} aria-labelledby="hw-about" className={SECTION}>
+    <section data-tone={HW_TONES.cream} aria-labelledby="hw-about" className={cn(SECTION, "bg-[#fdfbf8]")}>
       <div className={cn(WRAP, "grid gap-x-14 gap-y-6 md:grid-cols-[4fr_8fr]")}>
         <div>
           <Rule className="mb-5" />
@@ -67,7 +67,7 @@ export function AboutTree() {
 /** The four programmes, two by two, as on The Curing Tree's programmes page. */
 export function Programmes() {
   return (
-    <section id="programs" data-tone={HW_TONES.cream} aria-labelledby="hw-programs" className={cn(SECTION, "scroll-mt-16")}>
+    <section id="programs" data-tone={HW_TONES.cream} aria-labelledby="hw-programs" className={cn(SECTION, "scroll-mt-16 bg-[#fdfbf8]")}>
       <div className="mx-auto max-w-[92rem]">
         <h2 id="hw-programs" data-no-split className={cn(script.className, "text-center text-[clamp(1.9rem,1.5rem+1.4vw,2.8rem)] leading-tight! text-[#84550f]")}>
           Our <span className={cn(italic.className, "text-[#301003]")}>Signature</span> Programmes

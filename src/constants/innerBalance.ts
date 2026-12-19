@@ -3,10 +3,48 @@
  * Text is verbatim from saigeethaashram.org (shwasa-dhyana-kriya-2, shwasadhyana-2, hamsamandala2),
  * read 2026-12-15. Spelling and spacing are kept as published.
  */
-export const IB_INTRO = {
-  lines: ["Are YOU on a lookout to dive WITHIN", "to deepen your understanding of", "your very  EXISTENCE"],
-  /* "SGA" written out in full at the client request (2026-12-15) */
-  invite: ["Sai Geetha Ashram – invites you to its", "Inner Balance Programs"],
+/** The Inner Balance page, from the client's "Inner balance page content.docx" (2026-12-19), word for word and with its spelling. */
+export const IB_PAGE = {
+  title: "Inner Balance",
+  question: "What if the harmony you seek in the world begins with the balance you create within yourself?",
+  motto: ["Discover Within.", "Awaken Consciousness.", "Experience Harmony."],
+  meaning: {
+    title: "What does inner balance mean?",
+    text: "Inner balance begins with understanding oneself the body, the breath, the mind, the emotions and the subtle dimensions of consciousness.",
+    elements: [
+      ["Harmony of the Body", "Cultivate physical awareness and prepare the body for deeper spiritual practices."],
+      ["Rhythm of the Breath", "Discover the subtle relationship between breath, thoughts and emotions."],
+      ["Stillness of the Mind", "Understand recurring thought patterns and cultivate mental clarity and tranquillity."],
+      ["Awakening of Consciousness", "Explore the deeper dimensions of your being through meditation and self-enquiry."],
+    ],
+  },
+  programmes: { title: "Explore our Inner Balance Programmes", name: "KAIVALYA DYANA KRIYA" },
+  shwasa: {
+    name: "SHWASA DYANA KRIYA",
+    line: "Understanding the Mind. Harmonising the Breath. Discovering Inner Stillness.",
+    paras: [
+      "Every breath connects us to life, yet how often are we consciously aware of it? Our thoughts, emotions, experiences and habitual reactions continuously influence our inner state.",
+      "Shwasa dhyana kriya is a transformative spiritual practice that encourages individuals to understand the relationship between breath, mind and consciousness. It provides a structured approach to recognizing recurring thought patterns, understanding the impressions that influence the mind and gradually moving towards inner stillness.",
+    ],
+    prepare: {
+      title: "Preparing the Body and Mind",
+      text: "The spiritual journey begins with a systematic process of purification, preparing the practitioner for deeper meditative experiences.",
+      steps: [
+        ["Panchendriya shuddhi", "Purification of the five senses, cultivating greater awareness of sensory experiences."],
+        ["Deha shuddhi", "Purification and preparation of the physical body for spiritual practices."],
+        ["Bhuta shuddi", "A traditional yogic practice centred on the purification and harmonisation of the five fundamental elements."],
+      ],
+      after: [
+        "Following these preparatory practices, participants are introduced to the guided Manoprayana–Dura, Nikata and Antara meditation.",
+        "This inward exploration encourages practitioners to observe the movements of the mind, understand recurring patterns of thought and explore the three pages of life.",
+        "Through Mano Dhyana kriya, practitioners are guided towards deeper concentration, awareness and contemplation of the source of their existence.",
+      ],
+    },
+  },
+  tattvam: {
+    title: "Tatt Tvam Asi",
+    text: "One of the profound vakyas of the Upanishad - Tatt Tvam Asi invites us to contemplate the essential nature of the self and its relationship with ultimate reality. Hamsa Mandala Kriya provides a spiritual setting for this deeper enquiry encouraging practitioners to explore the nature of consciousness.",
+  },
 } as const;
 
 export const SDK = {
@@ -97,6 +135,17 @@ export const GUIDELINES = {
   register: "Register",
   back: "BACK",
 } as const;
+
+const rule = (n: number) => GUIDELINES.items[n - 1]!;
+/** The same guidelines under the six headings of the client's document. */
+export const GUIDELINE_GROUPS: readonly (readonly [string, readonly string[]])[] = [
+  ["Eligibility", [1, 2, 3, 4, 5, 13, 14].map(rule)],
+  ["What to bring", [8, 11, 12].map(rule)],
+  ["Ashram discipline and dress code", [...[6].map(rule), GUIDELINES.checkIn.join(": "), GUIDELINES.checkOut.join(": "), ...[7, 9, 15].map(rule)]],
+  ["Meal timings", [10].map(rule)],
+  ["Cancellation policy", [16].map(rule)],
+  ["Contribution", [17].map(rule)],
+];
 
 /** The registration form at saigeethaashram.org/register/shwasa-dhyana-kriya: its own endpoint and field names. */
 export const SDK_FORM = {

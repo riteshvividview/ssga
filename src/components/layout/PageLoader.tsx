@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useProgress } from "@react-three/drei";
+import { gsap } from "@/animations/gsap";
 import { useLenis } from "@/animations/scroll/SmoothScroll";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import { journey } from "@/three/journey/store";
@@ -36,11 +37,13 @@ export function PageLoader(props: { /** Ids of the 3D stages this page waits for
 }
 
 /**
- * A later page: a short veil while its 3D scenes get ready (cached by then, so it is quick), never
- * longer than a few seconds. Then scrolling is unlocked, the page starts at the top (or the linked
- * section) and its entrance plays.
+ * A later page: it opens behind the curtain that RouteTransition raised, waits for any 3D scenes
+ * (cached by then; never longer than a few seconds), then unlocks scrolling and slides the curtain
+ * away upwards. Reduced motion: the curtain is simply gone.
  */
 const ARRIVE_MAX = 3500;
+/** The look of the curtain, shared with RouteTransition so that one takes over from the other unseen. */
+export const CURTAIN = "fixed inset-0 z-[60] flex items-center justify-center border-y border-[#e8c27a]/60 bg-[#1B140E]";
 
 function Arrive({ stages: wanted = HOME_STAGES }: { stages?: readonly string[] }) {
   const lenis = useLenis();
@@ -51,6 +54,7 @@ function Arrive({ stages: wanted = HOME_STAGES }: { stages?: readonly string[] }
   });
   const [timedOut, setTimedOut] = useState(false);
   const [gone, setGone] = useState(false);
+  const veil = useRef<HTMLDivElement>(null);
   useEffect(() => onReadyChange(() => setStages(readyCount(wanted))), [wanted]);
   useEffect(() => {
     const t = setTimeout(() => setTimedOut(true), ARRIVE_MAX);
@@ -75,8 +79,16 @@ function Arrive({ stages: wanted = HOME_STAGES }: { stages?: readonly string[] }
       else at.scrollIntoView();
     }
     journey.revealedAt = performance.now();
-    const t = setTimeout(() => setGone(true), 500);
-    return () => clearTimeout(t);
+    const el = veil.current;
+    if (!el) return; // a kept page shown again by the Back button: its curtain went up long ago
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const t = setTimeout(() => setGone(true), 0);
+      return () => clearTimeout(t);
+    }
+    // a short breath first: the new page has just been built and its first frames are the slowest
+    const tl = gsap.timeline({ delay: 0.15, onComplete: () => setGone(true) });
+    tl.to(el.querySelector("img"), { y: -40, autoAlpha: 0, duration: 0.35, ease: "power2.in" }, 0).to(el, { yPercent: -100, duration: 0.75, ease: "power3.inOut" }, 0.1);
+    return () => void tl.kill();
   }, [done, lenis]);
 
   if (gone) return null;
@@ -84,9 +96,11 @@ function Arrive({ stages: wanted = HOME_STAGES }: { stages?: readonly string[] }
     <div
       role="status"
       aria-label={done ? "Loaded" : "Loading"}
-      className={`fixed inset-0 z-[60] flex items-center justify-center bg-[#1B140E] transition-opacity duration-500 ${done ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      ref={veil}
+      data-veil
+      className={`${CURTAIN} ${done ? "pointer-events-none" : ""}`}
     >
-      <Image src="/images/brand-emblem.png" alt="" width={72} height={74} className="size-12 rounded-full motion-safe:animate-pulse" />
+      <Image src="/images/brand-emblem.png" alt="" width={72} height={74} className="size-14 rounded-full" />
     </div>
   );
 }

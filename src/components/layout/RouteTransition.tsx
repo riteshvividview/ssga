@@ -1,9 +1,11 @@
 "use client";
 
 import { useLayoutEffect, useEffect, useRef } from "react";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import { gsap } from "@/animations/gsap";
 import { useLenis } from "@/animations/scroll/SmoothScroll";
-import { REVEAL_EVENT, isRevealed } from "./PageLoader";
+import { CURTAIN, REVEAL_EVENT, isRevealed } from "./PageLoader";
 
 /*
  * Page changes inside the site. The page loader runs only on the first visit; after that every
@@ -21,6 +23,7 @@ const ROUTES = [
   "/inner-balance/hamsa-mandala-kriya",
   "/inner-balance/guidelines",
   "/health-and-wellness",
+  "/contributions",
   "/health-and-wellness/new-life",
   "/health-and-wellness/taming-the-toxins",
   "/health-and-wellness/ph-balance",
@@ -41,7 +44,6 @@ const ASSETS = [
   "/models/people/meditating-man.glb",
   "/models/people/meditating-woman-saree.glb",
   "/models/meditation/sahasrara.glb",
-  "/models/inner-balance/musk-deer.bin",
   "/models/trees/leaf.glb",
   "/models/trees/bodhi-tree.glb",
   "/models/architecture/yoga-barn.glb",
@@ -52,12 +54,23 @@ export function RouteTransition() {
   const pathname = usePathname();
   const lenis = useLenis();
   const shownPath = useRef(pathname);
+  const curtain = useRef<HTMLDivElement>(null);
+  const leaving = useRef(false);
 
   // Every page opens at its top, before it is painted. (A link to a section, "/#visit", is
   // scrolled to afterwards by the PageLoader.)
   useLayoutEffect(() => {
     if (shownPath.current === pathname) return;
     shownPath.current = pathname;
+    const cover = curtain.current;
+    const covered = leaving.current;
+    leaving.current = false;
+    gsap.killTweensOf(cover);
+    // A new page brings its own curtain, already closed: take this one away behind it. A page that
+    // Next kept from an earlier visit has none, so this one slides away instead.
+    const own = [...document.querySelectorAll("[data-veil]")].some((v) => v.getClientRects().length > 0);
+    if (covered && !own) gsap.to(cover, { yPercent: -100, duration: 0.75, delay: 0.15, ease: "power3.inOut", onComplete: () => void gsap.set(cover, { autoAlpha: 0 }) });
+    else gsap.set(cover, { autoAlpha: 0 });
     window.scrollTo(0, 0);
     lenis?.scrollTo(0, { immediate: true, force: true });
   }, [pathname, lenis]);
@@ -73,10 +86,31 @@ export function RouteTransition() {
       if (/\.[a-z0-9]{2,5}$/i.test(url.pathname)) return; // files
       if (url.pathname === location.pathname) return; // same page: hash links scroll as before
       e.preventDefault();
-      router.push(url.pathname + url.search + url.hash, { scroll: false });
+      if (leaving.current) return;
+      const open = () => router.push(url.pathname + url.search + url.hash, { scroll: false });
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return open();
+      // the curtain rises over the page, then the next page opens behind it
+      leaving.current = true;
+      router.prefetch(url.pathname);
+      const cover = curtain.current!;
+      const img = cover.querySelector("img");
+      gsap.set(cover, { autoAlpha: 1, yPercent: 100 });
+      gsap.fromTo(img, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: "power2.out", delay: 0.2 });
+      gsap.to(cover, { yPercent: 0, duration: 0.55, ease: "power3.inOut", onComplete: open });
+      // never leave the visitor behind it if the next page does not come
+      clearTimeout(rescue);
+      rescue = setTimeout(() => {
+        if (!leaving.current) return;
+        leaving.current = false;
+        gsap.to(cover, { autoAlpha: 0, duration: 0.4 });
+      }, 10000);
     };
+    let rescue: ReturnType<typeof setTimeout> | undefined;
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    return () => {
+      clearTimeout(rescue);
+      document.removeEventListener("click", onClick);
+    };
   }, [router]);
 
   // after the first page has opened, fetch every other page and every model in the background
@@ -102,5 +136,9 @@ export function RouteTransition() {
     };
   }, [router]);
 
-  return null;
+  return (
+    <div ref={curtain} aria-hidden className={CURTAIN} style={{ visibility: "hidden", opacity: 0 }}>
+      <Image src="/images/brand-emblem.png" alt="" width={72} height={74} className="size-14 rounded-full" />
+    </div>
+  );
 }
