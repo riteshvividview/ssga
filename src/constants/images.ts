@@ -28,7 +28,7 @@ export const IMAGES = {
   barkHand: { src: "/images/nature/hand-on-bark.jpg", alt: "A hand resting on the bark of an old tree", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
 
   // ── V · Sacred Places (real photographs only)
-  saiDarbar: { src: "/images/ashram/places/sai-darbar-hq.jpg", alt: "Sai Darbar", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
+  saiDarbar: { src: "/images/ashram/places/sai-darbar-gold.jpg", alt: "The idol of Sai Baba in orange robes and a garland, seated on a golden throne", width: 1098, height: 1433, transparent: false, source: "ashram", supplied: true },
   abhaya: { src: "/images/ashram/places/abhaya-murthula-kshetra-hq.jpg", alt: "Abhaya Murthula Kshetra", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
   garuda: { src: "/images/ashram/places/garuda-kshetra-hq.jpg", alt: "Garuda Kshetra", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
   navagrahaKund: { src: "/images/ashram/places/navagraha-shanti-kund-hq.jpg", alt: "Vasishta Navagraha Shanti Kund", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },

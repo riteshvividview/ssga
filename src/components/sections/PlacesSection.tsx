@@ -8,9 +8,9 @@ import type { ImageKey } from "@/constants/images";
 
 const PLACES: { name: string; img: ImageKey; line: string; detail: string }[] = [
   { name: "Sai Darbar", img: "saiDarbar", line: "A sanctum among the trees", detail: "Home to a 5½ ft marble idol of Sai Baba." },
-  { name: "Abhaya Murthula Kshetra", img: "abhaya", line: "Hanuman, Ganesha and Garuda under one roof", detail: "Devotees circle it chanting “Sai Shiva Hari Om” 108 times, then feed the rice they hold to birds, cows or the poor." },
+  { name: "Abhaya Murthula Kshetra", img: "abhaya", line: "Hanuman, Ganesha and Garuda under one roof", detail: "Devotees circumambulate it chanting “Sai Shiva Hari Om” 108 times, then feed the rice they hold to birds, cows or the poor." },
   { name: "Garuda Kshetra", img: "garuda", line: "The bearer of the nectar", detail: "Prayed to for the return of loved ones and protection from fear." },
-  { name: "Navagraha Shanti Kund", img: "navagrahaKund", line: "Kindled with sunlight, 1991", detail: "A perpetual fire. Devotees circle it with the Navagraha mantra and take home its sacred ash." },
+  { name: "Navagraha Shanti Kund", img: "navagrahaKund", line: "Kindled with sunlight, 1991", detail: "A perpetual fire. Devotees circumambulate it with the Navagraha mantra and take home its sacred ash." },
   { name: "The Divine Clock", img: "divineClock", line: "65 feet, unique in the world", detail: "Every hour a conch sounds and OM resonates five times; devotees embrace a tree as the bell is struck." },
   { name: "Drishti Kund", img: "drishtiKund", line: "Release from the evil eye", detail: "A sacred fire beside the Shiva Ganga tree." },
 ];
