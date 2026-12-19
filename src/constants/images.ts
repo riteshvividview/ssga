@@ -36,6 +36,7 @@ export const IMAGES = {
   drishtiKund: { src: "/images/ashram/places/drishti-kund-hq.jpg", alt: "Drishti Kund", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
 
   // ── VII · Utsava
+  utsavaOffering: { src: "/images/our-master/padmarao-nagar-idol.jpg", alt: "Sadguruji making an offering before a garlanded idol of Sai Baba", width: 2160, height: 1195, transparent: false, source: "ashram", supplied: true },
   coconuts: { src: "/images/utsava/coconut-offering.jpg", alt: "Broken coconuts offered at a ritual", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
   marigold: { src: "/images/utsava/marigold-strand.webp", alt: "", width: 1024, height: 1535, transparent: true, source: "ai", supplied: true },
 

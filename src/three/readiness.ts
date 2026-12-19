@@ -2,7 +2,7 @@
  * Which 3D stages have finished loading their models and drawn their first frames.
  * The page loader waits for all of them, so the site opens fully ready.
  */
-export const HOME_STAGES: readonly string[] = ["welcome", "inner-balance", "utsava"];
+export const HOME_STAGES: readonly string[] = ["welcome"];
 export const SYNC_STAGES: readonly string[] = ["breathe"];
 export const VSK_STAGES: readonly string[] = [];
 export const INNER_STAGES: readonly string[] = [];

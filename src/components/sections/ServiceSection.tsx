@@ -34,7 +34,7 @@ export function ServiceSection() {
 
   return (
     <section ref={ref} id="seva" data-tone="#24110A" aria-label="Seva and contributions" className="relative overflow-hidden px-[var(--space-gutter)] pt-[9svh] pb-10 text-ivory">
-      {/* soft mist dissolving the Utsava night into the Seva ground */}
+      {/* soft mist between Utsava and Seva */}
       <CloudSeam className="pointer-events-none absolute left-0 top-0 h-[22svh] w-full" />
       <p data-reveal className="relative mx-auto max-w-3xl text-center font-serif text-xl font-light italic leading-relaxed text-ivory/90 md:text-2xl">
         Service is the simplest prayer. Every hand that serves at the Ashram becomes part of its offering.

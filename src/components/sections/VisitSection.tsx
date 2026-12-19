@@ -11,12 +11,13 @@ import { useReveal } from "@/animations/gsap/useReveal";
 import { CloudSeam } from "@/components/ui/CloudSeam";
 import { SITE } from "@/constants/site";
 
-const PROGRAMMES = [
-  ["200 Hour Yoga Teacher Training", "In the traditional gurukula way", "https://sites.google.com/view/therealignretreat/home"],
-  ["Letsplayyoga", "For ages 10–18", null],
-  ["Yoga Vacation", "For adults 18+", null],
-  ["The Curing Tree", "Ayurvedic cleansing and pH balance", "http://thecuringtree.in/"],
-  ["Zoom Satsang", "International Shirdi Sai Prachar", "https://sgaissp.org/"],
+const PAGES = [
+  ["About Us", "/about-us"],
+  ["Our Master", "/our-master"],
+  ["Uttaradhikari", "/uttaradhikari"],
+  ["Sync with Nature", "/sync-with-nature"],
+  ["Inner Balance", "/inner-balance"],
+  ["Health & Wellness", "/health-and-wellness"],
 ] as const;
 
 const SOCIAL = [
@@ -25,20 +26,21 @@ const SOCIAL = [
   [faInstagram, "Instagram", "https://www.instagram.com/saigeethaashram/"],
 ] as const;
 
-/** VIII · Programmes & Visit, closing the journey on the teaching of oneness. */
+/** VII · Visit: how to reach the Ashram, the site links and the footer. */
 export function VisitSection() {
   const ref = useRef<HTMLElement>(null);
   useParallax(ref);
   useReveal(ref);
 
   return (
-    <section ref={ref} id="visit" data-tone="#0F2A1D" aria-label="Programmes and visit" className="relative overflow-hidden text-ivory">
+    <section ref={ref} id="visit" data-tone="#0F2A1D" aria-label="Visit" className="relative overflow-hidden text-ivory">
       {/* the same mist, from the Seva ground into the forest */}
       <CloudSeam className="pointer-events-none absolute left-0 top-0 h-[22svh] w-full" />
 
-      <div className="mx-auto grid max-w-7xl gap-16 px-[var(--space-gutter)] relative pt-[10svh] pb-14 md:grid-cols-12">
+      <div className="relative px-[var(--space-gutter)] pt-[10svh] pb-14">
+      <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-12">
         <div className="md:col-span-5">
-          <div data-reveal><Eyebrow className="text-gold-soft">VIII · Visit</Eyebrow></div>
+          <div data-reveal><Eyebrow className="text-gold-soft">VII · Visit</Eyebrow></div>
           <h2 data-reveal className="mt-5 font-display text-[length:var(--text-h1)] font-light leading-none">
             Come, <em className="text-gold-soft">sit with us.</em>
           </h2>
@@ -49,28 +51,21 @@ export function VisitSection() {
           </ul>
         </div>
 
-        <div className="md:col-span-6 md:col-start-7">
-          <div data-reveal><Eyebrow className="text-gold-soft">Programmes</Eyebrow></div>
-          <ul className="mt-5 divide-y divide-gold/20 border-y border-gold/20">
-            {PROGRAMMES.map(([name, line, href]) => {
-              const body = (
-                <>
-                  <span className="font-display text-xl">{name}</span>
-                  <span className="text-right text-sm text-ivory/55">{line}</span>
-                </>
-              );
-              return (
-                <li data-reveal key={name}>
-                  {href ? (
-                    <a href={href} target="_blank" rel="noreferrer" className="flex items-baseline justify-between gap-4 py-4 transition-[padding] hover:pl-2">{body}</a>
-                  ) : (
-                    <div className="flex items-baseline justify-between gap-4 py-4">{body}</div>
-                  )}
-                </li>
-              );
-            })}
+        <nav data-reveal aria-label="Pages" className="md:col-span-7">
+          <Eyebrow className="text-gold-soft">Pages</Eyebrow>
+          {/* two columns, read downwards */}
+          <ul className="mt-5 grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-8 md:gap-x-12">
+            {PAGES.map(([label, href]) => (
+              <li key={href} className="border-t border-gold/20">
+                <a href={href} className="group flex h-full items-center justify-between gap-3 py-5 font-display text-lg leading-tight text-ivory/85 transition-colors hover:text-gold-soft md:py-7 md:text-2xl">
+                  {label}
+                  <span aria-hidden className="text-base text-gold/60 transition-transform group-hover:translate-x-1 max-sm:hidden">→</span>
+                </a>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
+      </div>
       </div>
 
       <footer className="border-t border-gold/15 px-[var(--space-gutter)] py-5 text-xs text-ivory/45">

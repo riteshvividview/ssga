@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
 import { Eyebrow, Sanskrit } from "@/components/ui/Type";
 import { Plate } from "@/components/ui/Plate";
-import { useParallax } from "@/animations/scroll/useChapter";
 import { useReveal } from "@/animations/gsap/useReveal";
 
 /** A full page load on purpose: see Nav. */
@@ -18,10 +17,9 @@ const TIMELINE = [
   ["2010", "Ma Srikeerthi is anointed Uttaradhikari, spiritual successor."],
 ] as const;
 
-/** II · The Ashram: editorial, ivory, with layered parallax plates. */
+/** II · The Ashram: editorial, ivory, with Sadguruji's portrait. */
 export function AshramSection() {
   const ref = useRef<HTMLElement>(null);
-  useParallax(ref);
   useReveal(ref);
 
   // As the page colour turns green for Nature (BackgroundFlow: Nature's top travels from
@@ -55,33 +53,30 @@ export function AshramSection() {
     >
       <Sanskrit className="right-[-2rem] top-24 text-[12rem] text-earth/10 md:text-[20rem]">आश्रम</Sanskrit>
 
-      <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-16 md:grid-cols-12">
         <div className="md:col-span-6 md:col-start-1">
           <div data-reveal>
             <Eyebrow className="text-earth">II · The Ashram</Eyebrow>
           </div>
           <h2 data-reveal className="mt-6 font-display text-[length:var(--text-h1)] font-light leading-[1.02]">
-            A forest, planted as <em className="text-earth">a prayer.</em>
+            A Sacred Grove of <em className="text-earth">Universal Harmony.</em>
           </h2>
           <p data-reveal className="mt-8 max-w-[var(--measure)] text-[length:var(--text-lead)] leading-relaxed text-ink/75">
-            Sai Geetha Ashram was founded in 1987 by H.H. Sadguru Sri Sri Sri Sai Kumarji, to help
-            people through the cosmic divine trees and to revive our respect for Mother Nature.
+            Sai Geetha Ashram was established in 1987 by H.H. Sadguru Sri Sri Sri Sai Kumarji with a
+            vision to serve humanity through the cosmic divine trees and rekindle our reverence for
+            Mother Nature.
           </p>
           <p data-reveal className="mt-5 max-w-[var(--measure)] leading-relaxed text-ink/65">
-            His teaching is one of oneness: the same air, water, fire, ether and earth hold every
-            faith. Here, devotion takes the shape of a grove.
+            At the heart of his teachings lies the message of oneness. The five elements—air, water,
+            fire, ether and earth—unite us all, transcending the boundaries of faith. Here, devotion
+            blossoms in the embrace of a sacred grove.
           </p>
         </div>
 
-        {/* Deep parallax composition: three plates at different depths */}
-        <div className="relative h-[80svh] md:col-span-6 md:col-start-7">
-          <div data-speed="-8" className="absolute right-0 top-0 h-[70%] w-[78%]">
-            <Plate name="groveMorning" className="h-full w-full rounded-sm" sizes="40vw" />
-          </div>
-          <div data-speed="14" className="absolute bottom-0 left-0 z-10 h-[68%] w-[62%] max-md:bottom-[7.5rem] max-md:h-[58%] max-md:w-[66%] shadow-[0_40px_80px_-30px_rgba(28,26,22,0.45)]">
-            <Plate name="masterPortrait" className="h-full w-full rounded-sm" sizes="(max-width: 768px) 66vw, 36vw" position="center 20%" />
-          </div>
-          <div data-speed="26" className="absolute bottom-[18%] right-[6%] z-20 max-w-[15rem] max-md:right-0 max-md:bottom-0 border-l border-earth/40 bg-ivory/80 [--color-ink:#1c1a16] [--color-earth:#73513a] py-3 pl-5 pr-3 backdrop-blur-sm">
+        {/* Sadguruji's portrait, large, with the book card on its corner */}
+        <div data-reveal className="relative md:col-span-6 md:col-start-7 md:ml-auto md:w-[92%]">
+          <Plate name="masterPortrait" className="aspect-square w-full rounded-sm shadow-[0_40px_80px_-30px_rgba(28,26,22,0.45)]" sizes="(max-width: 768px) 100vw, 42vw" />
+          <div className="absolute -bottom-8 right-0 max-w-[15rem] border-l border-earth/40 bg-ivory/90 py-3 pl-5 pr-3 backdrop-blur-sm [--color-earth:#73513a] [--color-ink:#1c1a16] md:-right-6">
             <p className="font-display text-xl italic leading-snug text-ink">&ldquo;The Tree Master&rdquo;</p>
             <p className="mt-1 text-xs text-ink/60">The story of Sadguruji&apos;s forest years</p>
             <a href={OUR_MASTER} className="mt-3 inline-block border-b border-earth/50 pb-0.5 text-sm text-earth transition-colors hover:border-earth hover:text-ink">Our Master</a>
