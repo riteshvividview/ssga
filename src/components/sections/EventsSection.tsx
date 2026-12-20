@@ -19,8 +19,7 @@ function Actions({ ev }: { ev: AshramEvent }) {
       {ev.cta && (
         <a
           href={ev.cta.href}
-          target="_blank"
-          rel="noreferrer"
+          {...(ev.cta.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
           className="inline-flex items-center gap-3 border-b border-gold/60 pb-1 font-label text-[0.68rem] uppercase tracking-[0.24em] text-gold-soft"
         >
           {ev.cta.label} <FontAwesomeIcon icon={faArrowRight} className="size-3" />
@@ -75,7 +74,7 @@ function EventCard({ ev }: { ev: AshramEvent }) {
         {ev.date && (
           <>
             <p className="mt-2 text-sm text-ivory/85">{ev.date}</p>
-            <p className="text-sm text-ivory/50">{ev.when} · {ev.where}</p>
+            <p className="text-sm text-ivory/50">{ev.id === "zoom-satsang" ? ev.where : `${ev.when} · ${ev.where}`}</p>
           </>
         )}
         <p className="mt-3 text-sm leading-relaxed text-ivory/70">{ev.summary}</p>

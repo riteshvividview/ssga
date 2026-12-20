@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "@/animations/gsap";
 import { useLenis } from "@/animations/scroll/SmoothScroll";
+import { ROUTES } from "@/constants/routes";
 import { CURTAIN, REVEAL_EVENT, isRevealed } from "./PageLoader";
 
 /*
@@ -12,34 +13,6 @@ import { CURTAIN, REVEAL_EVENT, isRevealed } from "./PageLoader";
  * internal link is opened by the client router, with no reload. Once the first page is in, every
  * other page and every model is fetched in the background so later pages open at once.
  */
-const ROUTES = [
-  "/",
-  "/about-us",
-  "/our-master",
-  "/uttaradhikari",
-  "/sync-with-nature",
-  "/inner-balance",
-  "/inner-balance/shwasa-dhyana-kriya",
-  "/inner-balance/hamsa-mandala-kriya",
-  "/inner-balance/guidelines",
-  "/health-and-wellness",
-  "/contributions",
-  "/utsava",
-  "/sarva-dosha",
-  "/sarva-dosha/what",
-  "/sarva-dosha/why",
-  "/sarva-dosha/where",
-  "/sarva-dosha/how",
-  "/health-and-wellness/new-life",
-  "/health-and-wellness/taming-the-toxins",
-  "/health-and-wellness/ph-balance",
-  "/health-and-wellness/extra-services",
-  "/register/shwasa-dhyana-kriya",
-  "/register/extra-services",
-  "/plug-in",
-  "/vsk",
-];
-
 const ASSETS = [
   "/draco/draco_decoder.wasm",
   "/draco/draco_wasm_wrapper.js",

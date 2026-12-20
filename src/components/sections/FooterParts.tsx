@@ -2,7 +2,7 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebookF, faInstagram, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { Eyebrow } from "@/components/ui/Type";
-import { SITE } from "@/constants/site";
+import { MORE_PAGES, SITE } from "@/constants/site";
 import { cn } from "@/lib/cn";
 
 const PAGES = [
@@ -32,6 +32,13 @@ export function FooterPages({ current, compact }: { current?: string; compact?: 
               {label}
               <span aria-hidden className="text-base text-gold/60 transition-transform group-hover:translate-x-1 max-sm:hidden">→</span>
             </a>
+          </li>
+        ))}
+      </ul>
+      <ul className={cn("flex flex-wrap gap-x-6 border-t border-gold/20 pt-3", compact ? "text-sm" : "text-base")}>
+        {MORE_PAGES.map(([label, href]) => (
+          <li key={href}>
+            <a href={href} aria-current={href === current ? "page" : undefined} className="block py-1.5 text-ivory/75 transition-colors hover:text-gold-soft aria-[current=page]:text-gold-soft">{label}</a>
           </li>
         ))}
       </ul>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HUB, SYNC_CONTACT, VSK } from "@/constants/syncWithNature";
+import { HUB, VSK } from "@/constants/syncWithNature";
 import { cn } from "@/lib/cn";
 
 /*
@@ -183,7 +183,7 @@ export function Practice() {
           {VSK.practice.text.map((t) => (
             <p key={t} className={cn(READ, "mb-6 text-[#f6dcae]/85")}>{t}</p>
           ))}
-          <a href={`tel:${SYNC_CONTACT.phone}`} className="mt-4 inline-flex items-center gap-3 rounded-full border border-[#f2c55c] px-7 py-3 font-label text-sm tracking-[0.2em] text-[#f2c55c] uppercase transition-colors hover:bg-[#f2c55c] hover:text-[#2b2147]">
+          <a href="/vsk/guidelines" className="mt-4 inline-flex items-center gap-3 rounded-full border border-[#f2c55c] px-7 py-3 font-label text-sm tracking-[0.2em] text-[#f2c55c] uppercase transition-colors hover:bg-[#f2c55c] hover:text-[#2b2147]">
             Register <span aria-hidden>→</span>
           </a>
         </div>

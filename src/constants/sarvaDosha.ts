@@ -11,7 +11,7 @@ export const SDNY = {
   programme: "En-masse coconut breaking programme",
   time: "precisely at 3.00 p.m",
   verse: "“Cherish the devatas with YAJNA and those devatas shall in turn cherish you; thus cherishing each other you shall gain the highest good.”",
-  register: { label: "Online registration for SDNY Saptah Homam", href: "https://saigeethaashram.org/register/sdny_puja_list" },
+  register: { label: "Online registration for SDNY Saptah Homam", href: "/register/saptah-homam" },
   phone: "9095383940",
 } as const;
 

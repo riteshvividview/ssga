@@ -63,15 +63,4 @@ export const CAUSES = [
 /** Suggested amounts in rupees; any other amount can be typed. */
 export const AMOUNTS = [500, 1000, 2500, 5000] as const;
 
-/**
- * Online payment. Not connected yet: the form checks the details and then says so; nothing is sent
- * or stored. To connect PayU, add a server route that makes the payment hash (the merchant salt must
- * never reach the browser), set `endpoint` to it, and have it verify PayU's reply.
- * Until then `current` is the Ashram's working payment form on the old site.
- */
-export const PAYMENT: { endpoint: string | null; current: string } = {
-  endpoint: null,
-  current: "https://saigeethaashram.org/register/puja-list",
-};
-
 export const CT_TONES = { cream: "#fdf8ee", sand: "#f3e8d5", earth: "#24110a" } as const;

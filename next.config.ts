@@ -1,10 +1,15 @@
 import type { NextConfig } from "next";
+import { OLD_REDIRECTS } from "./src/constants/oldUrls";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // three/examples (jsm) ships untranspiled ESM; let Next handle it.
   transpilePackages: ["three"],
+  // Every address of the old site leads to its new page.
+  async redirects() {
+    return OLD_REDIRECTS;
+  },
   // Static 3D assets and images: cached for a day, then served from cache while a fresh
   // copy is fetched in the background for up to a week. (Not content-hashed, so a long
   // "immutable" cache would keep showing an old model after it is replaced.)

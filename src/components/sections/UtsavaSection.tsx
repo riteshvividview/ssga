@@ -41,9 +41,7 @@ export function UtsavaSection() {
                   Learn more <FontAwesomeIcon icon={faArrowRight} className="size-3" />
                 </a>
                 <a
-                  href="https://saigeethaashram.org/register/sdny_puja_list"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/register/saptah-homam"
                   className="inline-flex items-center gap-3 border-b border-gold/60 pb-1 font-label text-xs uppercase tracking-[0.28em] text-gold-soft transition-colors hover:text-ivory"
                 >
                   Register for the Saptah Homam <FontAwesomeIcon icon={faArrowRight} className="size-3" />

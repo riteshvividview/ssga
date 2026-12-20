@@ -3,7 +3,9 @@
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/animations/gsap";
-import { HW_CONTACT, HW_PROGRAMMES } from "@/constants/healthWellness";
+import { RegistrationResult, Trap, useRegistration } from "@/components/forms/useRegistration";
+import { EXTRA_FORM } from "@/constants/forms";
+import { SERVICES } from "@/constants/services";
 import { EXTRA, NEW_LIFE, PH, TAMING } from "@/constants/healthPrograms";
 import { cn } from "@/lib/cn";
 import { still } from "../inner/gl";
@@ -30,9 +32,8 @@ export const HP_TONES = { leaf: "#f4f1e4", sap: "#e6ecd9", grove: "#1d3a2a", dus
 const LABEL = "font-label text-xs tracking-[0.34em] uppercase";
 const PAD = "py-[clamp(2.5rem,6svh,4.5rem)]";
 const INK = "text-[#1d3a2a]";
-/** Programmes that take bookings on thecuringtree.in: "Join" opens the guidelines page there. */
-const GUIDELINES: Record<string, string> = Object.fromEntries(HW_PROGRAMMES.map((p) => [p.name, p.join]));
-const join = (name: string) => GUIDELINES[name] ?? `mailto:${HW_CONTACT.email}?subject=${encodeURIComponent(`Join our program: ${name}`)}`;
+/** "Join" opens the programme's guidelines, which lead to its registration form. */
+const join = (name: string) => `/health-and-wellness/${name.toLowerCase().replace(/ /g, "-")}/guidelines`;
 
 const Leaf = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 16 16" aria-hidden className={cn("size-3.5 shrink-0", className)}>
@@ -77,7 +78,7 @@ function JoinBack({ name, join: label, back }: { name: string; join: string; bac
         <a href="/health-and-wellness#programs" className="group inline-flex items-center gap-3 font-label text-xs tracking-[0.28em] text-[#f4f1e4]/70 uppercase hover:text-[#f4f1e4]">
           <span aria-hidden className="transition-transform group-hover:-translate-x-1">←</span> {back}
         </a>
-        <a href={join(name)} {...(GUIDELINES[name] ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex items-center gap-3 rounded-full bg-[#f2c98a] px-8 py-3.5 font-label text-xs tracking-[0.26em] text-[#1d3a2a] uppercase transition-colors hover:bg-[#f4f1e4]">
+        <a href={join(name)} className="inline-flex items-center gap-3 rounded-full bg-[#f2c98a] px-8 py-3.5 font-label text-xs tracking-[0.26em] text-[#1d3a2a] uppercase transition-colors hover:bg-[#f4f1e4]">
           {label} <span aria-hidden>→</span>
         </a>
       </div>
@@ -620,15 +621,6 @@ const CAT_IMG: Record<string, string> = {
   "ANCIENT MYSTICAL HEALING THERAPIES": "sp-reflexology",
 };
 
-const price = (p: string) => +p.replace(/[^\d]/g, "");
-
-/** All the services in the order of the registration form (its ids are 1 to 38 in this order). */
-export const SERVICES = [
-  ...EXTRA.categories.flatMap((c) => c.services.map((s) => ({ name: s.name, price: price(s.price), cat: c.name }))),
-  { name: EXTRA.reso.name, price: price(EXTRA.reso.price), cat: EXTRA.reso.name },
-  { name: EXTRA.ear.name, price: price(EXTRA.ear.price), cat: EXTRA.ear.name },
-].map((s, i) => ({ ...s, id: i + 1 }));
-
 const RegisterLink = () => (
   <a href={HP_ROUTES.register} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#1d3a2a]/30 px-4 py-1.5 font-label text-[0.62rem] tracking-[0.22em] uppercase transition-colors hover:bg-[#1d3a2a] hover:text-[#f4f1e4]">
     {EXTRA.register} <span aria-hidden>→</span>
@@ -760,6 +752,7 @@ const FLABEL = "mb-2 block font-label text-[0.65rem] tracking-[0.22em] text-[#1d
 export function ExtraRegister() {
   const ref = useRef<HTMLElement>(null);
   const [picked, setPicked] = useState<number[]>([]);
+  const { busy, result, submit, clear } = useRegistration(EXTRA_FORM);
   useIntro(ref);
   const total = SERVICES.filter((s) => picked.includes(s.id)).reduce((a, s) => a + s.price, 0);
   const toggle = (id: number) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
@@ -771,14 +764,14 @@ export function ExtraRegister() {
         <h1 id="rx-title" className="mt-5 font-display text-[clamp(2.2rem,1.3rem+3vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">
           {EXTRA.title}
         </h1>
-        <form action="https://saigeethaashram.org/register/extra_service_payment" method="post" className="mt-10 grid gap-8 lg:grid-cols-12">
-          <input type="hidden" name="total_amount" value={total ? total.toFixed(2) : ""} />
+        <form onSubmit={submit} onChange={clear} className="relative mt-10 grid gap-8 lg:grid-cols-12">
+          <Trap />
           <div className="grid content-start gap-5 rounded-[2rem] bg-white/45 p-[clamp(1.25rem,3vw,2.5rem)] ring-1 ring-[#1d3a2a]/10 sm:grid-cols-2 lg:col-span-5">
             <fieldset className="flex gap-3 sm:col-span-2">
               <legend className="sr-only">Gender</legend>
               {["Male", "Female"].map((g, i) => (
                 <label key={g} className="cursor-pointer">
-                  <input type="radio" name="radio" value={g} defaultChecked={i === 0} className="peer sr-only" />
+                  <input type="radio" name="gender" value={g} defaultChecked={i === 0} className="peer sr-only" />
                   <span className="inline-block rounded-full border border-[#1d3a2a]/20 px-6 py-2.5 font-label text-xs tracking-[0.2em] uppercase transition peer-checked:border-[#1d3a2a] peer-checked:bg-[#1d3a2a] peer-checked:text-[#f4f1e4] peer-focus-visible:ring-2 peer-focus-visible:ring-[#b9741c]">
                     {g}
                   </span>
@@ -787,11 +780,11 @@ export function ExtraRegister() {
             </fieldset>
             <label className="block sm:col-span-2">
               <span className={FLABEL}>Name</span>
-              <input name="name" placeholder="Name" autoComplete="name" className={FIELD} />
+              <input name="name" required placeholder="Name" autoComplete="name" className={FIELD} />
             </label>
             <label className="block sm:col-span-2">
               <span className={FLABEL}>Date</span>
-              <input name="batch_date" type="date" required className={FIELD} />
+              <input name="date" type="date" required className={FIELD} />
             </label>
             <label className="block sm:col-span-2">
               <span className={FLABEL}>Address</span>
@@ -799,11 +792,11 @@ export function ExtraRegister() {
             </label>
             <label className="block">
               <span className={FLABEL}>Phone Number</span>
-              <input name="contact_no" type="tel" placeholder="Enter 10 Digit Phone Number" autoComplete="tel" className={FIELD} />
+              <input name="phone" required type="tel" placeholder="Enter 10 Digit Phone Number" autoComplete="tel" className={FIELD} />
             </label>
             <label className="block">
               <span className={FLABEL}>E-Mail Address</span>
-              <input name="email" type="email" placeholder="E-Mail Address" autoComplete="email" className={FIELD} />
+              <input name="email" required type="email" placeholder="E-Mail Address" autoComplete="email" className={FIELD} />
             </label>
           </div>
           <fieldset className="lg:col-span-7">
@@ -815,7 +808,7 @@ export function ExtraRegister() {
                   <div className="flex flex-wrap gap-2">
                     {list.map((s) => (
                       <label key={s.id} className="cursor-pointer">
-                        <input type="checkbox" name="service[]" value={s.id} checked={picked.includes(s.id)} onChange={() => toggle(s.id)} className="peer sr-only" />
+                        <input type="checkbox" name="item" value={s.id} checked={picked.includes(s.id)} onChange={() => toggle(s.id)} className="peer sr-only" />
                         <span className="inline-flex items-center gap-2 rounded-full border border-[#1d3a2a]/20 bg-white/60 px-4 py-2 text-[0.95rem] transition peer-checked:border-[#2f6a45] peer-checked:bg-[#2f6a45] peer-checked:text-[#f4f1e4] peer-focus-visible:ring-2 peer-focus-visible:ring-[#b9741c]">
                           {s.name}
                           <span className="text-[0.8em] opacity-70 tabular-nums">₹{s.price}</span>
@@ -830,10 +823,11 @@ export function ExtraRegister() {
               <p aria-live="polite" className="font-display text-[clamp(1.8rem,1.3rem+1.5vw,2.8rem)] tabular-nums">
                 INR {total.toFixed(2)}
               </p>
-              <button type="submit" disabled={!picked.length} className="inline-flex items-center gap-3 rounded-full bg-[#1d3a2a] px-8 py-3.5 font-label text-xs tracking-[0.26em] text-[#f4f1e4] uppercase transition-colors hover:bg-[#b9741c] disabled:cursor-not-allowed disabled:opacity-40">
-                Proceed to Register <span aria-hidden>→</span>
+              <button type="submit" disabled={busy || !picked.length} className="inline-flex items-center gap-3 rounded-full bg-[#1d3a2a] px-8 py-3.5 font-label text-xs tracking-[0.26em] text-[#f4f1e4] uppercase transition-colors hover:bg-[#b9741c] disabled:cursor-not-allowed disabled:opacity-40">
+                {busy ? "Please wait" : "Proceed to pay"} <span aria-hidden>→</span>
               </button>
             </div>
+            <RegistrationResult form={EXTRA_FORM} result={result} />
           </fieldset>
         </form>
         <a href={HP_ROUTES.extra} className="mt-10 inline-block font-label text-xs tracking-[0.28em] text-[#1d3a2a]/60 uppercase hover:text-[#1d3a2a]">

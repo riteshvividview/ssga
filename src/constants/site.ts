@@ -20,6 +20,18 @@ export const CONTACTS = [
   ["Yoga", "9095777879"],
 ] as const;
 
+/** The pages beside the main six: in one row of the footer. */
+export const MORE_PAGES = [
+  ["Yoga", "/yoga"],
+  ["Utsava", "/utsava"],
+  ["Calendar", "/calendar"],
+  ["Gallery", "/gallery"],
+  ["Register", "/register"],
+  ["Contributions", "/contributions"],
+  ["Contact", "/contact"],
+  ["Privacy & refunds", "/privacy-policy"],
+] as const;
+
 /** Primary navigation — see docs/WEBSITE_ARCHITECTURE.md */
 export const NAV = [
   { label: "The Ashram", href: "/ashram" },

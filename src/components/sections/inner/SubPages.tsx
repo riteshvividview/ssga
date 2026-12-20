@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/animations/gsap";
 import { GUIDELINES, HMK, IB_ROUTES, IB_TONES, SDK, SDK_FORM } from "@/constants/innerBalance";
 import { COUNTRIES, STATES } from "@/constants/registerOptions";
+import { RegistrationResult, Trap, useRegistration } from "@/components/forms/useRegistration";
+import { SDK_REGISTER } from "@/constants/forms";
 import { cn } from "@/lib/cn";
 import { GUTTER, H2, READ, useIntro } from "../sync/Light";
 import { still } from "./gl";
@@ -375,12 +377,10 @@ const Field = ({ name, label, type = "text", span, ...rest }: { name: string; la
   </label>
 );
 
-/**
- * The Ashram's own registration form, restyled. It posts to the Ashram's registration server with the
- * same field names as before, so registrations arrive where they always have.
- */
+/** The Ashram's own registration form, restyled. Sent and checked like every other form (constants/forms.ts). */
 export function RegisterForm() {
   const ref = useRef<HTMLElement>(null);
+  const { busy, result, submit, clear } = useRegistration(SDK_REGISTER);
   useIntro(ref);
   return (
     <section ref={ref} data-tone={IB_TONES.pearl} aria-labelledby="rg-title" className={cn("relative min-h-svh bg-[#eef0ea] text-[#0f2b33]", GUTTER)}>
@@ -396,38 +396,36 @@ export function RegisterForm() {
             </a>
           </div>
         </div>
-        <form action={SDK_FORM.action} method="post" className="grid gap-5 rounded-[2rem] bg-white/45 p-[clamp(1.25rem,3vw,2.5rem)] ring-1 ring-[#0f2b33]/10 sm:grid-cols-2 md:col-span-8">
-          <input type="hidden" name="category" value={SDK_FORM.category} />
+        <form onSubmit={submit} onChange={clear} className="relative grid gap-5 rounded-[2rem] bg-white/45 p-[clamp(1.25rem,3vw,2.5rem)] ring-1 ring-[#0f2b33]/10 sm:grid-cols-2 md:col-span-8">
+          <Trap />
           <fieldset className="flex gap-3 sm:col-span-2">
             <legend className="sr-only">Gender</legend>
             {["Male", "Female"].map((g, i) => (
               <label key={g} className="cursor-pointer">
-                <input type="radio" name="radio" value={g} defaultChecked={i === 0} className="peer sr-only" />
+                <input type="radio" name="gender" value={g} defaultChecked={i === 0} className="peer sr-only" />
                 <span className="inline-block rounded-full border border-[#0f2b33]/20 px-6 py-2.5 font-label text-xs tracking-[0.2em] uppercase transition peer-checked:border-[#0f2b33] peer-checked:bg-[#0f2b33] peer-checked:text-[#eef0ea] peer-focus-visible:ring-2 peer-focus-visible:ring-[#b07d2a]">
                   {g}
                 </span>
               </label>
             ))}
           </fieldset>
-          <Field name="first_name" label="First Name" autoComplete="given-name" />
-          <Field name="last_name" label="Last Name" autoComplete="family-name" />
+          <Field name="first_name" label="First Name" required autoComplete="given-name" />
+          <Field name="last_name" label="Last Name" required autoComplete="family-name" />
           <Field name="father_husband" label="Father/Husband Name" />
-          <Field name="age" label="Age" inputMode="numeric" />
-          <Field name="email" label="E-Mail Address" type="email" autoComplete="email" />
-          <Field name="contact_no" label="Phone Number" type="tel" autoComplete="tel" placeholder="Enter 10 Digit Phone Number" />
+          <Field name="age" label="Age" required inputMode="numeric" />
+          <Field name="email" label="E-Mail Address" required type="email" autoComplete="email" />
+          <Field name="phone" label="Phone Number" required type="tel" autoComplete="tel" placeholder="Enter 10 Digit Phone Number" />
           <Field name="occupation" label="Occupation" />
-          <Field name="emergency_no" label="Emergency No" type="tel" placeholder="Incase of emergency, Contact Number" />
+          <Field name="emergency_no" label="Emergency No" required type="tel" placeholder="Incase of emergency, Contact Number" />
           <Field name="pan" label="PAN Card" autoComplete="off" />
-          <Field name="aadhar" label="Adhaar Card" autoComplete="off" inputMode="numeric" />
-          <Field name="address" label="Address" span autoComplete="street-address" />
-          <Field name="address1" label="H.No" />
-          <Field name="address2" label="St.No" />
-          <Field name="address3" label="City / Town" autoComplete="address-level2" />
-          <Field name="address4" label="PIN Code" inputMode="numeric" autoComplete="postal-code" />
+          <Field name="house" label="H.No" />
+          <Field name="street" label="St.No" autoComplete="street-address" />
+          <Field name="city" label="City / Town" required autoComplete="address-level2" />
+          <Field name="pincode" label="PIN Code" inputMode="numeric" autoComplete="postal-code" />
           <label className="block">
             <span className="mb-2 block font-label text-[0.65rem] tracking-[0.22em] text-[#0f2b33]/65 uppercase">State</span>
-            <select name="address5" required defaultValue="" className={FIELD}>
-              <option value="" disabled>
+            <select name="state" defaultValue="" className={FIELD}>
+              <option value="">
                 Select State
               </option>
               {STATES.map((s) => (
@@ -437,7 +435,7 @@ export function RegisterForm() {
           </label>
           <label className="block">
             <span className="mb-2 block font-label text-[0.65rem] tracking-[0.22em] text-[#0f2b33]/65 uppercase">Country</span>
-            <select name="address6" required defaultValue="India" className={FIELD}>
+            <select name="country" required defaultValue="India" className={FIELD}>
               <option value="" disabled>
                 Select Country
               </option>
@@ -451,9 +449,10 @@ export function RegisterForm() {
             <textarea name="notes" rows={4} placeholder="Present Medical History: (If Any Please mention in detail)...." className={FIELD} />
           </label>
           <div className="sm:col-span-2">
-            <button type="submit" className="inline-flex items-center gap-3 rounded-full bg-[#0f2b33] px-8 py-3.5 font-label text-xs tracking-[0.26em] text-[#eef0ea] uppercase transition-colors hover:bg-[#b07d2a]">
-              {SDK_FORM.submit} <span aria-hidden>→</span>
+            <button type="submit" disabled={busy} className="inline-flex items-center gap-3 rounded-full bg-[#0f2b33] px-8 py-3.5 font-label text-xs tracking-[0.26em] text-[#eef0ea] uppercase transition-colors hover:bg-[#b07d2a]">
+              {busy ? "Please wait" : SDK_FORM.submit} <span aria-hidden>→</span>
             </button>
+            <RegistrationResult form={SDK_REGISTER} result={result} />
           </div>
         </form>
       </div>

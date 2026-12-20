@@ -1,0 +1,31 @@
+/** Every page of the site. Used by the sitemap and to fetch pages ahead of the visitor. */
+const under = (base: string, names: readonly string[]) => names.map((n) => `${base}/${n}`);
+
+export const ROUTES: readonly string[] = [
+  "/",
+  "/about-us",
+  "/our-master",
+  "/uttaradhikari",
+  "/sync-with-nature",
+  "/vsk",
+  "/vsk/guidelines",
+  "/plug-in",
+  "/plug-in/guidelines",
+  "/inner-balance",
+  ...under("/inner-balance", ["shwasa-dhyana-kriya", "hamsa-mandala-kriya", "guidelines"]),
+  "/health-and-wellness",
+  ...under("/health-and-wellness", ["new-life", "new-life/guidelines", "taming-the-toxins", "taming-the-toxins/guidelines", "ph-balance", "ph-balance/guidelines", "extra-services"]),
+  "/yoga",
+  ...under("/yoga", ["teacher-training", "teacher-training/certification", "teacher-training/curriculum", "teacher-training/vsk-and-plug-in", "lets-play-yoga", "vacation"]),
+  "/utsava",
+  ...under("/utsava", ["chetna", "dhwani", "hara-ratri", "rang-panchami", "shakti-homam"]),
+  "/sarva-dosha",
+  ...under("/sarva-dosha", ["what", "why", "where", "how"]),
+  "/calendar",
+  "/gallery",
+  "/contributions",
+  "/contact",
+  "/privacy-policy",
+  "/register",
+  ...under("/register", ["saptah-homam", "nava-utsav", "rang-panchami", "bhagavad-gita", "plug-in", "yoga-teacher-training", "shwasa-dhyana-kriya", "new-life", "taming-the-toxins", "ph-balance", "extra-services"]),
+];

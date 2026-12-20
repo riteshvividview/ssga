@@ -13,7 +13,7 @@ export const SOLID = "inline-flex cursor-pointer items-center justify-center gap
 export const PILL = "inline-flex items-center rounded-full border border-[#7a3413]/40 px-6 py-2.5 font-label text-sm tracking-[0.18em] text-[#7a3413] uppercase transition-colors hover:bg-[#7a3413] hover:text-white";
 
 export const Register = ({ className }: { className?: string }) => (
-  <a href={SDNY.register.href} target="_blank" rel="noreferrer" className={cn(SOLID, className)}>
+  <a href={SDNY.register.href} className={cn(SOLID, className)}>
     Register <span aria-hidden>→</span>
   </a>
 );

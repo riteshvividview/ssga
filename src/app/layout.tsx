@@ -35,6 +35,7 @@ const sanskrit = Tiro_Devanagari_Sanskrit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.legacyUrl),
   title: { default: `${SITE.name} · ${SITE.concept}`, template: `%s · ${SITE.name}` },
   description:
     "A nature-centred spiritual ashram near Hyderabad, founded in 1987 by H.H. Sadguru Sri Sri Sri Sai Kumarji.",

@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 
 /*
  * Utsava, the celebration of life: the festivals of the Ashram's year with the old page's own words.
- * Only two festivals had a working registration link; the others ask to call (2026-12-19).
+ * Five festivals have a page of their own; the others ask to call.
  */
 const SECTION = "relative px-[var(--space-gutter)] text-[#2b1a10]";
 const WRAP = "mx-auto max-w-[80rem]";
@@ -32,8 +32,8 @@ const Row = ({ f, last }: { f: Festival; last?: boolean }) => (
           <p key={i} className={cn(f.sub && i < 2 && f.id === "kartika-vana-mahotsavam" && "font-serif text-[1.1rem] text-[#5a2c10] italic")}>{t}</p>
         ))}
       </div>
-      {f.register ? (
-        <a href={f.register} target="_blank" rel="noreferrer" className={cn(SOLID, "mt-6")}>Register <span aria-hidden>→</span></a>
+      {f.page ? (
+        <a href={f.page} aria-label={`Read more: ${f.name}`} className={cn(SOLID, "mt-6")}>Read more <span aria-hidden>→</span></a>
       ) : (
         <Call />
       )}
@@ -51,6 +51,7 @@ export function Utsava() {
           <p className="mx-auto mt-5 max-w-[34rem] text-[1.1rem] leading-relaxed">{UTSAVA.lead}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href={UTSAVA.sdny.href} className={PILL}>Sarva Dosha Nivarana Maha Yajna</a>
+            <a href="/calendar" className={PILL}>Event Calendar</a>
           </div>
         </div>
       </section>

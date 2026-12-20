@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PLUG_IN, SYNC_CONTACT } from "@/constants/syncWithNature";
+import { PLUG_IN } from "@/constants/syncWithNature";
 import { cn } from "@/lib/cn";
 
 /*
@@ -85,7 +85,7 @@ export function PlugDay() {
           <p className={cn(READ, "mt-4")}>{d.note}</p>
           <p className={cn(READ, "mt-5 font-semibold")}>{d.groups}</p>
           <p className="mt-2 text-sm text-[#17301f]/75">{d.lunch}</p>
-          <a href={`tel:${SYNC_CONTACT.phone}`} className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#17301f] px-7 py-3 font-label text-sm tracking-[0.18em] text-[#f4efd8] uppercase transition-colors hover:bg-[#2f6a45]">
+          <a href="/plug-in/guidelines" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#17301f] px-7 py-3 font-label text-sm tracking-[0.18em] text-[#f4efd8] uppercase transition-colors hover:bg-[#2f6a45]">
             {d.book} <span aria-hidden>→</span>
           </a>
         </div>

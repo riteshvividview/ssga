@@ -150,7 +150,5 @@ export const GUIDELINE_GROUPS: readonly (readonly [string, readonly string[]])[]
 /** The registration form at saigeethaashram.org/register/shwasa-dhyana-kriya: its own endpoint and field names. */
 export const SDK_FORM = {
   title: "Shwasa Dhyana Kriya - Registration Form",
-  action: "https://saigeethaashram.org/register/submit_shwasa_dhyana_kriya",
-  category: "Shwasa Dhyana Kriya",
   submit: "Proceed to Register",
 } as const;

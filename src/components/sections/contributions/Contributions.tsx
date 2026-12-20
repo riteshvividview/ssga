@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type InputHTMLAttributes } from "react";
+import { useRef, useState, type InputHTMLAttributes } from "react";
 import Image from "next/image";
 import { useLenis } from "@/animations/scroll/SmoothScroll";
-import { AMOUNTS, CAUSES, CONTRIBUTIONS, CT_TONES, PAYMENT } from "@/constants/contributions";
+import { RegistrationResult, Trap, useRegistration } from "@/components/forms/useRegistration";
+import { AMOUNTS, CAUSES, CONTRIBUTIONS, CT_TONES } from "@/constants/contributions";
+import { CONTRIBUTION_FORM } from "@/constants/forms";
 import { cn } from "@/lib/cn";
 
 /*
@@ -36,18 +38,13 @@ export function Contributions() {
   const [cause, setCause] = useState<string>(CAUSES[0].id);
   const [amount, setAmount] = useState("");
   const [nri, setNri] = useState(false);
-  const [checked, setChecked] = useState(false);
+  const { busy, result, submit, clear } = useRegistration(CONTRIBUTION_FORM);
 
   const toForm = (id?: string) => {
     if (id) setCause(id);
-    setChecked(false);
+    clear();
     if (lenis && form.current) lenis.scrollTo(form.current, { duration: 1.2 });
     else form.current?.scrollIntoView();
-  };
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    if (PAYMENT.endpoint) return; // the browser posts the form to the payment route
-    e.preventDefault();
-    setChecked(true);
   };
   const chosen = CAUSES.find((c) => c.id === cause)!;
 
@@ -92,7 +89,8 @@ export function Contributions() {
             </p>
           </div>
 
-          <form onSubmit={submit} onChange={() => setChecked(false)} {...(PAYMENT.endpoint ? { action: PAYMENT.endpoint, method: "post" } : {})} className="grid gap-x-5 gap-y-6 rounded-2xl bg-[#fdf8ee] p-[clamp(1.25rem,3vw,2.5rem)] sm:grid-cols-2">
+          <form onSubmit={submit} onChange={clear} className="relative grid gap-x-5 gap-y-6 rounded-2xl bg-[#fdf8ee] p-[clamp(1.25rem,3vw,2.5rem)] sm:grid-cols-2">
+            <Trap />
             <fieldset className="sm:col-span-2">
               <legend className={NAME}>I would like to contribute to</legend>
               <div className="flex flex-wrap gap-2">
@@ -158,17 +156,9 @@ export function Contributions() {
                   {chosen.name}
                   <span className="block font-display text-[1.7rem] leading-tight text-[#7a3413] tabular-nums">{amount ? rupees(Number(amount)) : "₹0"}</span>
                 </p>
-                <button type="submit" className={SOLID}>Proceed to pay</button>
+                <button type="submit" disabled={busy} className={cn(SOLID, "disabled:opacity-50")}>{busy ? "Please wait" : "Proceed to pay"}</button>
               </div>
-              <div role="status">
-                {checked && (
-                  <p className="mt-5 rounded-lg border border-[#b07d2a]/50 bg-white p-4 leading-relaxed">
-                    Online payment is not open on this page yet, and nothing has been charged or sent. To contribute today, please use the{" "}
-                    <a href={PAYMENT.current} target="_blank" rel="noreferrer" className="underline decoration-[#b07d2a] underline-offset-4">Ashram’s current payment form</a> or call{" "}
-                    <a href={`tel:${CONTRIBUTIONS.phone}`} className="whitespace-nowrap underline decoration-[#b07d2a] underline-offset-4">{CONTRIBUTIONS.phone}</a>.
-                  </p>
-                )}
-              </div>
+              <RegistrationResult form={CONTRIBUTION_FORM} result={result} />
             </div>
           </form>
         </div>
