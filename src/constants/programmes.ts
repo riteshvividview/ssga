@@ -26,16 +26,6 @@ export const PROGRAMMES: readonly { title: string; href: string; links: readonly
     ],
   },
   {
-    title: "The Curing Tree",
-    href: "/health-and-wellness",
-    links: [
-      ["New Life", "/health-and-wellness/new-life"],
-      ["Taming the Toxins", "/health-and-wellness/taming-the-toxins"],
-      ["pH Balance", "/health-and-wellness/ph-balance"],
-      ["Extra Services", "/health-and-wellness/extra-services"],
-    ],
-  },
-  {
     title: "Utsava",
     href: "/utsava",
     links: [

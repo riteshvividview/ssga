@@ -186,10 +186,10 @@ export function Nav({ current }: { current?: string }) {
           onPointerEnter={show}
           onPointerLeave={leave}
           onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && e.relatedTarget !== button.current && setList(false)}
-          className={cn("absolute top-full left-1/2 z-20 hidden w-[min(74rem,calc(100vw-3rem))] -translate-x-1/2 pt-3 transition-[opacity,translate,visibility] duration-300 xl:block", list ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0")}
+          className={cn("absolute top-full left-1/2 z-20 hidden w-[min(64rem,calc(100vw-3rem))] -translate-x-1/2 pt-3 transition-[opacity,translate,visibility] duration-300 xl:block", list ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0")}
         >
           <div className="rounded-[1.75rem] p-8 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.65)] ring-1 ring-black/10" style={{ backgroundColor: shade.solid === "#1B140E" ? "#1B140E" : "#F2EBDD", color: shade.ink }}>
-            <div className="grid grid-cols-5 gap-x-8">
+            <div className="grid grid-cols-4 gap-x-10">
               {PROGRAMMES.map((g) => (
                 <div key={g.href}>
                   <a href={g.href} onClick={() => setList(false)} className="block border-b border-current/25 pb-3 font-display text-[1.2rem] leading-tight tracking-[-0.01em] underline-offset-4 hover:underline">{g.title}</a>
