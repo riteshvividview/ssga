@@ -205,17 +205,3 @@ export function GuidelineGroups() {
   );
 }
 
-/** Credits asked for by the photographs' licences. */
-export function PhotoCredits() {
-  return (
-    <p className="bg-[#eef0ea] px-[var(--space-gutter)] pb-5 text-xs leading-relaxed text-[#0f2b33]/60">
-      <span className="mx-auto block max-w-[80rem]">
-        Photos via Wikimedia Commons, resized:{" "}
-        {(HERO as string) === "lake" && (
-          <>“Lake Louise Sunrise1” by David Zhang (<a className="underline" href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noreferrer">CC BY-SA 2.0</a>), </>
-        )}
-        “Lake in Dome Creek” by Jakub Fryš (<a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>).
-      </span>
-    </p>
-  );
-}

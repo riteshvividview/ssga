@@ -162,9 +162,6 @@ export function Contributions() {
             </div>
           </form>
         </div>
-        <p className={cn(WRAP, "mt-8 text-xs leading-relaxed text-[#2b1a10]/65")}>
-          Cow and calf: “Cattle in Gurgaon” by Fred Cherrygarden, via Wikimedia Commons, resized (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline">CC BY-SA 4.0</a>).
-        </p>
       </section>
     </>
   );

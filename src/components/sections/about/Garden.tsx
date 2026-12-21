@@ -76,7 +76,6 @@ export function NightSection() {
             ))}
           </dl>
           <p className="mt-8 text-xs text-[#f3e6d0]/70">© {SITE.name}</p>
-          <p className="mt-2 text-xs text-[#f3e6d0]/70">Trees rendered from models by Poly Haven (CC0) and from Sketchfab (CC BY 4.0), among them Chinese Banyan by Valery.Li.</p>
         </div>
       </footer>
     </Stage>

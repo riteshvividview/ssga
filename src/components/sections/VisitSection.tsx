@@ -45,7 +45,6 @@ export function VisitSection() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <FooterBrand />
           <SocialLinks />
-          <span>3D models from Sketchfab (CC BY 4.0) · Dawn HDRI by Greg Zaal, Poly Haven (CC0). Full credits in the repository.</span>
         </div>
       </footer>
     </section>

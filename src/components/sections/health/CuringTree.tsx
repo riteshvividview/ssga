@@ -233,9 +233,6 @@ export function ReachTheTree() {
           <a href="https://thecuringtree.in/" {...away("https")} className={SOLID}>Visit thecuringtree.in</a>
         </div>
       </div>
-      <p className={cn(WRAP, "mt-8 text-xs leading-relaxed text-[#301003]/60")}>
-        Some photos via Wikimedia Commons: Shixart1985 (CC BY 2.0), Nerissa Lyra (CC BY-SA 4.0), SnapMeUp (CC BY 4.0), Scott Bauer / USDA (public domain), Équinoxe Madagascar (CC BY-SA 4.0), Ivar Leidus (CC BY-SA 4.0), Mangosapiens (CC BY-SA 4.0).
-      </p>
     </section>
   );
 }

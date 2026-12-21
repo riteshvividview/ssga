@@ -167,7 +167,7 @@ export const BHAGAVAD_GITA: RegForm = {
     },
   ],
   submit: "Register",
-  phone: "040-27500127",
+  phone: "9491248247",
   legacy: `${OLD}bhagawathgeetha`,
 };
 

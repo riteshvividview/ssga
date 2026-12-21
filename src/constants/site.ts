@@ -11,7 +11,7 @@ export const SITE = {
 
 /** Contact numbers published by the Ashram. */
 export const CONTACTS = [
-  ["General Enquiry", "040-27500127"],
+  ["General Enquiry", "9491248247"],
   ["Utsavas / SDNMY", "9095383940"],
   ["Contributions", "9095383940"],
   ["Health and wellness", "9491720099"],
