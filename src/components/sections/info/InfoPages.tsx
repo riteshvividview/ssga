@@ -23,9 +23,9 @@ const ALWAYS = [
 
 /** The festivals in the order of the year, by the occasion each one keeps. */
 const YEAR = [
-  ["Chetna", "The first crop of the year", "/utsava/chetna", "#2f7a4d"],
-  ["Dhwani", "Basant Panchami", "/utsava/dhwani", "#e0a31a"],
-  ["Hara Ratri", "Shiv Ratri", "/utsava/hara-ratri", "#33488f"],
+  ["Chetna", "The first crop of the year", "/festivals/chetana", "#2f7a4d"],
+  ["Dhwani", "Basant Panchami", "/festivals/dhwani", "#e0a31a"],
+  ["Hara Ratri", "Shiv Ratri", "/festivals/maha-shivaratri", "#33488f"],
   ["Rang Panchami", "Holika Dahan, on the full moon", "/utsava/rang-panchami", "#e2622a"],
   ["Sai Ram", "Sri Rama Navami", "/utsava#sai-ram", "#d98a1f"],
   ["Saptah Utsavam & Gurupournima Mahotsavam", "The full moon of Ashada (July)", "/utsava#saptah-utsavam", "#b5452c"],

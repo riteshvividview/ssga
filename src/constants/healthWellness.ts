@@ -48,8 +48,8 @@ const TCT = "https://thecuringtree.in/programmes/";
 export const HW_PROGRAMMES = [
   { name: "DIA-Beat / SPINE Reset", tag: "14 Days | Metabolic Reset", text: "Restores cellular alkalinity to weed out insulin resistance and reverse metabolic dysfunction.", img: "/images/health-wellness/tct-diabeat.webp", details: `${TCT}diabeat/`, join: `${TCT}diabeat/guidelines/` },
   { name: "Inflame-Ease", tag: "7 Days | Elevate Your Vitality", text: "A precision biological reset – transformation at the molecular level for individuals whose health has been silently – and systemically – compromised by chronic inflammation", img: "/images/health-wellness/tct-inflame-ease.webp", details: `${TCT}inflame-ease/`, join: `${TCT}inflame-ease/guidelines/` },
-  { name: "Taming the Toxins", tag: "Reclaim Your Health.", text: "A premium 7-day Ayurvedic systemic intervention, purifying your source, not managing your symptoms.", img: "/images/health-wellness/tct-taming-toxins.webp", details: "/health-and-wellness/taming-the-toxins", join: `${TCT}taming-the-toxins/guidelines/` },
-  { name: "New Life", tag: "3 Days | Pause the Busy. Purify the Source.", text: "An exclusive, short-term wellness program engineered for individuals who need a profound physical reset without a strain on their schedules.", img: "/images/health-wellness/tct-new-life.webp", details: "/health-and-wellness/new-life", join: `${TCT}new-life/guidelines/` },
+  { name: "Taming the Toxins", tag: "Reclaim Your Health.", text: "A premium 7-day Ayurvedic systemic intervention, purifying your source, not managing your symptoms.", img: "/images/health-wellness/tct-taming-toxins.webp", details: `${TCT}taming-the-toxins/`, join: `${TCT}taming-the-toxins/guidelines/` },
+  { name: "New Life", tag: "3 Days | Pause the Busy. Purify the Source.", text: "An exclusive, short-term wellness program engineered for individuals who need a profound physical reset without a strain on their schedules.", img: "/images/health-wellness/tct-new-life.webp", details: `${TCT}new-life/`, join: `${TCT}new-life/guidelines/` },
 ] as const;
 
 export const HW_HOW = {

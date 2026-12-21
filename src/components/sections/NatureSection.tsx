@@ -8,7 +8,7 @@ import { useParallax } from "@/animations/scroll/useChapter";
 import { useReveal } from "@/animations/gsap/useReveal";
 
 /**
- * III · Sync with Nature. A deep-parallax "window" into the grove (back plate, mist,
+ * III · Our Programmes. A deep-parallax "window" into the grove (back plate, mist,
  * hanging roots, leaves at four depths) with the heading, and nothing more.
  */
 export function NatureSection() {
@@ -17,7 +17,7 @@ export function NatureSection() {
   useReveal(ref);
 
   return (
-    <section ref={ref} id="nature" data-tone="#183D2B" aria-label="Sync with Nature" className="relative text-ivory">
+    <section ref={ref} id="nature" data-tone="#183D2B" aria-label="Our Programmes" className="relative text-ivory">
       {/* Parallax window: its foot dissolves into the live page colour, so there is no line below it */}
       <div className="relative h-[120svh] overflow-hidden [mask-image:linear-gradient(to_bottom,black_68%,transparent)]">
         <div data-speed="-12" className="absolute inset-[-12%_0]">
@@ -32,22 +32,30 @@ export function NatureSection() {
         {/* Soft shade behind the heading for legibility */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_22%_52%,rgba(8,20,14,0.72),rgba(8,20,14,0.3)_55%,transparent_85%)]" />
         <div className="relative z-10 flex h-full items-center px-[var(--space-gutter)]">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <Sanskrit className="-left-4 -top-32 text-[10rem] md:text-[15rem]">वृक्ष</Sanskrit>
             <div data-reveal>
-              <Eyebrow className="text-gold-soft">III · Sync with Nature</Eyebrow>
+              <Eyebrow className="text-gold-soft">III · Our Programmes</Eyebrow>
             </div>
-            <h2 data-reveal className="mt-6 font-display text-[length:var(--text-hero)] font-light leading-[0.95]">
-              Breathe in nature.
-              <br />
-              <em className="text-gold-soft">Breathe out awareness.</em>
-            </h2>
+            <div data-reveal className="mt-6 space-y-5 text-[clamp(1.05rem,0.95rem+0.45vw,1.3rem)] leading-[1.7] text-ivory/90">
+              <p>
+                Through its programmes, In Sync with Nature, Inner Balance, Vriksha Shwasa Kriya and many other programmes, Sai
+                Geetha Ashram seeks to advance an integrated approach to community well-being that extends beyond conventional
+                healthcare.
+              </p>
+              <p>
+                By combining nature-based experiences with yoga, mindfulness, meditation and preventive wellness practices, these
+                initiatives aim to nurture physical vitality, mental resilience, emotional harmony and environmental consciousness.
+                The programmes are designed to make holistic wellness accessible to diverse communities, fostering healthier
+                lifestyles and a sustained culture of well-being.
+              </p>
+            </div>
           </div>
         </div>
         <div data-speed="22" className="absolute -right-[4%] top-0 h-[90%] w-[34%] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
           <Plate name="natureRoots" className="h-full w-full" position="right top" sizes="40vw" />
         </div>
-        <div data-speed="34" className="absolute -left-[6%] bottom-[4%] h-[34%] w-[46%]">
+        <div data-speed="34" className="absolute -left-[6%] bottom-[4%] h-[34%] w-[46%] [mask-image:radial-gradient(ellipse_75%_95%_at_0%_100%,black_45%,transparent_85%)]">
           <Plate name="natureLeaves" className="h-full w-full" position="left bottom" sizes="50vw" />
         </div>
         {/* Cloud seam over every layer: hides the join with the section above (no straight line) */}

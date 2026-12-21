@@ -52,7 +52,7 @@ function DateChip({ ev }: { ev: AshramEvent }) {
 function CardBed({ ev }: { ev: AshramEvent }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <Plate name={ev.image} sizes="200px" className="absolute -inset-8 -scale-y-100 opacity-45 blur-2xl saturate-150" />
+      {ev.image && <Plate name={ev.image} sizes="200px" className="absolute -inset-8 -scale-y-100 opacity-45 blur-2xl saturate-150" />}
       <div className="absolute inset-0 bg-gradient-to-b from-[#1a110c]/30 via-[#1a110c]/55 to-[#1a110c]/85" />
       <EventMotif drawn motif={ev.motif} className="absolute -right-10 -bottom-10 size-44 opacity-20" />
     </div>
@@ -62,8 +62,14 @@ function CardBed({ ev }: { ev: AshramEvent }) {
 /** One gathering. Every card has the same shape; a confirmed date adds its date lines. */
 function EventCard({ ev }: { ev: AshramEvent }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl bg-[#1a110c]/75 backdrop-blur-sm ring-1 ring-ivory/10">
-      <Plate name={ev.image} sizes="(min-width:1024px) 30vw, (min-width:768px) 50vw, 100vw" className="aspect-[3/2] w-full text-ivory" />
+    <article className="flex w-full flex-col overflow-hidden rounded-2xl md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] bg-[#1a110c]/75 backdrop-blur-sm ring-1 ring-ivory/10">
+      {ev.image ? (
+        <Plate name={ev.image} sizes="(min-width:1024px) 30vw, (min-width:768px) 50vw, 100vw" className="aspect-[3/2] w-full text-ivory" />
+      ) : (
+        <div aria-hidden className="relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_60%,#5a2a12,#1a110c_75%)]">
+          <EventMotif drawn motif={ev.motif} className="size-[70%] text-gold-soft opacity-70" />
+        </div>
+      )}
       <div className="relative isolate flex flex-1 flex-col p-6">
         <CardBed ev={ev} />
         <div className="flex flex-col items-start gap-3">
@@ -74,7 +80,7 @@ function EventCard({ ev }: { ev: AshramEvent }) {
         {ev.date && (
           <>
             <p className="mt-2 text-sm text-ivory/85">{ev.date}</p>
-            <p className="text-sm text-ivory/50">{ev.id === "zoom-satsang" ? ev.where : `${ev.when} · ${ev.where}`}</p>
+            <p className="text-sm text-ivory/50">{`${ev.when} · ${ev.where}`}</p>
           </>
         )}
         <p className="mt-3 text-sm leading-relaxed text-ivory/70">{ev.summary}</p>
@@ -98,7 +104,7 @@ export function EventsSection() {
         <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-light leading-[1.1] text-ivory">
           Come, sit <em className="text-gold-soft">with us.</em>
         </h2>
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 flex flex-wrap justify-center gap-5">
           {EVENTS.map((e) => (
             <EventCard key={e.id} ev={e} />
           ))}

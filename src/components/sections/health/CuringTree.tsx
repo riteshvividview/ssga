@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Dancing_Script, Nunito, Tinos } from "next/font/google";
-import { HW_ABOUT, HW_BENEFITS, HW_CONTACT, HW_FUN, HW_HERO, HW_PHASES, HW_PROGRAMMES, HW_TONES, HW_WHY } from "@/constants/healthWellness";
+import { HW_ABOUT, HW_CONTACT, HW_FUN, HW_HERO, HW_PHASES, HW_PROGRAMMES, HW_TONES } from "@/constants/healthWellness";
 import { cn } from "@/lib/cn";
 
 /*
@@ -127,54 +127,6 @@ export function RenewRelaxRejoice() {
   );
 }
 
-const REASONS = ["tct-modern-reality", "tct-global-impact", "tct-biological-reset"];
-
-export function WhyCleanse() {
-  const [first, ...rest] = HW_WHY.paras;
-  return (
-    <section data-tone={HW_TONES.cream} aria-labelledby="hw-why" className={cn(SECTION, "bg-[#fdfbf8]")}>
-      <div className={WRAP}>
-        <div className="rounded-[1.75rem] bg-[#301003] px-[clamp(1.5rem,4vw,3.5rem)] pt-[clamp(2rem,4vw,3.25rem)] pb-28 text-white">
-          <h2 id="hw-why" className={TITLE}>{HW_WHY.title}</h2>
-          <p className="mt-4 max-w-[46rem] text-[1.05rem] leading-[1.75] text-white/85">{first}</p>
-        </div>
-        <ul className="-mt-20 grid gap-6 px-[clamp(0rem,2vw,1.5rem)] md:grid-cols-3">
-          {rest.slice(0, 3).map((p, i) => (
-            <li key={p} className={cn(CARD, "relative")}>
-              <div className="relative aspect-[16/10]">
-                <Image src={`${DIR}${REASONS[i]}.webp`} alt="" fill sizes="(min-width: 768px) 25rem, 90vw" className="object-cover" />
-              </div>
-              <p className={cn(READ, "p-6")}>{p}</p>
-            </li>
-          ))}
-        </ul>
-        <Rule className="mx-auto mt-10 mb-5" />
-        <p className={cn(CAPS, "mx-auto max-w-[44rem] text-center text-[clamp(1.1rem,1rem+0.7vw,1.6rem)] leading-[1.5]! text-balance")}>{rest[3]}</p>
-      </div>
-    </section>
-  );
-}
-
-export function Benefits() {
-  return (
-    <section data-tone={HW_TONES.cream} aria-labelledby="hw-benefits" className={cn(SECTION, "bg-[#fdfbf8] pt-0")}>
-      <div className={cn(WRAP, "grid items-stretch gap-x-10 gap-y-6 rounded-[1.75rem] bg-[#fdf0e1] p-[clamp(1rem,2vw,1.75rem)] md:grid-cols-[5fr_7fr]")}>
-        <div className="relative overflow-hidden rounded-[1.25rem] max-md:aspect-[4/3]">
-          <Image src={`${DIR}tct-spa.webp`} alt="" fill sizes="(min-width: 768px) 32rem, 90vw" className="object-cover" />
-        </div>
-        <div className="py-3 max-md:px-2 md:pr-4">
-          <h2 id="hw-benefits" className={TITLE}>{HW_BENEFITS.title}</h2>
-          <ul className="mt-4 divide-y divide-[#b89146]/35">
-            {HW_BENEFITS.list.map((b) => (
-              <li key={b} className={cn(READ, "py-2.5 leading-relaxed")}>{b}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const STAGES = ["tct-prepare", "new-life-juice", "toxins-turmeric", "diabetes-mint"];
 
 export function FourStages() {
@@ -229,7 +181,6 @@ export function ReachTheTree() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          <a href="/health-and-wellness/extra-services" className={LINE}>Extra Services</a>
           <a href="https://thecuringtree.in/" {...away("https")} className={SOLID}>Visit thecuringtree.in</a>
         </div>
       </div>

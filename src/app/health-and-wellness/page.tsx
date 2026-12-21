@@ -4,7 +4,7 @@ import { PageLoader } from "@/components/layout/PageLoader";
 import { TextMotion } from "@/components/layout/TextMotion";
 import { Nav } from "@/components/navigation/Nav";
 import { PlainContact } from "@/components/sections/PlainContact";
-import { AboutTree, Benefits, FourStages, Programmes, ReachTheTree, RenewRelaxRejoice, Welcome, WhyCleanse, bodyFace } from "@/components/sections/health/CuringTree";
+import { AboutTree, FourStages, Programmes, ReachTheTree, RenewRelaxRejoice, Welcome, bodyFace } from "@/components/sections/health/CuringTree";
 import { HW_TONES } from "@/constants/healthWellness";
 import { HEALTH_STAGES } from "@/three/readiness";
 
@@ -26,8 +26,6 @@ export default function HealthAndWellness() {
         <AboutTree />
         <Programmes />
         <RenewRelaxRejoice />
-        <WhyCleanse />
-        <Benefits />
         <FourStages />
         <ReachTheTree />
       </main>

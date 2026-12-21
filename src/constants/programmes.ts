@@ -26,13 +26,23 @@ export const PROGRAMMES: readonly { title: string; href: string; links: readonly
     ],
   },
   {
+    title: "Utsava Tarangini",
+    href: "/festivals",
+    links: [
+      ["Chetana (Pongal)", "/festivals/chetana"],
+      ["Dhwani (Vasanta Panchami)", "/festivals/dhwani"],
+      ["Maha Shivaratri", "/festivals/maha-shivaratri"],
+      ["Guru Purnima", "/festivals/guru-purnima"],
+      ["Sri Krishnashtami", "/festivals/krishnashtami"],
+      ["Navaratri", "/festivals/navaratri"],
+      ["Kartika Mahotsavam", "/festivals/kartika-mahotsavam"],
+    ],
+  },
+  {
     title: "Utsava",
     href: "/utsava",
     links: [
       ["Sarva Dosha Maha Yajna", "/sarva-dosha"],
-      ["Chetna", "/utsava/chetna"],
-      ["Dhwani", "/utsava/dhwani"],
-      ["Hara Ratri", "/utsava/hara-ratri"],
       ["Rang Panchami", "/utsava/rang-panchami"],
       ["Shakti Homam", "/utsava/shakti-homam"],
     ],

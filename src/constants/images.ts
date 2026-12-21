@@ -57,6 +57,10 @@ export const IMAGES = {
   evDhwani: { src: "/images/events/dhwani.jpg", alt: "A veena, bells and a child's hands among yellow flowers for Saraswathi Puja", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
   evChetna: { src: "/images/events/chetna.jpg", alt: "A clay pot of rice cooking over a wood fire with banana leaves", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
   evPhBalance: { src: "/images/events/ph-balance.jpg", alt: "A person stretching on a mat under trees at sunrise", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  evShivaratri: { src: "/images/events/maha-shivaratri.jpg", alt: "Milk poured over a stone Shiva Lingam with white flowers, ringed by clay lamps at night", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  evGuruPurnima: { src: "/images/events/guru-purnima.jpg", alt: "Silver padukas garlanded with flowers on saffron silk beneath a full moon, beside a brass lamp", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  evKrishnashtami: { src: "/images/events/krishnashtami.jpg", alt: "A flower-decked cradle with a flute and peacock feather, a pot of butter and a cow behind", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  evKartika: { src: "/images/events/kartika.jpg", alt: "A garlanded Tulsi planter and amla branch under banyan trees, with lit diyas along stone steps", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
 } satisfies Record<string, ImageSlot>;
 
 export type ImageKey = keyof typeof IMAGES;

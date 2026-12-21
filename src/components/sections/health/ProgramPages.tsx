@@ -20,8 +20,8 @@ import { FlaskCanvas } from "./Flask";
  * menu of therapies.
  */
 export const HP_ROUTES = {
-  newLife: "/health-and-wellness/new-life",
-  taming: "/health-and-wellness/taming-the-toxins",
+  newLife: "https://thecuringtree.in/programmes/new-life/",
+  taming: "https://thecuringtree.in/programmes/taming-the-toxins/",
   ph: "/health-and-wellness/ph-balance",
   extra: "/health-and-wellness/extra-services",
   register: "/register/extra-services",

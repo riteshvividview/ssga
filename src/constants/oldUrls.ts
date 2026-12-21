@@ -35,10 +35,14 @@ const MOVED: Record<string, string> = {
   "/where": "/sarva-dosha/where",
   "/how": "/sarva-dosha/how",
   "/utsava-celebrations": "/utsava",
-  "/chetna": "/utsava/chetna",
-  "/dhwani": "/utsava/dhwani",
-  "/hararatri": "/utsava/hara-ratri",
+  "/chetna": "/festivals/chetana",
+  "/dhwani": "/festivals/dhwani",
+  "/hararatri": "/festivals/maha-shivaratri",
   "/rangpanchami": "/utsava/rang-panchami",
+  // the old festival pages here, replaced by Utsava Tarangini
+  "/utsava/chetna": "/festivals/chetana",
+  "/utsava/dhwani": "/festivals/dhwani",
+  "/utsava/hara-ratri": "/festivals/maha-shivaratri",
   "/navaratrinavashaktihomam": "/utsava/shakti-homam",
   // yoga
   "/yoga-teacher": "/yoga/teacher-training",
@@ -73,7 +77,7 @@ const MOVED: Record<string, string> = {
   // still older versions of the site (2014 to 2019) that other sites may link to
   "/celebrations": "/utsava",
   "/festivities": "/utsava",
-  "/guru-pournima": "/utsava",
+  "/guru-pournima": "/festivals/guru-purnima",
   "/sdny-details": "/sarva-dosha",
   "/health-service": "/health-and-wellness",
   "/healing-touch": "/health-and-wellness",
@@ -91,6 +95,9 @@ const MOVED: Record<string, string> = {
 
 export const OLD_REDIRECTS = [
   ...Object.entries(MOVED).flatMap(([from, to]) => (from.includes(":") ? [from] : [from, `${from}/index.html`]).map((source) => ({ source, destination: to, permanent: true }))),
+  // these two programmes now live on The Curing Tree's own site
+  { source: "/health-and-wellness/new-life", destination: "https://thecuringtree.in/programmes/new-life/", permanent: true },
+  { source: "/health-and-wellness/taming-the-toxins", destination: "https://thecuringtree.in/programmes/taming-the-toxins/", permanent: true },
   { source: "/festivities/:path*", destination: "/utsava", permanent: true },
   // a spa theme's demonstration pages (shop, cart, "stone spa"), never the Ashram's
   { source: "/new-sg-wp-demo/:path*", destination: "/", permanent: true },
