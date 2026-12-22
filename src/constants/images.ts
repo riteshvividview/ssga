@@ -61,6 +61,11 @@ export const IMAGES = {
   evGuruPurnima: { src: "/images/events/guru-purnima.jpg", alt: "Silver padukas garlanded with flowers on saffron silk beneath a full moon, beside a brass lamp", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
   evKrishnashtami: { src: "/images/events/krishnashtami.jpg", alt: "A flower-decked cradle with a flute and peacock feather, a pot of butter and a cow behind", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
   evKartika: { src: "/images/events/kartika.jpg", alt: "A garlanded Tulsi planter and amla branch under banyan trees, with lit diyas along stone steps", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  // Real photographs of the Ashram's festivals, for the Utsava Tarangini collage
+  realSdny: { src: "/images/sarva-dosha/hero.webp", alt: "The Maha Yajna under the great tree at the Ashram", width: 2000, height: 1133, transparent: false, source: "ashram", supplied: true },
+  realGuru: { src: "/images/uttaradhikari/flower-path.jpg", alt: "Sadguruji walking a path of flowers among devotees", width: 704, height: 851, transparent: false, source: "ashram", supplied: true },
+  realHomam: { src: "/images/uttaradhikari/havan.jpg", alt: "A devotee making an offering into the homa fire", width: 589, height: 851, transparent: false, source: "ashram", supplied: true },
+  realBanyan: { src: "/images/sarva-dosha/banyan.webp", alt: "Worship among the hanging roots of the banyan tree", width: 1600, height: 907, transparent: false, source: "ashram", supplied: true },
 } satisfies Record<string, ImageSlot>;
 
 export type ImageKey = keyof typeof IMAGES;

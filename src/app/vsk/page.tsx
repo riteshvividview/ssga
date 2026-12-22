@@ -4,7 +4,7 @@ import { PageLoader } from "@/components/layout/PageLoader";
 import { TextMotion } from "@/components/layout/TextMotion";
 import { Nav } from "@/components/navigation/Nav";
 import { PlainContact } from "@/components/sections/PlainContact";
-import { Balance, DawnHero, Evident, Origin, Practice, Ritual, Science } from "@/components/sections/vsk/VskSections";
+import { Balance, DawnHero, Evident, Origin, Practice, Ritual, Science, VskFilm } from "@/components/sections/vsk/VskSections";
 
 export const metadata: Metadata = {
   title: "Vriksha Shwasa Kriya",
@@ -23,6 +23,7 @@ export default function Page() {
       <main>
         <DawnHero />
         <Ritual />
+        <VskFilm />
         <Origin />
         <Science />
         <Evident />

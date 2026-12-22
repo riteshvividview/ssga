@@ -8,7 +8,7 @@ import { useParallax } from "@/animations/scroll/useChapter";
 import { useReveal } from "@/animations/gsap/useReveal";
 
 /**
- * III · Our Programmes. A deep-parallax "window" into the grove (back plate, mist,
+ * IV · Our Programmes. A deep-parallax "window" into the grove (back plate, mist,
  * hanging roots, leaves at four depths) with the heading, and nothing more.
  */
 export function NatureSection() {
@@ -35,7 +35,7 @@ export function NatureSection() {
           <div className="max-w-3xl">
             <Sanskrit className="-left-4 -top-32 text-[10rem] md:text-[15rem]">वृक्ष</Sanskrit>
             <div data-reveal>
-              <Eyebrow className="text-gold-soft">III · Our Programmes</Eyebrow>
+              <Eyebrow className="text-gold-soft">IV · Our Programmes</Eyebrow>
             </div>
             <div data-reveal className="mt-6 space-y-5 text-[clamp(1.05rem,0.95rem+0.45vw,1.3rem)] leading-[1.7] text-ivory/90">
               <p>

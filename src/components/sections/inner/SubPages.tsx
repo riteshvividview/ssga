@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/animations/gsap";
 import { GUIDELINES, HMK, IB_ROUTES, IB_TONES, SDK, SDK_FORM } from "@/constants/innerBalance";
@@ -11,7 +12,7 @@ import { GUTTER, H2, READ, useIntro } from "../sync/Light";
 import { still } from "./gl";
 import { Button, LABEL, Mandala, PAD, You } from "./InnerSections";
 import { CloudBand, TattvamLight } from "./Shaders";
-import { BreathField, EnergyColumn } from "./SubShaders";
+import { EnergyColumn } from "./SubShaders";
 
 /*
  * The pages behind Inner Balance. Shwasa Dhyana Kriya is the breath: dark water and a light that
@@ -29,26 +30,17 @@ const Back = ({ dark }: { dark?: boolean }) => (
 
 export function SdkBreath() {
   const ref = useRef<HTMLElement>(null);
-  const cue = useRef<HTMLSpanElement>(null);
-  const last = useRef<boolean | null>(null);
   useIntro(ref);
-  const onBreath = (_: number, inhaling: boolean) => {
-    if (last.current === inhaling || !cue.current) return;
-    last.current = inhaling;
-    cue.current.textContent = inhaling ? "Breathe in" : "Breathe out";
-  };
   return (
     <section ref={ref} data-tone={IB_TONES.deep} aria-label={SDK.name} className="relative h-svh min-h-[36rem] overflow-hidden bg-[#08161c] text-[#dfe9e7]">
-      <BreathField onBreath={onBreath} />
+      <Image src="/images/inner-balance/sdk-breath.webp" alt="A figure meditating under a tree in the morning light, breath flowing around them" fill priority sizes="(max-aspect-ratio: 16/9) 177vh, 100vw" className="object-cover object-[50%_45%]" />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_right,rgba(8,22,28,0.85)_0%,rgba(8,22,28,0.45)_45%,rgba(8,22,28,0)_75%)]" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[24svh] bg-gradient-to-t from-[#08161c] to-transparent" />
       <div className={cn("relative mx-auto flex h-full max-w-[96rem] flex-col justify-center", GUTTER)}>
         <p className={cn(LABEL, "text-[#e8c27a]")}>Inner Balance · II</p>
         <h1 data-no-split className="mt-6 max-w-[12ch] font-display text-[clamp(2.4rem,1.2rem+4vw,5.6rem)] leading-[1.02]! tracking-[-0.035em]">{SDK.name}</h1>
         <p className="mt-5 font-serif text-[clamp(1.15rem,1rem+0.7vw,1.6rem)] text-[#dfe9e7]/75 italic">{SDK.dimension}</p>
       </div>
-      <p aria-live="off" className="absolute bottom-[8svh] left-[68%] -translate-x-1/2 font-label text-xs tracking-[0.5em] text-[#e8c27a]/80 uppercase max-md:left-1/2">
-        <span ref={cue}>Breathe in</span>
-      </p>
     </section>
   );
 }

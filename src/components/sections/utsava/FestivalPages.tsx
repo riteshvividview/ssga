@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Plate } from "@/components/ui/Plate";
 import { FESTIVAL_PAGES, TARANGINI, type FestivalPage } from "@/constants/festivals";
+import { UTSAVA, WISH_LIST } from "@/constants/utsava";
 import type { ImageKey } from "@/constants/images";
 import { cn } from "@/lib/cn";
 
@@ -15,8 +16,11 @@ const H2 = "font-display text-[clamp(1.8rem,1.3rem+1.8vw,2.8rem)] leading-[1.1] 
 const LABEL = "font-label text-[0.7rem] uppercase tracking-[0.26em]";
 const READ = "text-[1.06rem] leading-[1.8] text-pretty";
 
+/** Real photographs from the Ashram, used in the collage in place of the illustrations where we have one */
+const REAL: Partial<Record<string, ImageKey>> = { "maha-shivaratri": "realBanyan", "guru-purnima": "realGuru", navaratri: "realHomam", "sarva-dosha": "realSdny" };
 const SDNY = { slug: "sarva-dosha", name: "Sarva Dosha Nivarana Mahayajnam", image: "evSdny" as ImageKey, href: "/sarva-dosha" };
 const ALL = [...FESTIVAL_PAGES.map((f) => ({ slug: f.slug, name: f.name, image: f.image, href: `/festivals/${f.slug}` })), SDNY];
+const COLLAGE = ALL.map((f) => ({ ...f, image: REAL[f.slug] ?? f.image }));
 
 /* ------------------------------------------------------------------ Utsava Tarangini */
 
@@ -31,7 +35,7 @@ export function Tarangini() {
         </div>
         {/* Collage of every festival */}
         <ul className={cn(WRAP, "mt-12 grid grid-cols-2 gap-3 md:grid-cols-4")}>
-          {ALL.map((f, i) => (
+          {COLLAGE.map((f, i) => (
             <li key={f.slug} className={cn(i % 2 === 1 && "md:translate-y-8")}>
               <a href={f.href} className="group relative block overflow-hidden rounded-2xl">
                 <Plate name={f.image} sizes="(min-width:768px) 18rem, 45vw" className="aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-105" />
@@ -46,6 +50,26 @@ export function Tarangini() {
           {TARANGINI.text.map((t) => (
             <p key={t} className={READ}>{t}</p>
           ))}
+        </div>
+      </section>
+      <section data-tone="#f0c53a" aria-labelledby="ut-wish" className={cn(X, PAD, "bg-[#f0c53a] text-[#2a1608]")}>
+        <div className={WRAP}>
+          <h2 id="ut-wish" className={cn(H2, "text-center")}>Wish List</h2>
+          <ul className="mt-10 grid gap-5 md:grid-cols-2">
+            {WISH_LIST.map((w) => (
+              <li key={w.id} id={w.id} className="flex flex-col rounded-[1.5rem] bg-[#fffaf0] p-[clamp(1.5rem,3vw,2.5rem)]">
+                <h3 className="font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-tight text-[#7a3413]">{w.name}</h3>
+                <div className="mt-4 space-y-3">
+                  {w.text.map((t) => (
+                    <p key={t} className="leading-[1.75] text-pretty">{t}</p>
+                  ))}
+                </div>
+                <div className="mt-auto pt-7">
+                  <a href={`tel:${UTSAVA.phone}`} className={cn(LABEL, "inline-block rounded-full bg-[#2a1608] px-6 py-3 text-[#fffaf0]")}>Register · Call {UTSAVA.phone}</a>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

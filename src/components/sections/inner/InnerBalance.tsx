@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { GUIDELINES, GUIDELINE_GROUPS, HMK, IB_PAGE, IB_ROUTES, IB_TONES } from "@/constants/innerBalance";
 import { cn } from "@/lib/cn";
-import { Button, Mandala } from "./InnerSections";
+import { Button } from "./InnerSections";
 
 /*
  * Inner Balance, made simple (client, 2026-12-19): one hero photo, plain sections, four line
@@ -17,12 +17,13 @@ const READ = "text-[clamp(1.02rem,0.97rem+0.28vw,1.15rem)] leading-[1.7] text-pr
 const EYEBROW = "font-label text-sm tracking-[0.26em] text-[#96661c] uppercase";
 const { meaning, programmes, shwasa, tattvam } = IB_PAGE;
 
-/** The hero photo. Both are kept: change HERO to "lake" for the mountains at sunrise. */
+/** The hero photo. All are kept: change HERO to "grove" or "lake" to go back. */
 const HEROES = {
   grove: { file: "grove-devotees.webp", alt: "Devotees seated under the trees of the Ashram in the morning haze", position: "object-[40%_60%]", shade: "bg-[linear-gradient(to_top,rgba(6,28,32,0.92)_0%,rgba(6,28,32,0.68)_36%,rgba(6,28,32,0)_70%)]" },
+  sunrise: { file: "sunrise-meditation.webp", alt: "A woman meditating under a tree by a lake at sunrise, hills behind", position: "object-[30%_55%]", shade: "bg-[linear-gradient(to_top,rgba(6,28,32,0.86)_0%,rgba(6,28,32,0.5)_38%,rgba(6,28,32,0)_68%)]" },
   lake: { file: "lake-sunrise.webp", alt: "Mountains at sunrise, mirrored in a still lake", position: "object-[46%_50%]", shade: "bg-[linear-gradient(to_top,rgba(6,28,32,0.86)_0%,rgba(6,28,32,0.5)_38%,rgba(6,28,32,0)_68%)]" },
 };
-const HERO: keyof typeof HEROES = "grove";
+const HERO: keyof typeof HEROES = "sunrise";
 
 export function Opening() {
   const hero = HEROES[HERO];
@@ -104,7 +105,7 @@ export function ShwasaDhyana() {
         </div>
 
         <div id="shwasa" className="mt-12 grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-8 md:grid-cols-2">
-          <Image src={`${DIR}misty-dawn.webp`} alt="Morning mist over a forest, snow mountains behind" width={1400} height={928} sizes="(min-width: 768px) 40rem, 92vw" className="aspect-[4/3] w-full rounded-[1.25rem] object-cover" />
+          <Image src={`${DIR}sadguru-meditation.webp`} alt="Sadguru seated in meditation by a lake, mountains behind" width={673} height={638} sizes="(min-width: 768px) 40rem, 92vw" className="w-full rounded-[1.25rem] object-cover" />
           <div>
             <h3 className={TITLE}>{shwasa.name}</h3>
             <p className="mt-4 font-serif text-[clamp(1.15rem,1.05rem+0.5vw,1.45rem)] leading-snug text-[#96661c] italic">{shwasa.line}</p>
@@ -154,7 +155,7 @@ export function HamsaMandala() {
           </ul>
         </div>
         <div className="max-md:order-first max-md:mx-auto max-md:max-w-[20rem]">
-          <Mandala />
+          <Image src={`${DIR}hamsa-mandala.webp`} alt="A white swan at the centre of a blue and gold lotus mandala" width={656} height={671} sizes="(min-width: 768px) 36rem, 20rem" className="w-full rounded-[1.25rem]" />
         </div>
       </div>
     </section>

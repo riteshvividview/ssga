@@ -16,7 +16,7 @@ const PLACES: { name: string; img: ImageKey; line: string; detail: string }[] = 
 ];
 
 /**
- * IV · Sacred Places. Pinned horizontal gallery: vertical scroll moves the cards sideways,
+ * III · Sacred Places. Pinned horizontal gallery: vertical scroll moves the cards sideways,
  * each card's image drifts within its frame for depth.
  */
 export function PlacesSection() {
@@ -59,7 +59,7 @@ export function PlacesSection() {
       <div ref={rail} className="flex h-full items-center gap-[4vw] pb-[2svh] pl-[var(--space-gutter)] pt-[11svh]">
         <div className="relative w-[min(30rem,80vw)] shrink-0">
           <Sanskrit className="-left-2 -top-28 text-[8rem] text-earth/10 md:text-[11rem]">क्षेत्र</Sanskrit>
-          <Eyebrow className="text-earth">IV · Sacred Places</Eyebrow>
+          <Eyebrow className="text-earth">III · Sacred Places</Eyebrow>
           <h2 className="mt-5 font-display text-[length:var(--text-h2)] font-light leading-[1.1]">
             Six thresholds <em className="text-earth">to the sacred.</em>
           </h2>

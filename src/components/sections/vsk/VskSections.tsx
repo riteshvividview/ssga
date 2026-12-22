@@ -70,6 +70,20 @@ export function Ritual() {
   );
 }
 
+/** The Ashram's own film of the practice. Loads only its first frame until played. */
+export function VskFilm() {
+  return (
+    <section data-tone="#1b1530" aria-label="Vriksha Shwasa Kriya, the film" className={cn(SECTION, "bg-[#1b1530] text-[#f6dcae]")}>
+      <div className={cn(WRAP, "max-w-[64rem]")}>
+        <p className={cn(LABEL, "text-[#f2c55c]")}>Watch</p>
+        <video controls playsInline preload="metadata" className="mt-6 aspect-video w-full rounded-[1.25rem] bg-black object-contain">
+          <source src="/videos/vriksha-shwasa-kriya.mp4#t=0.5" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+  );
+}
+
 export function Origin() {
   return (
     <section data-tone={VSK_TONES.saffron} aria-labelledby="origin" className={cn(SECTION, "bg-[#f6dcae] text-[#2a1a10]")}>
@@ -178,7 +192,10 @@ export function Practice() {
   return (
     <section data-tone={VSK_TONES.dusk} aria-labelledby="practice" className={cn(SECTION, "bg-[#2b2147] text-[#f6dcae]")}>
       <div className={cn(WRAP, "grid gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-8 md:grid-cols-[5fr_7fr]")}>
-        <h2 id="practice" className={TITLE}>{VSK.practice.title}</h2>
+        <div>
+          <h2 id="practice" className={TITLE}>{VSK.practice.title}</h2>
+          <Image src="/images/vsk/practice-under-tree.webp" alt="A woman in white meditating under a large tree in the morning light" width={941} height={528} sizes="(min-width: 768px) 30rem, 92vw" className="mt-8 w-full rounded-[1.25rem] object-cover" />
+        </div>
         <div>
           {VSK.practice.text.map((t) => (
             <p key={t} className={cn(READ, "mb-6 text-[#f6dcae]/85")}>{t}</p>

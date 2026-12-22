@@ -34,8 +34,8 @@ export default function Home() {
       <main>
         <HeroSection />
         <AshramSection />
-        <NatureSection />
         <PlacesSection />
+        <NatureSection />
         <EventsSection />
         <UtsavaSection />
         <ServiceSection />

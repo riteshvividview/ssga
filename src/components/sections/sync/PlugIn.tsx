@@ -15,7 +15,7 @@ const READ = "text-[1.08rem] leading-[1.75] text-pretty";
 export function PlugOpening() {
   return (
     <section id="plug-in" data-tone={PLUG_TONES.earth} data-no-split aria-labelledby="plug-title" className="relative flex h-svh min-h-[34rem] flex-col justify-end overflow-hidden bg-[#120d09] text-[#f1e6cf]">
-      <Image src="/images/sync-with-nature/forest-sunbeams.webp" alt="Sunbeams falling through the trees of a forest" fill priority sizes="(max-aspect-ratio: 16/9) 177vh, 100vw" className="object-cover object-[50%_35%]" />
+      <Image src="/images/sync-with-nature/plugin-grove.webp" alt="A path between tall trees and green tea bushes in the morning light" fill priority sizes="(max-aspect-ratio: 16/9) 177vh, 100vw" className="object-cover object-[50%_50%]" />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(18,13,9,0.92)_0%,rgba(18,13,9,0.62)_40%,rgba(18,13,9,0)_75%)]" />
       <div className="relative px-[var(--space-gutter)] pb-[clamp(2.5rem,8svh,5rem)]">
         <div className={WRAP}>
