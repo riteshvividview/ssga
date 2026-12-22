@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PlainPage } from "@/components/layout/PlainPage";
@@ -30,7 +31,7 @@ async function Answer({ searchParams }: PageProps<"/register/result">) {
         </p>
       )}
       <p className="mt-8 flex flex-wrap justify-center gap-3">
-        <a href={paid ? "/" : "/register"} className="rounded-full bg-[#7a3413] px-7 py-3 font-label text-sm tracking-[0.18em] text-white uppercase">{paid ? "Back to Home" : "Try again"}</a>
+        <Link href="/" className="rounded-full bg-[#7a3413] px-7 py-3 font-label text-sm tracking-[0.18em] text-white uppercase">Back to Home</Link>
         <a href="tel:9095383940" className="rounded-full border border-[#7a3413]/50 px-7 py-3 font-label text-sm tracking-[0.18em] text-[#7a3413] uppercase">Call 9095383940</a>
       </p>
       {!paid && <p className="mt-6"><a href="/privacy-policy#refund" className="underline underline-offset-4">Refund policy</a></p>}

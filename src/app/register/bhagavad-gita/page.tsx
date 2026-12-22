@@ -13,7 +13,7 @@ const LOOK = { bg: "#eceaf6", ink: "#2a2258", accent: "#b07a1e", image: "/images
 export default function Page() {
   return (
     <PlainPage current="/register" foot="#1a1438" still>
-      <RegisterPage form={BHAGAVAD_GITA} look={LOOK} back={["Register", "/register"]} />
+      <RegisterPage form={BHAGAVAD_GITA} look={LOOK} back={["Home", "/"]} />
     </PlainPage>
   );
 }

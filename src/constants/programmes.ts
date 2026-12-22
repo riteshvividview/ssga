@@ -36,20 +36,11 @@ export const PROGRAMMES: readonly { title: string; href: string; links: readonly
       ["Sri Krishnashtami", "/festivals/krishnashtami"],
       ["Navaratri", "/festivals/navaratri"],
       ["Kartika Mahotsavam", "/festivals/kartika-mahotsavam"],
-    ],
-  },
-  {
-    title: "Utsava",
-    href: "/utsava",
-    links: [
       ["Sarva Dosha Maha Yajna", "/sarva-dosha"],
-      ["Rang Panchami", "/utsava/rang-panchami"],
-      ["Shakti Homam", "/utsava/shakti-homam"],
     ],
   },
 ];
 /** Under the groups: the dates and the forms. */
 export const PROGRAMME_TOOLS = [
   ["Event Calendar", "/calendar"],
-  ["Register", "/register"],
 ] as const;

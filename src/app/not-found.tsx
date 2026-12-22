@@ -4,7 +4,7 @@ import { PlainPage } from "@/components/layout/PlainPage";
 
 export const metadata: Metadata = { title: "Page not found" };
 
-const WAYS = [["Home", "/"], ["Utsava", "/utsava"], ["Health & Wellness", "/health-and-wellness"], ["Register", "/register"], ["Calendar", "/calendar"], ["Contact", "/contact"]] as const;
+const WAYS = [["Home", "/"], ["Utsava", "/utsava"], ["Health & Wellness", "/health-and-wellness"], ["Calendar", "/calendar"], ["Contact", "/contact"]] as const;
 
 export default function NotFound() {
   return (

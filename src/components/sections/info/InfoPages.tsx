@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { FORMS, rupees } from "@/constants/forms";
 import { PRIVACY } from "@/constants/guidelines";
 import { CONTACTS, SITE } from "@/constants/site";
 import { cn } from "@/lib/cn";
@@ -177,47 +176,3 @@ export function Privacy() {
   );
 }
 
-/* ------------------------------------------------------------------ every registration */
-
-const GROUPS = [
-  ["Yajnas and festivals", "#7c2412", ["saptah-homam", "nava-utsav", "rang-panchami"]],
-  ["Inner balance and learning", "#1f4d63", ["shwasa-dhyana-kriya", "bhagavad-gita", "plug-in", "yoga-teacher-training"]],
-  ["The Curing Tree", "#2f6a45", ["new-life", "taming-the-toxins", "ph-balance", "extra-services"]],
-] as const;
-
-export function RegisterHub() {
-  return (
-    <section data-tone="#f7efe0" data-no-split aria-labelledby="rh-title" className={cn(X, TOP, "bg-[#f7efe0] pb-[clamp(3rem,9svh,6rem)] text-[#2b1a10]")}>
-      <div className={WRAP}>
-        <h1 id="rh-title" className={H1}>Register</h1>
-        <p className="mt-4 text-[1.15rem]">Choose what you would like to join.</p>
-        {GROUPS.map(([title, colour, ids]) => (
-          <div key={title} className="mt-12">
-            <h2 className="text-[1.5rem] leading-tight!" style={{ color: colour }}>{title}</h2>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {ids.map((id) => {
-                const f = FORMS.find((x) => x.id === id)!;
-                const from = f.fee ?? (f.items ? Math.min(...f.items.map((i) => i.price)) : 0);
-                return (
-                  <li key={id}>
-                    {/* a ticket: the torn edge is a dashed line with two notches */}
-                    <a href={`/register/${id}`} className="group flex h-full min-h-[13rem] flex-col overflow-hidden rounded-2xl text-white transition-transform hover:-translate-y-1" style={{ background: colour }}>
-                      <span className="flex-1 p-5 text-[1.4rem] leading-tight tracking-[-0.015em]">{f.title}</span>
-                      <span className="relative flex items-center justify-between border-t-2 border-dashed border-white/40 px-5 py-4 before:absolute before:-top-2.5 before:-left-2.5 before:size-5 before:rounded-full before:bg-[#f7efe0] after:absolute after:-top-2.5 after:-right-2.5 after:size-5 after:rounded-full after:bg-[#f7efe0]">
-                        {f.interestOnly ? "Dates to be announced" : from ? `From ${rupees(from)}` : "Open the form"}
-                        <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-        <p className="mt-12 border-t border-[#2b1a10]/20 pt-6">
-          To give to Annadana, Gau Seva, the Dhuni and other causes, go to <a href="/contributions" className="underline underline-offset-4">Contributions</a>.
-        </p>
-      </div>
-    </section>
-  );
-}

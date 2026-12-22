@@ -28,6 +28,5 @@ export const ROUTES: readonly string[] = [
   "/contributions",
   "/contact",
   "/privacy-policy",
-  "/register",
   ...under("/register", ["saptah-homam", "nava-utsav", "rang-panchami", "bhagavad-gita", "plug-in", "yoga-teacher-training", "shwasa-dhyana-kriya", "new-life", "taming-the-toxins", "ph-balance", "extra-services"]),
 ];

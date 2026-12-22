@@ -72,8 +72,8 @@ const MOVED: Record<string, string> = {
   "/register/saptah_homam_register": "/register/saptah-homam",
   "/register/saptah_homam_register/:id": "/register/saptah-homam",
   "/register/vriskha_shwasa_kriya": "/vsk/guidelines",
-  "/register/form": "/register",
-  "/register/multi_register": "/register",
+  "/register/form": "/",
+  "/register/multi_register": "/",
   // still older versions of the site (2014 to 2019) that other sites may link to
   "/celebrations": "/utsava",
   "/festivities": "/utsava",
@@ -98,6 +98,8 @@ export const OLD_REDIRECTS = [
   // these two programmes now live on The Curing Tree's own site
   { source: "/health-and-wellness/new-life", destination: "https://thecuringtree.in/programmes/new-life/", permanent: true },
   { source: "/health-and-wellness/taming-the-toxins", destination: "https://thecuringtree.in/programmes/taming-the-toxins/", permanent: true },
+  // the register hub was removed; each form keeps its own page
+  { source: "/register", destination: "/", permanent: true },
   { source: "/festivities/:path*", destination: "/utsava", permanent: true },
   // a spa theme's demonstration pages (shop, cart, "stone spa"), never the Ashram's
   { source: "/new-sg-wp-demo/:path*", destination: "/", permanent: true },

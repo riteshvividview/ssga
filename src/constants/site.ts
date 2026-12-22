@@ -26,7 +26,6 @@ export const MORE_PAGES = [
   ["Utsava", "/utsava"],
   ["Calendar", "/calendar"],
   ["Gallery", "/gallery"],
-  ["Register", "/register"],
   ["Contributions", "/contributions"],
   ["Contact", "/contact"],
   ["Privacy & refunds", "/privacy-policy"],
