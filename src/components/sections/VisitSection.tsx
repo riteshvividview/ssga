@@ -10,7 +10,7 @@ import { CloudSeam } from "@/components/ui/CloudSeam";
 import { SITE } from "@/constants/site";
 import { FooterBrand, FooterPages, SocialLinks } from "./FooterParts";
 
-/** VII · Visit: how to reach the Ashram, the site links and the footer. */
+/** VI · Visit: how to reach the Ashram, the site links and the footer. */
 export function VisitSection() {
   const ref = useRef<HTMLElement>(null);
   useParallax(ref);
@@ -24,7 +24,7 @@ export function VisitSection() {
       <div className="relative px-[var(--space-gutter)] pt-[10svh] pb-14">
       <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-12">
         <div className="md:col-span-5">
-          <div data-reveal><Eyebrow className="text-gold-soft">VII · Visit</Eyebrow></div>
+          <div data-reveal><Eyebrow className="text-gold-soft">VI · Visit</Eyebrow></div>
           <h2 data-reveal className="mt-5 font-display text-[length:var(--text-h1)] font-light leading-none">
             Come, <em className="text-gold-soft">sit with us.</em>
           </h2>

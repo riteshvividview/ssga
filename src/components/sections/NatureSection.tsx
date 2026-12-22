@@ -52,9 +52,6 @@ export function NatureSection() {
             </div>
           </div>
         </div>
-        <div data-speed="22" className="absolute -right-[4%] top-0 h-[90%] w-[34%] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
-          <Plate name="natureRoots" className="h-full w-full" position="right top" sizes="40vw" />
-        </div>
         <div data-speed="34" className="absolute -left-[6%] bottom-[4%] h-[34%] w-[46%] [mask-image:radial-gradient(ellipse_75%_95%_at_0%_100%,black_45%,transparent_85%)]">
           <Plate name="natureLeaves" className="h-full w-full" position="left bottom" sizes="50vw" />
         </div>

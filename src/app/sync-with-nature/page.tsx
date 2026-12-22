@@ -4,11 +4,11 @@ import { PageLoader } from "@/components/layout/PageLoader";
 import { TextMotion } from "@/components/layout/TextMotion";
 import { Nav } from "@/components/navigation/Nav";
 import { PlainContact } from "@/components/sections/PlainContact";
-import { PlugInWay, Shwasa, SYNC_PLAIN_TONES, SyncOpening, VskWay } from "@/components/sections/sync/SyncPlain";
+import { PlugInWay, SYNC_PLAIN_TONES, SyncOpening, VskWay } from "@/components/sections/sync/SyncPlain";
 
 export const metadata: Metadata = {
   title: "Sync with Nature",
-  description: "Breathe In Nature, Breathe Out Awareness: Vriksha Shwasa Kriya and Plug-in at Sai Geetha Ashram.",
+  description: "In the embrace of trees and the rhythm of breath: Vriksha Shwasa Kriya and Plug-in at Sai Geetha Ashram.",
 };
 
 const NO_STAGES: readonly string[] = [];
@@ -23,7 +23,6 @@ export default function SyncWithNature() {
       <Nav current="/sync-with-nature" />
       <main>
         <SyncOpening />
-        <Shwasa />
         <VskWay />
         <PlugInWay />
       </main>

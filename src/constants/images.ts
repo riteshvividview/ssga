@@ -21,7 +21,8 @@ export const IMAGES = {
   ashramGate: { src: "/images/ashram/ashram-grounds.jpg", alt: "The grounds of Sai Geetha Ashram", width: 2400, height: 1600, transparent: false, source: "ashram", supplied: false },
 
   // ── III · Sync with Nature (deep parallax stack, back → front)
-  natureBack: { src: "/images/nature/canopy-light.jpg", alt: "Sunlight through a banyan canopy", width: 1672, height: 941, transparent: false, source: "ai", supplied: true },
+  // The previous background, kept to switch back: src "/images/nature/canopy-light.jpg", 1672 × 941
+  natureBack: { src: "/images/nature/programmes-dusk-water.webp", alt: "A woman meditating on a mossy bank beside still water at dusk", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
   natureMist: { src: "/images/nature/mist-layer.webp", alt: "", width: 2172, height: 724, transparent: true, source: "ai", supplied: true },
   natureRoots: { src: "/images/nature/aerial-roots.webp", alt: "", width: 1024, height: 1535, transparent: true, source: "ai", supplied: true },
   natureLeaves: { src: "/images/nature/peepal-branch.webp", alt: "", width: 1536, height: 1024, transparent: true, source: "ai", supplied: true },

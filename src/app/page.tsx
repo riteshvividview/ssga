@@ -8,7 +8,6 @@ import { AshramSection } from "@/components/sections/AshramSection";
 import { NatureSection } from "@/components/sections/NatureSection";
 import { PlacesSection } from "@/components/sections/PlacesSection";
 import { EventsSection } from "@/components/sections/EventsSection";
-import { UtsavaSection } from "@/components/sections/UtsavaSection";
 import { ServiceSection } from "@/components/sections/ServiceSection";
 import { VisitSection } from "@/components/sections/VisitSection";
 
@@ -37,7 +36,6 @@ export default function Home() {
         <PlacesSection />
         <NatureSection />
         <EventsSection />
-        <UtsavaSection />
         <ServiceSection />
         <VisitSection />
       </main>

@@ -199,18 +199,26 @@ export function TreeGuidelines() {
           <Back to="/plug-in">Plug-in</Back>
           <h1 id="tg-title" className={cn(H1, "mt-6")}>Before your date with a tree</h1>
           <p className="mt-5 max-w-[34rem] leading-[1.75]">{WELCOME_LEAD}</p>
-          <h2 className={cn(H2, "mt-12")}>Please note the below</h2>
-          <ul className="mt-5">
-            {TREE_GUIDE.know.map((k) => (
-              <li key={k} className="border-b border-[#f4e8d2]/20 py-3.5 leading-[1.6] first:border-t">{k}</li>
-            ))}
-          </ul>
+          <details className="group mt-12 border-y border-[#f4e8d2]/25">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+              <h2 className={H2}>Please note the below</h2>
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-[#f4e8d2]/40 text-xl transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <ul className="pb-5">
+              {TREE_GUIDE.know.map((k) => (
+                <li key={k} className="border-t border-[#f4e8d2]/20 py-3.5 leading-[1.6]">{k}</li>
+              ))}
+            </ul>
+          </details>
           <a href="/register/plug-in" className={cn(PILL, "mt-9 bg-[#e0b15a] text-[#20150e]")}>Register <span aria-hidden>→</span></a>
         </div>
         <div className="overflow-hidden rounded-[2.5rem] bg-[#e0b15a] text-[#20150e] lg:sticky lg:top-28">
           <Image src="/images/nature/hand-on-bark.jpg" alt="A hand resting on the bark of an old banyan" width={1536} height={1024} priority sizes="(min-width: 1024px) 38rem, 92vw" className="aspect-[16/9] w-full object-cover" />
-          <div className="p-[clamp(1.5rem,4vw,3rem)]">
-            <h2 className={H2}>In your bag</h2>
+          <details className="group p-[clamp(1.5rem,4vw,3rem)]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+              <h2 className={H2}>In your bag</h2>
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-[#20150e]/40 text-xl transition-transform group-open:rotate-45">+</span>
+            </summary>
             <ul className="mt-5 space-y-4 text-[1.15rem]">
               {TREE_GUIDE.carry.map((c) => (
                 <li key={c} className="flex gap-4 leading-snug">
@@ -219,7 +227,7 @@ export function TreeGuidelines() {
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         </div>
       </div>
     </section>

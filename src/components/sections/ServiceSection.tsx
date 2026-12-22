@@ -16,14 +16,19 @@ const ROWS = [
     line: "is a way of giving back",
     body: "Every Utsava at the Ashram is offered as service of the divine, through Yajnas, Pujas and Sevas. Give your hands to it: write or call to offer Seva at the next festival.",
     cta: ["Offer Seva", "mailto:saigeethaashram@gmail.com?subject=Offering%20Seva"],
-    image: ["/images/seva/seva.jpg", "A volunteer laying out mats and cushions in a meditation hall"],
+    images: [["/images/contributions/annadana.webp", "Annadana Seva: food served to a line of devotees at the Ashram", "50% 40%"]],
   },
   {
     title: "Your Contribution",
     line: "keeps the fire burning",
     body: "From Sai Anna Prasada Seva to the Yajnas of every season, your support sustains the Ashram's worship, its festivals and the forest it tends.",
     cta: ["Contribute", "/contributions"],
-    image: ["/images/seva/garlands.jpg", "Rose and marigold garlands strung for offering"],
+    // a collage of what contributions support: the forest, the medical camps and seva
+    images: [
+      ["/images/our-master/ashram-trees.jpg", "The old trees of the Ashram that contributions help tend", "50% 50%"],
+      ["/images/contributions/ayur-yogic.webp", "Medicine given to a devotee at a medical camp", "55% 40%"],
+      ["/images/yoga/ashram-seva.webp", "Volunteers in seva, washing the temple courtyard", "50% 60%"],
+    ],
   },
 ] as const;
 
@@ -46,8 +51,12 @@ export function ServiceSection() {
           return (
             <div key={row.title} className="grid items-center gap-10 md:grid-cols-12">
               <div data-reveal className={`relative aspect-[3/2] overflow-hidden rounded-sm md:col-span-6 ${flip ? "md:order-2 md:col-start-7" : ""}`}>
-                <div data-speed="-6" className="absolute inset-[-8%_0]">
-                  <Image src={row.image[0]} alt={row.image[1]} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                <div data-speed="-6" className={`absolute inset-[-8%_0] grid gap-1.5 ${row.images.length > 1 ? "grid-cols-2 grid-rows-2" : ""}`}>
+                  {row.images.map(([src, alt, pos], k) => (
+                    <div key={src} className={`relative ${row.images.length > 1 && k === 0 ? "row-span-2" : ""}`}>
+                      <Image src={src} alt={alt} fill sizes={row.images.length > 1 ? "(min-width: 768px) 25vw, 50vw" : "(min-width: 768px) 50vw, 100vw"} className="object-cover" style={{ objectPosition: pos }} />
+                    </div>
+                  ))}
                 </div>
               </div>
               <div className={`md:col-span-5 ${flip ? "md:order-1 md:col-start-1 md:text-right" : "md:col-start-8"}`}>

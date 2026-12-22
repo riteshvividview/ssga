@@ -1,11 +1,22 @@
 /**
- * Text of the Ashram's Sync with Nature pages, word for word (spelling included):
- * https://saigeethaashram.org/sync-with-nature-2/ and its two pages, /vsk/ and /plug-in/.
- * Do not reword.
+ * Text of the Ashram's Sync with Nature pages. The hub, VSK's Origin and its Essence (Calm the Mind,
+ * Balance the Body, Practice under trees) are from the client's "SYNC WITH NATURE.docx" (2026-12-22),
+ * spelling corrected. The rest is word for word from the old site (/sync-with-nature-2/, /vsk/,
+ * /plug-in/). Do not reword.
  */
 export const SYNC_INTRO = {
-  title: ["Breathe In Nature", "Breathe Out Awareness"],
-  lines: ["Shifting from Anxious living to Harmonious Living,", "Feel it to heal it, unlock the healthier, happier you in Nature’s Lap,", "through SGA’s tools for life"],
+  title: ["Sync with", "Nature"],
+  lines: ["“In the embrace of trees and the rhythm of breath, discover the harmony of body, mind and soul.”"],
+} as const;
+
+/** The two ways in, as the Sync with Nature page introduces them */
+export const SYNC_HUB = {
+  vsk: "Dive deep within through the powerful technique of VSK – Touch a Tree, Feel the Sun & begin your journey of Deepest Awareness, Calmness & loving Kindness. Rewire-Retool-Retune into limitless possibilities in this fast-paced world with an effective technique VSK. Touch the Tree – Feel the Sun – Inhale – Exhale, a process that connects, grounds, cleanses, charges and syncs your being with Nature, resulting in thy upgraded version.",
+  plugTitle: "PLUG – IN (Shinrin-Yoku)",
+  plug: [
+    "The Mindful walks and gentle deep breathing sessions under green canopy will awaken the healthier and happier you. Come, get synced with Nature.",
+    "Step away from the chaos of everyday life and immerse yourself in the soothing embrace of nature. Plug-In invites you to awaken your senses, rejuvenate your being and rediscover the harmony within.",
+  ],
 } as const;
 
 export const VSK = {
@@ -20,7 +31,7 @@ export const VSK = {
   origin: {
     title: "Origin",
     name: "Vriksha Shwasa Kriya",
-    by: "Introduced by H.H.Sadguru Sri Sri Sri Sai Kumarji",
+    by: "Introduced by H.H. Sadguru Sri Sri Sri Sai Kumarji",
     year: "in the year 1967.",
     text: "Technique includes the purification of 72,000 nadis, magnified when the rays of the sun fall through the branches of the tree. The palpable energy that emanates with the culmination of Shwasa (Breath) is Vriksha Shwasa Kriya.",
   },
@@ -34,32 +45,26 @@ export const VSK = {
       ["CHAKRA", "VSK recharges and helps balance Ida & Pingala enabling chakra cleansing."],
     ],
   },
-  evident: "It’s Evident & Tangible",
+  evident: "The Essence of Vriksha Shwasa Kriya",
   calm: {
-    title: "Calm Mind",
-    /** sentences quoted on their own */
-    shwasa: "Shwasa means to inhale and exhale. Life is absolutely dependent upon breath.",
-    prana: "Shwasa is the external manifestation of the prana shakti in us.",
-    /** split around the three numbers, which are set large */
+    title: "Calm the Mind",
     text: [
-      "Shwasa means to inhale and exhale. Life is absolutely dependent upon breath. From the first faint breath of the infant to the last gasp of the dying person, it is one long stretch of continued shwasa or breath. From the womb to the tomb, life is totally dependent upon shwasa. Shwasa is the external manifestation of the prana shakti in us.",
-      "In 24 hrs a day, we breathe in and out 21,600 times that is, in one hour we breathe in and out 900 times, in 1 minute we breathe in and out 15 times.",
-      "But our life span doesn’t depend on how many times we breath in and out. The more rhythmically we breathe, life is open to many possibilities. VSK if practiced the entire internal system is cleansed, blood is purified and there is more of oxygenation. The added bonus is a Calm Mind, Enchanced feeling of oneness with the cosmos.",
-      "Chanting along with the rhythmic flow of your Shwasa helps to activate the subtle energy centres in your body which are responsible for maintaining good health of the body and mind. Different types of yoga like Hatha yoga, Ashtanga yoga, Kundalini yoga and mudras when performed under trees the intensity, sensitivity & receptivity awareness of the chakras is magnified.",
+      "Shwasa means inhalation and exhalation, the very foundation of life and the external manifestation of Prana Shakti, the vital life force within us. From our first breath to our last, life is sustained by this continuous rhythm. On average, we breathe approximately 21,600 times a day, 900 times an hour and 15 times a minute. However, it is not merely the frequency but the quality and rhythm of our breathing that influence our well-being.",
+      "Vriksha Shwasa Kriya (VSK) integrates rhythmic breathing, sacred chanting and yogic practices to support respiratory efficiency, physical well-being and mental tranquillity. According to yogic philosophy, synchronising chanting with the rhythmic flow of Shwasa helps activate the subtle energy centres within the body, promoting harmony between body and mind and enhancing the sense of oneness with the cosmos.",
     ],
   },
   balance: {
-    title: "Balancing Body",
+    title: "Balance the Body",
     text: [
-      "Practising this high technique under trees, when the rays of the sun falls on them at the time of sunrise or sunset, helps to activate also the seven chakras, which may be blocked due to various reasons thereby energizing the related organs and helps them to function well and heal the body by itself. For example : Arjuna tree is choosen for heart ailments, Blackberry tree for diabetes, Adusa tree for respiratory problems and so on…, For more details read Chakra Shwasa book.",
-      "Vriksha Shwasa Kriya leads you to the door of possibilities. VSK offers you an opportunity to prevent ailments which arise due to wear and tear, stress and strain, which is prominent in the body and mind surfacing as B.P., Diabetes, Migraine, Headaches, Cervical spondillyits, Sciatica, Allergies, Malignanacy, Tuberculosis. Sedentary lifestyle, long hours at the computer, junk food, lack of exercise..etc which aggravates health conditions, for we don’t follow the laws of nature. Astounding results can be experienced with people having chronic ailments. Its a multi-dimensional process that stimulates physiological and physiological wellness by strengtheing a weak constitution of one’s body.",
+      "Practising Vriksha Shwasa Kriya (VSK) beneath sacred trees during sunrise or sunset is traditionally believed to activate and harmonise the seven chakras, supporting the body's natural restorative processes. Specific trees are chosen based on their traditional medicinal significance, such as Arjuna for cardiovascular well-being, Jamun (Black Plum) for metabolic health and Adusa for respiratory well-being.",
+      "VSK is a multidimensional practice that promotes physiological and psychological wellness by integrating conscious breathing, yogic techniques and the natural environment. It helps address stress, physical strain and mental restlessness associated with sedentary lifestyles, prolonged screen exposure, unhealthy dietary habits and lack of exercise. By encouraging harmony with nature, VSK opens the door to greater vitality, inner balance and holistic well-being.",
     ],
   },
   practice: {
-    title: "Practice Under Trees",
+    title: "Practice under trees",
     text: [
-      "Regular practice when done under trees in perfect symmetry with least amount of resistance or friction is phenomenal. Though physical its a spiritual process that rhythmically sync’s the fire within by balancing body, mind & soul. Thereby starting the journey of your sadhana too.",
-      "Vriksha Shwasa Kriya adopts the principles of grounding. We can experience that earth has the power to absorb all the sick energy from the soles of the feet or through mooladhara chakra. This when filtered through the roots of the tree gets converted with the cosmic energy of the sun inundating the body with renewed energies.",
+      "Practising Vriksha Shwasa Kriya (VSK) beneath sacred trees during sunrise or sunset is traditionally believed to activate and harmonise the seven chakras, energising their associated organs and supporting the body's natural restorative processes. Trees are specifically chosen for their traditional medicinal significance, such as Arjuna for heart health, Jamun for metabolic well-being and Adusa for respiratory health.",
+      "VSK is a multidimensional practice that promotes physiological and psychological well-being, helping manage stress and strain arising from sedentary lifestyles, prolonged screen exposure, unhealthy eating habits and lack of exercise. By strengthening the body, calming the mind and restoring harmony with nature, VSK opens the door to greater vitality and holistic wellness.",
     ],
   },
 } as const;

@@ -131,27 +131,22 @@ export function Science() {
   );
 }
 
-/** It's Evident & Tangible: Calm Mind, with the breath's numbers. */
+/** The Essence of VSK, first part: Calm the Mind, with the breath's numbers. */
 export function Evident() {
-  const [intro, count, ...rest] = VSK.calm.text;
+  const [first, second] = VSK.calm.text;
   return (
     <section data-tone={VSK_TONES.paper} aria-labelledby="evident" className={cn(SECTION, "bg-[#fbf1e3] text-[#2a1a10]")}>
       <div className={WRAP}>
         <h2 id="evident" className={TITLE}>{VSK.evident}</h2>
         <p className={cn(LABEL, "mt-8")}>{VSK.calm.title}</p>
-        <div className="mt-5 grid gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-8 md:grid-cols-2">
-          <p className={READ}>{intro}</p>
-          <p className="border-l-2 border-[#e9973a] pl-6 font-serif text-[clamp(1.2rem,1rem+0.8vw,1.7rem)] leading-[1.45] italic">{count}</p>
-        </div>
-        <p aria-hidden className="mt-8 flex flex-wrap gap-x-12 gap-y-3 font-serif text-[clamp(2.4rem,1.6rem+3vw,4.2rem)] leading-none text-[#b8701a] italic">
+        <p aria-hidden className="mt-6 flex flex-wrap gap-x-12 gap-y-3 font-serif text-[clamp(2.4rem,1.6rem+3vw,4.2rem)] leading-none text-[#b8701a] italic">
           <span>21,600</span>
           <span>900</span>
           <span>15</span>
         </p>
-        <div className="mt-10 grid gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-6 md:grid-cols-2">
-          {rest.map((t) => (
-            <p key={t} className={READ}>{t}</p>
-          ))}
+        <div className="mt-8 grid gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-6 md:grid-cols-2">
+          <p className={READ}>{first}</p>
+          <p className={READ}>{second}</p>
         </div>
       </div>
     </section>
@@ -159,12 +154,12 @@ export function Evident() {
 }
 
 const TREES = [
-  { text: "Arjuna tree is choosen for heart ailments", img: "arjuna", alt: "An Arjuna tree (Terminalia arjuna)" },
-  { text: "Blackberry tree for diabetes", img: "jamun", alt: "Ripe fruits of the jamun tree (Syzygium cumini)" },
-  { text: "Adusa tree for respiratory problems", img: "adusa", alt: "Leaves of the Adusa plant (Justicia adhatoda)" },
+  { text: "Arjuna for cardiovascular well-being", img: "arjuna", alt: "An Arjuna tree (Terminalia arjuna)" },
+  { text: "Jamun (Black Plum) for metabolic health", img: "jamun", alt: "Ripe fruits of the jamun tree (Syzygium cumini)" },
+  { text: "Adusa for respiratory well-being", img: "adusa", alt: "Leaves of the Adusa plant (Justicia adhatoda)" },
 ] as const;
 
-/** Balancing Body: three healing trees and the teaching. */
+/** Balance the Body: three healing trees and the teaching. */
 export function Balance() {
   return (
     <section data-tone={VSK_TONES.saffron} aria-labelledby="balance" className={cn(SECTION, "bg-[#f6dcae] text-[#2a1a10]")}>
