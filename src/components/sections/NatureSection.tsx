@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { Eyebrow, Sanskrit } from "@/components/ui/Type";
 import { CloudSeam } from "@/components/ui/CloudSeam";
 import { Plate } from "@/components/ui/Plate";
+import Link from "next/link";
+import { PROGRAMMES } from "@/constants/programmes";
 import { useParallax } from "@/animations/scroll/useChapter";
 import { useReveal } from "@/animations/gsap/useReveal";
 
@@ -50,10 +52,14 @@ export function NatureSection() {
                 lifestyles and a sustained culture of well-being.
               </p>
             </div>
+            <div data-reveal className="mt-9 flex flex-wrap gap-3">
+              {PROGRAMMES.filter((p) => ["/inner-balance", "/sync-with-nature", "/yoga"].includes(p.href)).map((p) => (
+                <Link key={p.href} href={p.href} className="inline-flex items-center gap-3 rounded-full border border-gold-soft/50 px-6 py-3 font-label text-xs tracking-[0.3em] text-ivory uppercase transition-colors hover:bg-gold-soft hover:text-[#1b140e]">
+                  {p.title} <span aria-hidden>→</span>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-        <div data-speed="34" className="absolute -left-[6%] bottom-[4%] h-[34%] w-[46%] [mask-image:radial-gradient(ellipse_75%_95%_at_0%_100%,black_45%,transparent_85%)]">
-          <Plate name="natureLeaves" className="h-full w-full" position="left bottom" sizes="50vw" />
         </div>
         {/* Cloud seam over every layer: hides the join with the section above (no straight line) */}
         <CloudSeam className="absolute left-0 top-0 h-[30svh] w-full" />
