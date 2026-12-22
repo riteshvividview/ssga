@@ -20,6 +20,8 @@ export type FestivalPage = {
   verse: Verse;
   afterVerse: string[];
   tradition: string[];
+  /** A film of the celebration at the Ashram, shown beside the tradition (vertical, from the Ashram's reel) */
+  film?: { src: string; poster: string; label: string };
   rites?: Rite[];
   special?: { title: string; text: string[] };
   closing?: string;
@@ -37,6 +39,7 @@ export const TARANGINI = {
 export const FESTIVAL_PAGES: readonly FestivalPage[] = [
   {
     slug: "chetana",
+    film: { src: "/videos/chetana-pongal.mp4", poster: "/videos/chetana-pongal.jpg", label: "Pongal at Sai Geetha Ashram" },
     name: "Chetana (Pongal)",
     tagline: "A Celebration of Gratitude and Abundance",
     image: "evChetna",

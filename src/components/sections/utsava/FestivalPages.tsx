@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Plate } from "@/components/ui/Plate";
+import { AutoFilm } from "@/components/ui/AutoFilm";
 import { FESTIVAL_PAGES, TARANGINI, type FestivalPage } from "@/constants/festivals";
 import { UTSAVA, WISH_LIST } from "@/constants/utsava";
 import type { ImageKey } from "@/constants/images";
@@ -127,6 +128,15 @@ function Divider() {
 
 /* ------------------------------------------------------------------ One festival */
 
+function Heading({ f }: { f: FestivalPage }) {
+  return (
+    <div>
+      <h2 id="fp-trad" className={H2}>Ashram Tradition</h2>
+      <span aria-hidden className="mt-5 block h-px w-16" style={{ background: f.tone.accent }} />
+    </div>
+  );
+}
+
 function Verse({ f }: { f: FestivalPage }) {
   return (
     <figure className="rounded-[1.75rem] px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(2rem,5vw,3.25rem)] text-center text-ivory" style={{ background: f.tone.deep }}>
@@ -173,12 +183,15 @@ export function Festival({ f }: { f: FestivalPage }) {
       </section>
 
       <section data-tone="#fffdf8" aria-labelledby="fp-trad" className={cn(X, PAD, "bg-[#fffdf8]")} style={{ color: f.tone.deep }}>
-        <div className={cn(WRAP, "grid gap-[clamp(2rem,5vw,4.5rem)] md:grid-cols-[4fr_7fr]")}>
-          <div>
-            <h2 id="fp-trad" className={H2}>Ashram Tradition</h2>
-            <span aria-hidden className="mt-5 block h-px w-16" style={{ background: f.tone.accent }} />
-          </div>
+        {/* With a film: the words on the left, the vertical film beside them. Without: heading left, words right. */}
+        <div className={cn(WRAP, "grid gap-[clamp(2rem,5vw,4.5rem)]", f.film ? "items-center md:grid-cols-[1fr_minmax(15rem,19rem)]" : "md:grid-cols-[4fr_7fr]")}>
+          {!f.film && <Heading f={f} />}
           <div className="space-y-5">
+            {f.film && (
+              <div className="mb-8">
+                <Heading f={f} />
+              </div>
+            )}
             {f.tradition.map((t) => (
               <p key={t} className={READ}>{t}</p>
             ))}
@@ -193,6 +206,7 @@ export function Festival({ f }: { f: FestivalPage }) {
               </ul>
             )}
           </div>
+          {f.film && <AutoFilm src={f.film.src} poster={f.film.poster} label={f.film.label} className="aspect-[9/16] w-full max-md:mx-auto max-md:max-w-[20rem]" />}
         </div>
       </section>
 

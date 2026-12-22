@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HUB, VSK } from "@/constants/syncWithNature";
+import { AutoFilm } from "@/components/ui/AutoFilm";
 import { cn } from "@/lib/cn";
 
 /*
@@ -76,9 +77,7 @@ export function VskFilm() {
     <section data-tone="#1b1530" aria-label="Vriksha Shwasa Kriya, the film" className={cn(SECTION, "bg-[#1b1530] text-[#f6dcae]")}>
       <div className={cn(WRAP, "max-w-[64rem]")}>
         <p className={cn(LABEL, "text-[#f2c55c]")}>Watch</p>
-        <video controls playsInline preload="metadata" className="mt-6 aspect-video w-full rounded-[1.25rem] bg-black object-contain">
-          <source src="/videos/vriksha-shwasa-kriya.mp4#t=0.5" type="video/mp4" />
-        </video>
+        <AutoFilm src="/videos/vriksha-shwasa-kriya.mp4#t=0.5" label="Vriksha Shwasa Kriya, the film" controls contain className="mt-6 aspect-video w-full" />
       </div>
     </section>
   );
