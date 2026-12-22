@@ -38,8 +38,8 @@ export type RegForm = {
   agree?: string;
   submit: string;
   phone: string;
-  /** The same form on the old site, used while that site is still live */
-  legacy: string;
+  /** The same form on the old site, used while that site is still live (none for forms the old site did not have) */
+  legacy?: string;
 };
 
 const OLD = "https://saigeethaashram.org/register/";
@@ -205,6 +205,15 @@ export const SDK_REGISTER: RegForm = {
   legacy: `${OLD}shwasa-dhyana-kriya`,
 };
 
+/** Hamsa Mandala Kriya had no form of its own on the old site; it asks what Shwasa Dhyana Kriya asks. */
+export const HMK_REGISTER: RegForm = {
+  id: "hamsa-mandala-kriya",
+  title: "Hamsa Mandala Kriya",
+  sections: PERSON,
+  submit: "Proceed to Register",
+  phone: "9095777879",
+};
+
 export const EXTRA_FORM: RegForm = {
   id: "extra-services",
   title: "Extra Services",
@@ -256,7 +265,7 @@ export const CONTRIBUTION_FORM: RegForm = {
   legacy: `${OLD}puja-list`,
 };
 
-export const FORMS: readonly RegForm[] = [SAPTAH_HOMAM, NAVA_UTSAV, RANG_PANCHAMI, BHAGAVAD_GITA, PLUG_IN_FORM, YOGA_FORM, NEW_LIFE_FORM, TAMING_FORM, PH_FORM, SDK_REGISTER, EXTRA_FORM, CONTRIBUTION_FORM];
+export const FORMS: readonly RegForm[] = [SAPTAH_HOMAM, NAVA_UTSAV, RANG_PANCHAMI, BHAGAVAD_GITA, PLUG_IN_FORM, YOGA_FORM, NEW_LIFE_FORM, TAMING_FORM, PH_FORM, SDK_REGISTER, HMK_REGISTER, EXTRA_FORM, CONTRIBUTION_FORM];
 
 /**
  * While online registration is not set up here, a visitor is shown the same form on the old site.

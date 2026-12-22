@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/animations/gsap";
-import { GUIDELINES, HMK, IB_ROUTES, IB_TONES, SDK, SDK_FORM } from "@/constants/innerBalance";
+import { GUIDELINES, HMK, HMK_FORM, IB_ROUTES, IB_TONES, SDK, SDK_FORM } from "@/constants/innerBalance";
 import { COUNTRIES, STATES } from "@/constants/registerOptions";
 import { RegistrationResult, Trap, useRegistration } from "@/components/forms/useRegistration";
-import { SDK_REGISTER } from "@/constants/forms";
+import { HMK_REGISTER, SDK_REGISTER, type RegForm } from "@/constants/forms";
 import { cn } from "@/lib/cn";
 import { GUTTER, H2, READ, useIntro } from "../sync/Light";
 import { still } from "./gl";
@@ -142,8 +142,8 @@ export function SdkRetreat() {
         </div>
         <div className="flex flex-wrap items-center gap-6 md:col-span-5 md:justify-end">
           <Back dark />
-          <Button href={IB_ROUTES.guidelines} dark newTab>
-            {SDK.details}
+          <Button href={IB_ROUTES.register} dark>
+            {GUIDELINES.register}
           </Button>
         </div>
       </div>
@@ -288,8 +288,8 @@ export function HmkRetreat() {
         </div>
         <div className="flex flex-wrap items-center gap-6 md:col-span-5 md:justify-end">
           <Back dark />
-          <Button href={IB_ROUTES.guidelines} dark>
-            {HMK.guide}
+          <Button href={IB_ROUTES.hmkRegister} dark>
+            {GUIDELINES.register}
           </Button>
         </div>
       </div>
@@ -369,10 +369,16 @@ const Field = ({ name, label, type = "text", span, ...rest }: { name: string; la
   </label>
 );
 
+const KRIYAS = {
+  sdk: { form: SDK_REGISTER, text: SDK_FORM, back: IB_ROUTES.sdk, name: SDK.name },
+  hmk: { form: HMK_REGISTER, text: HMK_FORM, back: IB_ROUTES.hmk, name: HMK.name },
+} satisfies Record<string, { form: RegForm; text: { title: string; submit: string }; back: string; name: string }>;
+
 /** The Ashram's own registration form, restyled. Sent and checked like every other form (constants/forms.ts). */
-export function RegisterForm() {
+export function RegisterForm({ kriya = "sdk" }: { kriya?: keyof typeof KRIYAS }) {
+  const k = KRIYAS[kriya];
   const ref = useRef<HTMLElement>(null);
-  const { busy, result, submit, clear } = useRegistration(SDK_REGISTER);
+  const { busy, result, submit, clear } = useRegistration(k.form);
   useIntro(ref);
   return (
     <section ref={ref} data-tone={IB_TONES.pearl} aria-labelledby="rg-title" className={cn("relative min-h-svh bg-[#eef0ea] text-[#0f2b33]", GUTTER)}>
@@ -381,10 +387,10 @@ export function RegisterForm() {
           <div className="md:sticky md:top-32">
             <p className={cn(LABEL, "text-[#3b7480]")}>Registration</p>
             <h1 id="rg-title" className="mt-5 font-display text-[clamp(2rem,1.3rem+2.4vw,3.6rem)] leading-[1.04] tracking-[-0.03em]">
-              {SDK_FORM.title}
+              {k.text.title}
             </h1>
-            <a href={IB_ROUTES.guidelines} className="mt-8 inline-block font-label text-xs tracking-[0.28em] text-[#0f2b33]/60 uppercase hover:text-[#0f2b33]">
-              ← {GUIDELINES.title}
+            <a href={k.back} className="mt-8 inline-block font-label text-xs tracking-[0.28em] text-[#0f2b33]/60 uppercase hover:text-[#0f2b33]">
+              ← {k.name}
             </a>
           </div>
         </div>
@@ -442,9 +448,9 @@ export function RegisterForm() {
           </label>
           <div className="sm:col-span-2">
             <button type="submit" disabled={busy} className="inline-flex items-center gap-3 rounded-full bg-[#0f2b33] px-8 py-3.5 font-label text-xs tracking-[0.26em] text-[#eef0ea] uppercase transition-colors hover:bg-[#b07d2a]">
-              {busy ? "Please wait" : SDK_FORM.submit} <span aria-hidden>→</span>
+              {busy ? "Please wait" : k.text.submit} <span aria-hidden>→</span>
             </button>
-            <RegistrationResult form={SDK_REGISTER} result={result} />
+            <RegistrationResult form={k.form} result={result} />
           </div>
         </form>
       </div>

@@ -49,20 +49,32 @@ export function Tarangini() {
           ))}
         </div>
       </section>
-      <section data-tone="#f0c53a" aria-labelledby="ut-wish" className={cn(X, PAD, "bg-[#f0c53a] text-[#2a1608]")}>
-        <div className={WRAP}>
-          <h2 id="ut-wish" className={cn(H2, "text-center")}>Wish List</h2>
-          <ul className="mt-10 grid gap-5 md:grid-cols-2">
+      <section data-tone="#2a1206" aria-labelledby="ut-wish" className={cn(X, PAD, "relative overflow-hidden bg-[#2a1206] text-[#fbf3e4]")}>
+        {/* Soft lamp glow behind the heading */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(240,197,58,0.22),transparent_70%)]" />
+        <div className={cn(WRAP, "relative")}>
+          <div className="text-center">
+            <p className={cn(LABEL, "text-[#f0c53a]")}>Offer a puja for the days that matter</p>
+            <h2 id="ut-wish" className={cn(H2, "mt-4 text-[#fbf3e4]")}>Wish List</h2>
+            <Divider />
+          </div>
+          <ul className="mt-12 grid gap-6 md:grid-cols-2">
             {WISH_LIST.map((w) => (
-              <li key={w.id} id={w.id} className="flex flex-col rounded-[1.5rem] bg-[#fffaf0] p-[clamp(1.5rem,3vw,2.5rem)]">
+              <li key={w.id} id={w.id} className="relative flex flex-col rounded-[1.75rem] border border-[#f0c53a]/35 bg-[#fffaf0] p-[clamp(1.75rem,3.4vw,2.75rem)] pt-[clamp(3.25rem,5vw,4rem)] text-[#2a1608] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
+                <span aria-hidden className="absolute -top-8 left-[clamp(1.75rem,3.4vw,2.75rem)] grid size-16 place-items-center rounded-full bg-[#f0c53a] text-[#7a3413] ring-[6px] ring-[#2a1206]">
+                  {WISH_ICONS[w.id] ?? WISH_ICONS["birthday-anniversary"]}
+                </span>
                 <h3 className="font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-tight text-[#7a3413]">{w.name}</h3>
-                <div className="mt-4 space-y-3">
+                <span aria-hidden className="mt-4 block h-px w-16 bg-[#c8902a]" />
+                <div className="mt-5 space-y-3">
                   {w.text.map((t) => (
-                    <p key={t} className="leading-[1.75] text-pretty">{t}</p>
+                    <p key={t} className="leading-[1.75] text-pretty text-[#2a1608]/85">{t}</p>
                   ))}
                 </div>
-                <div className="mt-auto pt-7">
-                  <a href={`tel:${UTSAVA.phone}`} className={cn(LABEL, "inline-block rounded-full bg-[#2a1608] px-6 py-3 text-[#fffaf0]")}>Register · Call {UTSAVA.phone}</a>
+                <div className="mt-auto pt-8">
+                  <a href={`tel:${UTSAVA.phone}`} className={cn(LABEL, "inline-flex items-center gap-3 rounded-full bg-[#7a3413] px-6 py-3 text-[#fffaf0] transition-colors hover:bg-[#2a1608]")}>
+                    <Phone /> Register · Call {UTSAVA.phone}
+                  </a>
                 </div>
               </li>
             ))}
@@ -70,6 +82,46 @@ export function Tarangini() {
         </div>
       </section>
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ Wish List icons */
+
+const ICON = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const WISH_ICONS: Record<string, React.ReactNode> = {
+  // A lit diya, for birthdays and anniversaries
+  "birthday-anniversary": (
+    <svg viewBox="0 0 32 32" className="size-9" {...ICON}>
+      <path d="M16 5c2.2 2.6 3 4.4 3 6a3 3 0 0 1-6 0c0-1.6.8-3.4 3-6Z" />
+      <path d="M4 18h24c-1 4.6-5.8 8-12 8S5 22.6 4 18Z" />
+      <path d="M27 18c1.4-.4 2-1.2 2-2" />
+    </svg>
+  ),
+  // A tree with roots, for the ancestors (the puja is performed under specific trees)
+  "pitru-shanti-puja": (
+    <svg viewBox="0 0 32 32" className="size-9" {...ICON}>
+      <path d="M16 29V15" />
+      <path d="M16 15c-6 0-9-3.4-9-7a5 5 0 0 1 5-5c1.6 0 3 .7 4 2 1-1.3 2.4-2 4-2a5 5 0 0 1 5 5c0 3.6-3 7-9 7Z" />
+      <path d="M16 22l-4 3M16 22l4 3M16 26l-6 3M16 26l6 3" />
+    </svg>
+  ),
+};
+
+function Phone() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-4" {...ICON}>
+      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+    </svg>
+  );
+}
+
+function Divider() {
+  return (
+    <div aria-hidden className="mx-auto mt-6 flex items-center justify-center gap-3 text-[#f0c53a]">
+      <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#f0c53a]/70" />
+      <svg viewBox="0 0 24 24" className="size-5" fill="currentColor"><path d="M12 2c1.5 3.5 4 6 7.5 7.5-3.5 1.5-6 4-7.5 7.5-1.5-3.5-4-6-7.5-7.5C8 8 10.5 5.5 12 2Z" /></svg>
+      <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#f0c53a]/70" />
+    </div>
   );
 }
 

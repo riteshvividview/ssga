@@ -103,6 +103,7 @@ export const IB_ROUTES = {
   hmk: "/inner-balance/hamsa-mandala-kriya",
   guidelines: "/inner-balance/guidelines",
   register: "/register/shwasa-dhyana-kriya",
+  hmkRegister: "/register/hamsa-mandala-kriya",
 } as const;
 
 /** saigeethaashram.org/guidelines-shwasadhyana, verbatim. Items the old site had commented out are left out. */
@@ -148,5 +149,10 @@ export const GUIDELINE_GROUPS: readonly (readonly [string, readonly string[]])[]
 /** The registration form at saigeethaashram.org/register/shwasa-dhyana-kriya: its own endpoint and field names. */
 export const SDK_FORM = {
   title: "Shwasa Dhyana Kriya - Registration Form",
+  submit: "Proceed to Register",
+} as const;
+
+export const HMK_FORM = {
+  title: "Hamsa Mandala Kriya - Registration Form",
   submit: "Proceed to Register",
 } as const;

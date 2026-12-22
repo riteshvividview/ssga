@@ -4,7 +4,7 @@ import { PageLoader } from "@/components/layout/PageLoader";
 import { TextMotion } from "@/components/layout/TextMotion";
 import { Nav } from "@/components/navigation/Nav";
 import { PlainContact } from "@/components/sections/PlainContact";
-import { GuidelineGroups, HamsaMandala, Opening, Meaning, ShwasaDhyana, TattTvamAsi } from "@/components/sections/inner/InnerBalance";
+import { HamsaMandala, Opening, Meaning, ShwasaDhyana, TattTvamAsi } from "@/components/sections/inner/InnerBalance";
 import { IB_TONES } from "@/constants/innerBalance";
 import { INNER_STAGES } from "@/three/readiness";
 
@@ -27,7 +27,6 @@ export default function InnerBalance() {
         <ShwasaDhyana />
         <HamsaMandala />
         <TattTvamAsi />
-        <GuidelineGroups />
       </main>
       <PlainContact background={IB_TONES.sea} current="/inner-balance" />
     </>

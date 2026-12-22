@@ -1,3 +1,5 @@
+import { GuidelineGroups } from "@/components/sections/inner/InnerBalance";
+import { IB_ROUTES, IB_TONES } from "@/constants/innerBalance";
 import type { Metadata } from "next";
 import { BackgroundFlow } from "@/components/layout/BackgroundFlow";
 import { PageLoader } from "@/components/layout/PageLoader";
@@ -23,12 +25,11 @@ export default function HamsaMandalaKriya() {
         <HmkDeepToDawn />
         <HmkJourney />
         <HmkTattvam />
+        <GuidelineGroups register={IB_ROUTES.hmkRegister} tone={IB_TONES.dawn} />
         <HmkDawnToSea />
         <HmkRetreat />
       </main>
       <PlainContact background="#0f2b33" current="/inner-balance" />
-      <div className="bg-[#0f2b33]"> 
-      </div>
     </>
   );
 }

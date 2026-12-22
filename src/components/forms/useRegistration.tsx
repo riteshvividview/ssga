@@ -58,7 +58,7 @@ export function RegistrationResult({ form, result }: { form: RegForm; result: Re
           {result.kind === "offline" && (
             <>
               Online registration is not open on this page yet, and nothing has been sent or charged. Please{" "}
-              {result.oldSite && (
+              {result.oldSite && form.legacy && (
                 <>
                   use the <a href={form.legacy} target="_blank" rel="noreferrer" className={link}>Ashram’s current form</a> or{" "}
                 </>

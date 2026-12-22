@@ -176,14 +176,14 @@ export function TattTvamAsi() {
 }
 
 /** Native details elements: they open without JavaScript and by keyboard. */
-export function GuidelineGroups() {
+export function GuidelineGroups({ register, tone = IB_TONES.pearl }: { register: string; tone?: string }) {
   return (
-    <section id="guidelines" data-tone={IB_TONES.pearl} aria-labelledby="ib-guidelines" className={cn(SECTION, "bg-[#eef0ea]")}>
+    <section id="guidelines" data-tone={tone} aria-labelledby="ib-guidelines" className={SECTION} style={{ background: tone }}>
       <div className={cn(WRAP, "grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-8 md:grid-cols-[4fr_7fr]")}>
         <div>
           <h2 id="ib-guidelines" className={TITLE}>Guidelines</h2>
           <p className={cn(READ, "mt-4 mb-7")}>{GUIDELINES.intro}</p>
-          <Button href={IB_ROUTES.register}>{GUIDELINES.register}</Button>
+          <Button href={register}>{GUIDELINES.register}</Button>
         </div>
         <div data-no-split className="border-t border-[#0f2b33]/20">
           {GUIDELINE_GROUPS.map(([name, rules], i) => (
