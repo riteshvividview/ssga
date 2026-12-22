@@ -16,11 +16,8 @@ const H2 = "font-display text-[clamp(1.8rem,1.3rem+1.8vw,2.8rem)] leading-[1.1] 
 const LABEL = "font-label text-[0.7rem] uppercase tracking-[0.26em]";
 const READ = "text-[1.06rem] leading-[1.8] text-pretty";
 
-/** Real photographs from the Ashram, used in the collage in place of the illustrations where we have one */
-const REAL: Partial<Record<string, ImageKey>> = { "maha-shivaratri": "realBanyan", "guru-purnima": "realGuru", navaratri: "realHomam", "sarva-dosha": "realSdny" };
 const SDNY = { slug: "sarva-dosha", name: "Sarva Dosha Nivarana Mahayajnam", image: "evSdny" as ImageKey, href: "/sarva-dosha" };
 const ALL = [...FESTIVAL_PAGES.map((f) => ({ slug: f.slug, name: f.name, image: f.image, href: `/festivals/${f.slug}` })), SDNY];
-const COLLAGE = ALL.map((f) => ({ ...f, image: REAL[f.slug] ?? f.image }));
 
 /* ------------------------------------------------------------------ Utsava Tarangini */
 
@@ -35,7 +32,7 @@ export function Tarangini() {
         </div>
         {/* Collage of every festival */}
         <ul className={cn(WRAP, "mt-12 grid grid-cols-2 gap-3 md:grid-cols-4")}>
-          {COLLAGE.map((f, i) => (
+          {ALL.map((f, i) => (
             <li key={f.slug} className={cn(i % 2 === 1 && "md:translate-y-8")}>
               <a href={f.href} className="group relative block overflow-hidden rounded-2xl">
                 <Plate name={f.image} sizes="(min-width:768px) 18rem, 45vw" className="aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-105" />
