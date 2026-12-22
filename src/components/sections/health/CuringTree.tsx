@@ -127,7 +127,7 @@ export function RenewRelaxRejoice() {
   );
 }
 
-const STAGES = ["tct-prepare", "new-life-juice", "toxins-turmeric", "diabetes-mint"];
+const STAGES = ["stage-prepare", "stage-accelerate", "stage-transform", "stage-maintain"];
 
 export function FourStages() {
   return (
@@ -136,29 +136,20 @@ export function FourStages() {
         <h2 id="hw-stages" className={cn(TITLE, "text-center")}>How our cleanse programs work?</h2>
         <ol className="mt-8 space-y-5">
           {HW_PHASES.map((p, i) => {
-            const [lead, ...more] = p.paras;
             return (
-              <li key={p.name} className={cn("relative grid rounded-[1.5rem] shadow-[0_18px_44px_-28px_rgba(48,16,3,0.3)] md:grid-cols-[17rem_1fr]", i % 2 ? "bg-[#fdf0e1]" : "bg-white")}>
+              <li key={p.name} className={cn("relative grid rounded-[1.5rem] shadow-[0_18px_44px_-28px_rgba(48,16,3,0.3)] md:grid-cols-[minmax(17rem,32%)_1fr]", i % 2 ? "bg-[#fdf0e1]" : "bg-white")}>
                 <span aria-hidden className="absolute top-4 -left-2 z-10 grid size-12 place-items-center rounded-full bg-[#301003] [font-family:var(--font-accent),serif] text-sm text-white">0{i + 1}</span>
                 <div className="relative min-h-[13rem] overflow-hidden rounded-t-[1.5rem] md:rounded-l-[1.5rem] md:rounded-tr-none">
-                  <Image src={`${DIR}${STAGES[i]}.webp`} alt="" fill sizes="(min-width: 768px) 17rem, 90vw" className="object-cover object-[50%_85%]" />
+                  <Image src={`${DIR}${STAGES[i]}.webp`} alt="" fill sizes="(min-width: 768px) 28rem, 90vw" className="object-cover" />
                 </div>
                 <div className="p-[clamp(1.4rem,2.6vw,2.25rem)]">
                   <h3 className={NAME}>{p.name}</h3>
-                  <p className={cn(READ, "mt-2")}>{lead}</p>
-                  {more.length > 0 && (
-                    <details data-no-split className="group mt-3">
-                      <summary className="cursor-pointer list-none font-semibold text-[#84550f] underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
-                        <span className="group-open:hidden">Read more</span>
-                        <span className="hidden group-open:inline">Read less</span>
-                      </summary>
-                      <div className="mt-3 space-y-3">
-                        {more.map((t) => (
-                          <p key={t} className={READ}>{t}</p>
-                        ))}
-                      </div>
-                    </details>
-                  )}
+                  {p.lead && <p className="mt-3 [font-family:var(--font-accent),serif] text-[clamp(1.15rem,1rem+0.6vw,1.5rem)] leading-snug text-[#301003] [font-variant:small-caps]">{p.lead}</p>}
+                  <div className="mt-3 space-y-3">
+                    {p.paras.map((t) => (
+                      <p key={t} className={READ}>{t}</p>
+                    ))}
+                  </div>
                 </div>
               </li>
             );

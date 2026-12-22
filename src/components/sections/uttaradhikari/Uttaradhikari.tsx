@@ -135,11 +135,14 @@ export function CareSection() {
     <section data-tone={TONE} aria-label="The Curing Tree and the Sunflower Vedic School" className={SECTION}>
       <div className="mx-auto max-w-[80rem]">
         <p className={cn(READ, "max-w-[44rem]")}>{CURING.lead}</p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3 md:gap-6">
-          {CURING.programmes.map(([name, days]) => (
-            <li key={name} className="rounded-[0.4rem] border border-[#c79a3b]/55 px-6 py-7 md:py-9">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
+          {CURING.programmes.map(([name, days, href]) => (
+            <li key={name} className="flex flex-col rounded-[0.4rem] border border-[#c79a3b]/55 px-6 py-7 md:py-9">
               <h3 className="text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] leading-[1.15]! text-[#8c0f18]">{name}</h3>
               <p className="mt-2">{days}</p>
+              <a href={href} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-[#8c0f18] underline-offset-4 hover:underline">
+                View programme <span aria-hidden>↗</span>
+              </a>
             </li>
           ))}
         </ul>

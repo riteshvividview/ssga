@@ -53,10 +53,12 @@ export const KRIYAS = {
 
 export const CURING = {
   lead: "Being an Ayurvedic doctor under the guidance of Sadguruji The Curing Tree was established that offers",
+  /** The Curing Tree programmes, as on thecuringtree.in, each linking to its page there */
   programmes: [
-    ["New Life", "– 3 day Program,"],
-    ["Taming the toxins", "– 7 day Program,"],
-    ["pH Balance", "– 7 day Program,"],
+    ["DIA-Beat / SPINE Reset", "– 14 day Program", "https://thecuringtree.in/programmes/diabeat/"],
+    ["Inflame-Ease", "– 7 day Program", "https://thecuringtree.in/programmes/inflame-ease/"],
+    ["Taming the Toxins", "– 7 day Program", "https://thecuringtree.in/programmes/taming-the-toxins/"],
+    ["New Life", "– 3 day Program", "https://thecuringtree.in/programmes/new-life/"],
   ],
   rest: "where patients with ailments or need to rejuvenate get admitted here for relief. Many come to get rejuvenated or just find an answer to their ailments. A dedicated team works round the clock to ensure the best for the patients.",
   school: "As a educationist she is personally involved in Sunflower Vedic School implementing value based education.",

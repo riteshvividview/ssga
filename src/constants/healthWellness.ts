@@ -52,46 +52,40 @@ export const HW_PROGRAMMES = [
   { name: "New Life", tag: "3 Days | Pause the Busy. Purify the Source.", text: "An exclusive, short-term wellness program engineered for individuals who need a profound physical reset without a strain on their schedules.", img: "/images/health-wellness/tct-new-life.webp", details: `${TCT}new-life/`, join: `${TCT}new-life/guidelines/` },
 ] as const;
 
-export const HW_HOW = {
-  title: "How our cleanse programs work?",
-  paras: [
-    "Our programs entail, Gut cleanse to purge off all the liver fats, cholesterol deposits, gallstones, poisons, drug residues, and toxic waste it has stored through the years.",
-    "The state of your gut has a huge bearing upon how well you live, how long you will live and how you will look and feel!",
-    "All our programs offer the most natural and efficient way to read just your metabolic balance, which generates weight loss, body realignment, general fitness and wellbeing, while cleansing your body.",
-  ],
-} as const;
 
-export const HW_BENEFITS = {
-  title: "Benefits to the body",
-  list: [
-    "Cleansing and giving the gut time and space to heal and repair. (Gut dysbiosis (imbalance of gut microbiome) is one of the leading cause of IBS, IBD, Leaky gut – triggering autoimmune diseases, skin issues – acne, eczema, liver & heart ailments…)",
-    "Anti-ageing: fasting seems to be effective in reducing the damaging force of free radicals, such as reactive oxygen species.",
-    "Fasting also provides a boost to the immune system.",
-    "Puts a check to degenerative disorders.",
-    "Great for blood pressure & blood sugar regulation, it helps decrease insulin and improve insulin sensitivity.",
-    "Aids in your way out off lifestyle/metabolic disorders.",
-    "Emotional and spiritual wellbeing.",
-  ],
-} as const;
 
-export const HW_PHASES = [
-  { name: "PREPARE", paras: ["Prior to your coming to the program we pave way to optimize your cleansing process by getting you started on a prior preparatory kit accompanying necessary dietary and lifestyle changes."] },
-  { name: "ACCELERATE", paras: HW_HOW.paras, benefits: true },
+/** The four stages, word for word from thecuringtree.in */
+export const HW_PHASES: readonly { name: string; lead?: string; paras: readonly string[] }[] = [
   {
-    name: "TRANSFORM",
+    name: "Prepare.",
     paras: [
-      "We take care that you know exactly how to continue the post cleanse process after leaving the detox retreat. It is very important that you follow the dietary recommendations we give you once you get home. We give you the post-detox dietary advice in advance so that you can can stock up with the right foods for your return!",
-      "First time fasters often worry that they will go to the opposite extreme after a cleanse i.e. re-toxing as quickly as they have de-toxed and maybe even on the return flight home! However, in our experience, not only does your body get rid of unwanted waste and toxic matter during the program, you also let go of old addictions and tastes. That cup of espresso or the bar of chocolate may not taste as good after a cleanse, simply because your body is more in tune with its natural desires, rather than being a slave to an addiction!",
+      "Your journey to renewal commences prior to day one. Through bespoke preparatory guidance and curated lifestyle adjustments, we ensure your internal ecosystem is flawlessly receptive to our signature programme protocols. By aligning your biology early, we unlock the full potential of your transformation and secure enduring, lifelong vitality.",
+      "Every element is meticulously orchestrated to guarantee your comfort, safety, and ultimate success from the very first moment.",
     ],
   },
   {
-    name: "MAINTAIN",
+    name: "Accelerate",
+    lead: "Your inner biological alignment commands how well you live, how long you live, and the vibrancy you project to the world.",
     paras: [
-      "The weeks and even months following a Detox are an excellent opportunity to carry through long-desired lifestyle and dietary changes – without nearly so much rebellion from the body and mind. The post-fast ‘high’, the increase in vitality with a more youthful exuberance (people often comment that they look a good 5-10 yrs younger!) can last, but it is much more likely to last if you continue with all that you have learned about nutrition and healthy lifestyle during your detox program.",
-      "The post detox phase is really the beginning of a new life for many of our guests and you too can continue to benefit from the detox long after you have returned home!",
+      "Our signature programs are designed to deeply revitalize your internal ecosystem, helping your body naturally clear accumulated waste, toxins, and metabolic sluggishness. By restoring balance from the inside out, we provide a seamless, natural path to metabolic reset, sustainable weight loss, and radiant, long-term well-being.",
     ],
   },
-] as const;
+  {
+    name: "Transform",
+    lead: "Your transformation at The Curing Tree is a definitive, step-by-step progression.",
+    paras: [
+      "At The Curing Tree, your biological evolution unfolds through a series of precision milestones. By masterfully optimizing your internal ecosystem, your trajectory marks continuous advancement toward an upgraded baseline of systemic vitality and a completely revitalized, luminous aesthetic.",
+    ],
+  },
+  {
+    name: "Maintain",
+    lead: "The weeks following your cellular optimization offer a powerful window for lasting transformation.",
+    paras: [
+      "Because your system has been thoroughly reset, your mind and body are uniquely receptive to new, healthy habits—allowing you to implement long-term lifestyle changes with ease.",
+      "The post-program \"high,\" radiant complexion, and vibrant energy can become your new normal. Many of our guests find they look and feel years younger, but the true secret to sustaining this youthfulness lies in integrating your new knowledge into daily life. Ultimately, leaving our retreat is not the end of a program; it is the beginning of an entirely revitalized life.",
+    ],
+  },
+];
 
 export const HW_CONTACT = { phone: "9491720099", email: "tct.tree@gmail.com", register: "REGISTER", extra: "Extra Services :" } as const;
 

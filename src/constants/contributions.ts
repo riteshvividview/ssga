@@ -16,7 +16,7 @@ export const CAUSES = [
     name: "Annadana Seva",
     image: [`${DIR}annadana.webp`, "Food being served to a line of devotees at the Ashram"],
     text: [
-      "“Annad bhavanti bhootani”. Sri Krishna in the Bhagvat Gita says ‘From food all beings are evolved’, Charity in the form of annadanam is a way to contribute to the life itself, things like clothes & shelter affect the quality of life, the absence of food can snatch life itself. You may contribute to SGA’s Annadana Seva performed every Thursday, the number of people fed will be depending upon your generous contribution made. Participate in this supreme & inimitable charity, win good karma & countless blessings.",
+      "“Annad bhavanti bhootani”. Sri Krishna in the Bhagvat Gita says ‘From food all beings are evolved’, Charity in the form of annadanam is a way to contribute to the life itself, things like clothes & shelter affect the quality of life, the absence of food can snatch life itself. You may contribute to SGA’s Annadana Seva performed every Thursday/Sunday, the number of people fed will be depending upon your generous contribution made. Participate in this supreme & inimitable charity, win good karma & countless blessings.",
     ],
   },
   {
@@ -24,13 +24,13 @@ export const CAUSES = [
     name: "Ayur Yogic Treatments",
     image: [`${DIR}ayur-yogic.webp`, "Sadguruji giving medicine to an elderly man"],
     text: [
-      "SGA conducts free Ayurvedic treatments since 40 plus years ‘Ayur Yogic camps’ every Sunday for eyes related problems, knee pains, sinusitis, migraine, also conducts free health camps in rural areas & in the ashram itself on special occasions, distributes free medicine for Asthama related problems on Mrigasira Kartheek day which is proven to be beneficial in improving lung capacity & healing breathing problems. Donations made under this category will be utilised for the health care activities.",
+      "SGA conducts free Ayurvedic treatments since 40 plus years. ‘Ayur Yogic camps’ are conducted every Sunday targeting various health issues ranging from eyes related problems, knee pains, sinusitis, migraine etc. SGA also conducts free health camps in rural areas & in the ashram premises. The Ashram distributes free medicine for Asthama related problems on Mrigasira Kartheek day which is proven to be beneficial in improving lung capacity & healing breathing problems. Donations made under this category will be utilised for the health care activities.",
     ],
   },
   {
     id: "gau-seva",
     name: "Gau Seva",
-    image: [`${DIR}gau-seva.webp`, "A cow with her calf"],
+    image: [`${DIR}gau-seva-feeding.webp`, "A garlanded cow and her calf being offered fresh fodder under a banyan tree"],
     text: [
       "Indian Scriptures portray the cow to be gift of God, it is believed to have all the pilgrimages inside her & hence serving Cow is serving the Lord himself. You can extend your contribution either as ‘Gaudan’ or towards ‘Cow Feeding Program’.",
       "Note :Its not only important to donate a cow but also its calf & provide financial support to maintain the cow & calf, this donation is the highest form of donation which confers immense blessings of wealth, well-being and prosperity upon you and your successors.",

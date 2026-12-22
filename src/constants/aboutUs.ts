@@ -99,7 +99,7 @@ export const PLACES: readonly Place[] = [
     tone: "#2A2350",
     ...NIGHT,
     text: [
-      "!The Divine clock is one of its kind in the world which is installed at a height of 65ft. with its diameter stretching to 25.3 ft. At the stroke of every hour there will be the sound of conch followed by the vibrating soundof “OM” 5 times.",
+      "!The Divine clock is one of its kind in the world which is installed at a height of 65ft. with its diameter stretching to 25.3 ft. At the stroke of every hour there will be the sound of conch followed by the vibrating sound of “OM” 5 times.",
       "The vibrations are absorbed by the sacred trees in the Ashram. At that time clasp any tree to receive the positive energy in abundance.",
       "A model of a 5ft. man (fondly named Bojja Raja) emerge’s from beneath the clock and strike the bell accordingly. This is to remind man to awaken from the deep slumber he is in, for time is ticking away.",
       "The design cycle of Birth and Death depicts various species of worms and insects, birds and animals and different phases of human life, infant to old age, birth to death. The aim is to educate man that after having obtained this priceless and precious human birth, the goal is to realize the Divine in him.",

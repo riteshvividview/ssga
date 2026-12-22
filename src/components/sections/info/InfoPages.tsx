@@ -15,7 +15,7 @@ const H2 = "text-[clamp(1.8rem,1.3rem+1.8vw,2.9rem)] leading-[1.1]! tracking-[-0
 /* ------------------------------------------------------------------ calendar */
 
 const ALWAYS = [
-  ["Every Thursday", "Annadana Seva", "/contributions"],
+  ["Every Thursday / Sunday", "Annadana Seva", "/contributions"],
   ["Every Sunday", "Ayur Yogic camp", "/contributions"],
   ["Third Saturday of every month", "Zoom Satsang, 8 AM & 8 PM IST", "https://sgaissp.org/zoom-satsang-event-registration/"],
 ] as const;
