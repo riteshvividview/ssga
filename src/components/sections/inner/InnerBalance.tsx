@@ -114,6 +114,7 @@ export function ShwasaDhyana() {
                 <p key={p} className={READ}>{p}</p>
               ))}
             </div>
+            <div className="mt-7"><Button href={IB_ROUTES.sdk}>Read more</Button></div>
           </div>
         </div>
 
@@ -153,6 +154,7 @@ export function HamsaMandala() {
               </li>
             ))}
           </ul>
+          <div className="mt-7"><Button href={IB_ROUTES.hmk}>Read more</Button></div>
         </div>
         <div className="max-md:order-first max-md:mx-auto max-md:max-w-[20rem]">
           <Image src={`${DIR}hamsa-mandala.webp`} alt="A white swan at the centre of a blue and gold lotus mandala" width={656} height={671} sizes="(min-width: 768px) 36rem, 20rem" className="w-full rounded-[1.25rem]" />

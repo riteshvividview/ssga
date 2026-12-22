@@ -114,7 +114,6 @@ export const GUIDELINES = {
   items: [
     "Register only if you are able to sit comfortably on the floor for meditative practices.",
     "Age group- above 18 . Must be physically fit to take part in this programme.",
-    "You should be vaccinated with both the doses.",
     "Let us know if you are a practicing meditator.",
     "If you are not a practising meditator do spend time on learning to sit in a meditative posture for atleast 15 to 20 minutes a day",
     "Check in and check out will be notified upon confirmation.",
@@ -124,7 +123,6 @@ export const GUIDELINES = {
     "Simple vegetarian meals will be served at 10 a.m and 6p.m and mid-break at 1p.m.",
     "Carry Sufficient clothing, walking shoes/ slipper, bathroom slippers , basic toiletries, extra towels, and suitable clothing for the yoga sessions.",
     "Avoid getting valuable items; management doesn’t own the responsibility for the loss of any items.",
-    "Participant must get a negative COVID (RT PCR) test. The test must be done not more than 3 days (72 hours) before reaching the ashram.",
     "On arrival if you show any symptoms of illness you may be asked to leave",
     "Due to the prevalent conditions single room will be alloted to you and the policy of twin sharing stands cancelled as for now.",
     "Refund or cancellation is not applicable, it will be used for Annadanam or other programs",
