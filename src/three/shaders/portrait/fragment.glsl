@@ -55,6 +55,8 @@ void main() {
   vec3 col = mix(ground + (img - ground) * 0.16, max(lit, ground), uOpen);
 
   vec2 edge = smoothstep(vec2(0.0), vec2(0.06), uv) * smoothstep(vec2(1.0), vec2(0.94), uv);
-  col = mix(ground, col, edge.x * mix(edge.y, 1.0, step(0.5, uv.y)));
+  // tall (phone) stages: the photo carries on below its bottom edge instead of ending in black
+  float tallView = step(uView.x, uView.y);
+  col = mix(ground, col, edge.x * mix(edge.y, 1.0, max(step(0.5, uv.y), tallView)));
   gl_FragColor = vec4(col, uFade);
 }

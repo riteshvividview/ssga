@@ -64,13 +64,13 @@ export function TattvamLight() {
 const CLOUD = `#version 300 es
 precision highp float;
 in vec2 uv; out vec4 o;
-uniform vec2 res; uniform float t, lightTop; uniform vec3 top, bot;
+uniform vec2 res; uniform float t, lightTop, clear; uniform vec3 top, bot;
 ${NOISE}
 void main() {
   vec3 L = lightTop > 0.5 ? top : bot, D = lightTop > 0.5 ? bot : top;
   float yy = lightTop > 0.5 ? 1.0 - uv.y : uv.y; /* 0 on the light side */
   float x = uv.x * res.x / res.y;
-  vec3 col = D;
+  vec3 col = D; float a = 0.0;
   for (int i = 0; i < 3; i++) {
     float k = float(i);
     vec2 p = vec2(x * (1.1 + k * 0.45), 0.0) + vec2(t * (0.012 + k * 0.01), k * 4.1);
@@ -80,14 +80,17 @@ void main() {
     vec3 c = mix(D, L, 0.76 + k * 0.12);
     c = mix(c, mix(c, vec3(1.0), 0.2), smoothstep(edge - 0.1, edge, yy) * 0.5 * (1.0 - k * 0.5));
     col = mix(col, c, m);
+    a = max(a, m);
   }
-  o = vec4(col, 1.0);
+  /* clear: the dark side is see-through, so the clouds sit straight on what is behind */
+  o = clear > 0.5 ? vec4(col * a, a) : vec4(col, 1.0);
 }`;
 
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
 
 /** A band of moving cloud between two sections: `from` above, `to` below. */
-export function CloudBand({ from, to, className }: { from: string; to: string; className?: string }) {
+/** `clearOnPhone`: below 768px the dark side is transparent (no shade over the picture above). */
+export function CloudBand({ from, to, className, clearOnPhone }: { from: string; to: string; className?: string; clearOnPhone?: boolean }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const frame = (gl: WebGL2RenderingContext, u: (n: string) => WebGLUniformLocation | null, t: number, w: number, h: number) => {
     gl.uniform2f(u("res"), w, h);
@@ -95,6 +98,7 @@ export function CloudBand({ from, to, className }: { from: string; to: string; c
     gl.uniform3f(u("top"), ...rgb(from));
     gl.uniform3f(u("bot"), ...rgb(to));
     const lum = (c: number[]) => c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11;
+    gl.uniform1f(u("clear"), clearOnPhone && window.innerWidth < 768 ? 1 : 0);
     gl.uniform1f(u("lightTop"), lum(rgb(from)) > lum(rgb(to)) ? 1 : 0);
   };
   useShaderCanvas(cv, CLOUD, frame, 1);

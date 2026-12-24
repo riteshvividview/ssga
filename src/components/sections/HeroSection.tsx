@@ -32,9 +32,9 @@ function HeroOverlay() {
   return (
     <div ref={ref} className="relative h-full">
       {/* the portrait melts into the mist below instead of ending on a line */}
-      <div data-fade aria-hidden className="pointer-events-none invisible absolute -inset-x-[50vw] bottom-0 h-[24svh] bg-gradient-to-b from-transparent to-[#050505] opacity-0" />
+      <div data-fade aria-hidden className="pointer-events-none invisible max-md:hidden absolute -inset-x-[50vw] bottom-0 h-[24svh] bg-gradient-to-b from-transparent to-[#050505] opacity-0" />
       <div data-scrim className="absolute inset-y-0 -left-[var(--space-gutter)] w-[58vw] bg-gradient-to-r from-[#050505] via-[#050505]/60 to-transparent max-md:-inset-x-[var(--space-gutter)] max-md:top-auto max-md:h-[60%] max-md:w-auto max-md:[mask-image:linear-gradient(to_left,transparent,black_32%)] max-md:bg-gradient-to-t" />
-      <div className="relative flex h-full max-w-xl flex-col justify-center max-md:justify-end max-md:pb-[7svh]">
+      <div className="relative flex h-full max-w-xl flex-col justify-center max-md:justify-end max-md:pb-[calc(100lvh-100svh+7svh)]">
         <div data-intro data-l1 className="max-md:hidden">
           <Eyebrow className="text-gold-soft">Sai Geetha Ashram · Medchal, Hyderabad · Since 1987</Eyebrow>
         </div>
@@ -77,7 +77,7 @@ export function HeroSection() {
       <HeroOverlay />
     </Stage>
     {/* layered mist from the shade into the Ashram chapter, no edge between them */}
-    <CloudBand from="#050505" to="#F8F6F1" className="-mt-px z-10 max-md:-mt-[34svh] max-md:!h-[18svh] max-md:[mask-image:linear-gradient(to_bottom,transparent,black_40%)]" />
+    <CloudBand from="#050505" to="#F8F6F1" className="-mt-px z-10 max-md:-mt-[50svh] max-md:!h-[20svh] max-md:!bg-none" clearOnPhone />
     </>
   );
 }
