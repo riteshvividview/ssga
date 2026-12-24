@@ -39,3 +39,15 @@
   --duration-slow: 1.4s;
   --duration-base: 0.8s;
 }
+
+/* Phones: a standard mobile type scale (desktop keeps the fluid scale above) */
+@media (max-width: 767px) {
+  :root {
+    --text-hero: 2.3rem;
+    --text-h1: 2.15rem;
+    --text-h2: 1.7rem;
+    --text-h3: 1.3rem;
+    --text-lead: 1.0625rem;
+    --space-section: 4.5rem;
+  }
+}

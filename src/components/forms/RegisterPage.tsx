@@ -77,10 +77,10 @@ function Part({ s, first }: { s: Section; /** Nothing above it in the form: no l
       ))}
     </div>
   );
-  const title = "text-[1.35rem] leading-tight! text-(--ink)";
+  const title = "text-[1.35rem] leading-tight! text-(--ink) max-md:text-[1.15rem]";
   if (s.fold)
     return (
-      <details className="group border-t border-(--ink)/15 py-5">
+      <details className="group border-t border-(--ink)/15 py-5 max-md:py-4">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
           <h2 className={title}>{s.title}</h2>
           <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full border border-(--ink)/25 text-xl transition-transform group-open:rotate-45">+</span>

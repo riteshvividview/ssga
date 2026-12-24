@@ -90,15 +90,15 @@ export function WheelSection() {
       </div>
       {PLACES.map((p) => (
         <section key={p.id} id={p.id} data-place data-tone={p.tone} aria-labelledby={`${p.id}-name`} className="relative px-[var(--space-gutter)]" style={{ color: p.ink }}>
-          <div className="mx-auto flex max-w-[96rem] flex-col justify-center py-[11svh] md:min-h-[125svh] md:pl-[44vw]">
-            <div className="relative mb-9 md:hidden">
+          <div className="mx-auto flex max-w-[96rem] flex-col justify-center py-[11svh] max-md:py-12 md:min-h-[125svh] md:pl-[44vw]">
+            <div className="relative mb-9 max-md:mb-7 md:hidden">
               <div className="absolute top-1/2 left-1/2 size-[190vw] -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(closest-side,black_60%,transparent_98%)]">
                 <div data-dial className="size-full"><Dial className="size-full text-[#b9762f]/60" /></div>
               </div>
               <Image src={SRC + p.image} alt={p.alt} width={1121} height={1402} sizes="(min-width: 768px) 1px, 80vw" className="relative mx-auto w-[82%] rounded-[0.4rem]" />
             </div>
             <span className="sr-only max-md:hidden">{p.alt}</span>
-            <h2 id={`${p.id}-name`} className="relative text-[clamp(2.3rem,1.3rem+3.6vw,5rem)] leading-[1.14]! tracking-[-0.01em] text-balance" style={{ color: p.strong, ...nameFace.style }}>
+            <h2 id={`${p.id}-name`} className="relative text-[clamp(2.3rem,1.3rem+3.6vw,5rem)] max-md:text-[2rem] leading-[1.14]! tracking-[-0.01em] text-balance" style={{ color: p.strong, ...nameFace.style }}>
               {p.name}
             </h2>
             {p.text.map((t) => (
@@ -107,8 +107,8 @@ export function WheelSection() {
                 className={cn(
                   textFace.className,
                   // Garamond draws small: match the size the text had before
-                  "relative mt-6 max-w-[40rem] text-pretty [font-size-adjust:0.47]",
-                  t[0] === "!" ? "text-[clamp(1.2rem,1rem+0.95vw,1.75rem)] leading-[1.34]" : "text-[clamp(1.02rem,0.97rem+0.28vw,1.18rem)] leading-[1.62]",
+                  "relative mt-6 max-md:mt-4 max-w-[40rem] text-pretty [font-size-adjust:0.47]",
+                  t[0] === "!" ? "text-[clamp(1.2rem,1rem+0.95vw,1.75rem)] leading-[1.34] max-md:text-[1.15rem]" : "text-[clamp(1.02rem,0.97rem+0.28vw,1.18rem)] leading-[1.62]",
                 )}
               >
                 {t.replace(/^!/, "")}

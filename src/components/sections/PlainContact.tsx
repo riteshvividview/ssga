@@ -5,7 +5,7 @@ import { FooterBrand, FooterPages, SocialLinks } from "./FooterParts";
 export function PlainContact({ background, current }: { background: string; current: string }) {
   return (
     <footer id="contact" aria-labelledby="contact-title" className="relative text-ivory" style={{ background }}>
-      <div className="px-[var(--space-gutter)] pt-12 pb-8">
+      <div className="px-[var(--space-gutter)] pt-12 pb-8 max-md:pt-9 max-md:pb-6">
         <div className="mx-auto grid max-w-[80rem] items-start gap-x-14 gap-y-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <h2 id="contact-title" className="text-[clamp(1.7rem,1.4rem+1vw,2.3rem)] leading-tight">{SITE.name}</h2>
@@ -27,7 +27,7 @@ export function PlainContact({ background, current }: { background: string; curr
         </div>
       </div>
       <div className="border-t border-gold/15 px-[var(--space-gutter)] py-3 text-xs text-ivory/60">
-        <div className="mx-auto flex max-w-[80rem] flex-wrap items-center justify-between gap-4">
+        <div className="mx-auto flex max-w-[80rem] flex-wrap items-center justify-between gap-4 max-sm:flex-col max-sm:gap-3">
           <FooterBrand />
           <SocialLinks />
         </div>

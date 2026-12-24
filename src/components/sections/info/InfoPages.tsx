@@ -125,9 +125,9 @@ export function Contact() {
           <ul className="mt-7 grid gap-px overflow-hidden rounded-[1.5rem] bg-[#1b3a2b]/15 sm:grid-cols-2 lg:grid-cols-4">
             {CONTACTS.map(([what, phone], i) => (
               <li key={what} className={cn("bg-white", i === 0 && "sm:col-span-2")}>
-                <a href={`tel:${phone.replace("-", "")}`} className="block h-full p-6 transition-colors hover:bg-[#e8c27a]">
+                <a href={`tel:${phone.replace("-", "")}`} className="block h-full p-6 transition-colors hover:bg-[#e8c27a] max-md:px-5 max-md:py-4">
                   <span className="block">{what}</span>
-                  <span className={cn("mt-2 block tracking-[-0.02em] tabular-nums", i ? "text-[1.5rem]" : "text-[clamp(1.9rem,1.4rem+1.8vw,2.9rem)] leading-none")}>{phone}</span>
+                  <span className={cn("mt-2 block tracking-[-0.02em] tabular-nums", i ? "text-[1.5rem] max-md:text-[1.25rem]" : "text-[clamp(1.9rem,1.4rem+1.8vw,2.9rem)] leading-none max-md:text-[1.6rem]")}>{phone}</span>
                 </a>
               </li>
             ))}
