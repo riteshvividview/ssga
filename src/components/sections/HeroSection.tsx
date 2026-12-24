@@ -24,7 +24,7 @@ function HeroOverlay() {
     const phone = window.matchMedia("(max-width: 767px)").matches;
     const layers: [string, number][] = [["[data-l1]", -320], ["[data-l2]", -220], ["[data-l3]", -130], ["[data-l4]", -60]];
     if (!phone) layers.forEach(([sel, y]) => tl.to(q(sel), { y, ease: "none", duration: 0.9 }, 0));
-    tl.to(q("[data-intro]"), { autoAlpha: 0, filter: "blur(6px)", stagger: 0.03, duration: 0.25 }, phone ? 0.3 : 0.55).to(q("[data-scrim]"), { autoAlpha: 0, duration: 0.3 }, 0.6);
+    tl.to(q("[data-intro]"), phone ? { autoAlpha: 0, stagger: 0.02, duration: 0.2 } : { autoAlpha: 0, filter: "blur(6px)", stagger: 0.03, duration: 0.25 }, phone ? 0.3 : 0.55).to(q("[data-scrim]"), { autoAlpha: 0, duration: 0.3 }, 0.6);
     // the soft edge under the portrait only comes in as the section leaves
     tl.to(q("[data-fade]"), { autoAlpha: 1, duration: 0.25 }, 0.7);
   });

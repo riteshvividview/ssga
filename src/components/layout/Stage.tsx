@@ -91,7 +91,7 @@ export function Stage({ id, label, length = 1, flow, progress: driven, Scene, fa
 
   return (
     <section ref={track} id={id} aria-label={label} data-tone={tone} data-tone-early={toneEarly ? "" : undefined} className="relative" style={flow ? undefined : { height: `${length * 100}svh` }}>
-      <div className={cn("sticky top-0 h-svh overflow-hidden", className)}>
+      <div className={cn("sticky top-0 h-svh overflow-hidden max-md:h-lvh", className)}>
         {backdrop && <div className="pointer-events-none absolute inset-0">{backdrop}</div>}
         <div className={cn("absolute inset-0", edges === "both" ? "stage-mask" : edges === "bottom" ? "stage-mask-bottom" : undefined)}>
           {render3D && lost && <div className="absolute inset-0">{fallback}</div>}
