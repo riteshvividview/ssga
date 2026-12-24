@@ -85,7 +85,7 @@ export function TeacherTraining() {
   return (
     <>
       <section data-tone="#16241b" data-no-split aria-labelledby="t-title" className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-[#16241b] text-white">
-        <Image src="/images/inner-balance/grove-devotees.webp" alt="Seekers gathered under the trees of the Ashram" fill priority sizes="100vw" className="object-cover" />
+        <Image src="/images/yoga/yttp-hero.webp" alt="A yoga class seated in meditation on red durries under the trees of the Ashram" fill priority sizes="100vw" className="object-cover object-[60%_60%]" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(14,24,18,0.95)_0%,rgba(14,24,18,0.7)_40%,rgba(14,24,18,0.15)_75%)]" />
         <div className={cn(X, "pt-40 pb-[clamp(2.5rem,8svh,5rem)]")}>
           <div className={WRAP}>
@@ -123,7 +123,7 @@ export function TeacherTraining() {
                 {p.text.map((t) => (
                   <p key={t} className="mt-2 max-w-[36rem] leading-[1.7]">{t}</p>
                 ))}
-                <a href={p.href} className="mt-3 inline-block border-b border-[#2f6a45] pb-0.5 font-label text-sm tracking-[0.18em] text-[#2f6a45] uppercase">{p.link} <span aria-hidden>→</span></a>
+                {"href" in p && <a href={p.href} className="mt-3 inline-block border-b border-[#2f6a45] pb-0.5 font-label text-sm tracking-[0.18em] text-[#2f6a45] uppercase">{p.link} <span aria-hidden>→</span></a>}
               </li>
             ))}
           </ol>
@@ -138,7 +138,7 @@ export function TeacherTraining() {
               <h2 className="mt-5 text-[1.5rem] leading-tight!">{p.name}</h2>
               <p className="mt-1 text-[#8a5a12]">{p.role}</p>
               <p className="mx-auto mt-3 max-w-[22rem] leading-[1.7]">{p.text}</p>
-              <a href={p.link[1]} {...(p.link[1].startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} aria-label={`Know more: ${p.name}`} className="mt-3 inline-block underline underline-offset-4">{p.link[0]}</a>
+              {"link" in p && <a href={p.link[1]} aria-label={`Know more: ${p.name}`} className="mt-3 inline-block underline underline-offset-4">{p.link[0]}</a>}
             </li>
           ))}
         </ul>

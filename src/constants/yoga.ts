@@ -37,13 +37,13 @@ export const TEACHER = {
   embark: { title: "Embark on your journey of inner exploration", text: "Take a decision , make a difference , get trained with us , explore the below links for more details on what YTTP @ SGA offers & it’s benefits ." },
   paths: [
     { name: "Get Certified in Yoga", text: ["Come & immerse in yogic lifestyle, get established through firm discipline that promotes physical, mental, emotional & spiritual growth ,", "A 200 hours YTTP course awaits you."], link: "Explore YTTP", href: YOGA_ROUTES.certification },
-    { name: "Curriculum", text: ["Goal of YTTP is to enable an individual to impart the yoga experience to anyone with the ease, perfection & personal discipline."], link: "Explore Curriculum", href: YOGA_ROUTES.curriculum },
-    { name: "Added Attraction", text: ["Synch with nature through Trees – SGA’s VSK & Plug In programs offer you the tools to connect with nature & heal thyself."], link: "Explore attraction", href: YOGA_ROUTES.attraction },
+    { name: "Curriculum", text: ["Goal of YTTP is to enable an individual to impart the yoga experience to anyone with the ease, perfection & personal discipline."] },
+    { name: "Added Attraction", text: ["Synch with nature through Trees – SGA’s VSK & Plug In programs offer you the tools to connect with nature & heal thyself."] },
   ],
   people: [
     { name: "Sadguru Sai Kumarji", role: "Our Master", text: "An epitome of love & service , the founder of unique Kriya technique of syncing with nature through trees the ‘Vriksha Swasa Kriya’.", image: "/images/our-master/sadguruji-among-leaves.jpg", link: ["Know more", "/our-master"] },
-    { name: "Srikeerthi Ma", role: "Direct Disciple of Sadguru Sai Kumarji", text: "Conducts various meditation workshops & Health oriented holistic wellness programs at SGA.", image: `${YOGA_DIR}srikeerthi-ma.webp`, link: ["Know more", "/uttaradhikari"] },
-    { name: "Srinivas Pulluri", role: "Yoga Teacher", text: "Student of Pujya Swami Dayananda Saraswati is traditional yoga teacher & dedicated his life in teaching yoga round the globe since 20 years.", image: `${YOGA_DIR}srinivas-pulluri.webp`, link: ["Know more", "https://www.yogaalliance.org/TeacherPublicProfile?tid=182867"] },
+    { name: "Srikeerthi Ma", role: "Uttaradhikari - Sai Geetha Ashram", text: "Conducts various meditation workshops & Health oriented holistic wellness programs at SGA.", image: `${YOGA_DIR}srikeerthi-ma.webp`, link: ["Know more", "/uttaradhikari"] },
+    { name: "Srinivas Pulluri", role: "Yoga Teacher", text: "Student of Pujya Swami Dayananda Saraswati is traditional yoga teacher & dedicated his life in teaching yoga round the globe since 20 years.", image: `${YOGA_DIR}srinivas-pulluri.webp` },
   ],
 } as const;
 
