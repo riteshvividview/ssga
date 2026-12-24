@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
  * Pieces shared by the Inner Balance page and its sub-pages. The page itself is in InnerBalance.tsx.
  */
 export const LABEL = "font-label text-xs tracking-[0.34em] uppercase";
-export const PAD = "py-[clamp(3rem,9svh,7rem)]";
+export const PAD = "py-[clamp(3rem,9svh,7rem)] max-md:py-12";
 
 export const Button = ({ href, children, dark, newTab }: { href: string; children: React.ReactNode; dark?: boolean; newTab?: boolean }) => (
   <a

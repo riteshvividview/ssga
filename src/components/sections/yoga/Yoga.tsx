@@ -58,7 +58,7 @@ export function YogaHub() {
                 <div className="overflow-hidden rounded-t-full rounded-b-2xl">
                   <Image src={c.image} alt={c.alt} width={768} height={1000} priority={i === 0} sizes="(min-width: 768px) 26rem, 92vw" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
-                <h3 className="mt-6 text-[1.7rem] leading-tight! tracking-[-0.02em] text-[#b4561b]">{c.name}</h3>
+                <h3 className="mt-6 text-[1.7rem] max-md:text-[1.45rem] leading-tight! tracking-[-0.02em] text-[#b4561b]">{c.name}</h3>
                 <p className="mx-auto mt-2 max-w-[20rem] leading-relaxed">{c.text}</p>
                 <a href={c.href} aria-label={`Read more: ${c.name}`} className={cn(PILL, "mt-5 bg-[#b4561b] text-white after:absolute after:inset-0 hover:bg-[#8f4213]")}>
                   Read more <span aria-hidden>→</span>
@@ -91,7 +91,7 @@ export function TeacherTraining() {
           <div className={WRAP}>
             <Back to={YOGA_ROUTES.hub}>Yoga</Back>
             <h1 id="t-title" className={cn(H1, "mt-6 max-w-[13em]")}>{TEACHER.name}</h1>
-            <p className="mt-4 font-serif text-[1.3rem] text-[#f1d9a4] italic">{TEACHER.lead}</p>
+            <p className="mt-4 font-serif text-[1.3rem] text-[#f1d9a4] italic max-md:text-[1.1rem]">{TEACHER.lead}</p>
             <p className="mt-2 text-white/85">{TEACHER.sub}</p>
             <a href={YOGA_ROUTES.register} className={cn(PILL, "mt-7 bg-[#f1d9a4] text-[#16241b] hover:bg-white")}>Registration <span aria-hidden>→</span></a>
           </div>
@@ -100,8 +100,8 @@ export function TeacherTraining() {
 
       <section data-tone="#f4f0e2" aria-label="About the training" className={cn(X, PAD, "bg-[#f4f0e2] text-[#16241b]")}>
         <div className={cn(WRAP, "max-w-[56rem] text-center")}>
-          <p className="text-[clamp(1.15rem,1rem+0.7vw,1.5rem)] leading-[1.7] text-pretty">{TEACHER.text}</p>
-          <p className="mt-6 font-serif text-[1.3rem] text-[#8a5a12] italic">{TEACHER.after}</p>
+          <p className="text-[clamp(1.15rem,1rem+0.7vw,1.5rem)] leading-[1.7] text-pretty max-md:text-base max-md:leading-[1.65]">{TEACHER.text}</p>
+          <p className="mt-6 font-serif text-[1.3rem] text-[#8a5a12] italic max-md:text-[1.1rem]">{TEACHER.after}</p>
           <div className="mt-8 flex justify-center gap-6">
             <Image src={`${YOGA_DIR}ryt-200.webp`} alt="Registered Yoga Teacher, RYT 200, Yoga Alliance" width={225} height={225} className="size-24 rounded-full" />
             <Image src={`${YOGA_DIR}threesandhya.webp`} alt="Threesandya Yogalaya" width={225} height={225} className="size-24 rounded-full" />
@@ -119,7 +119,7 @@ export function TeacherTraining() {
             {TEACHER.paths.map((p, i) => (
               <li key={p.name} className="relative pb-10 pl-10 last:pb-0">
                 <span aria-hidden className="absolute top-0 left-0 grid size-11 -translate-x-1/2 place-items-center rounded-full bg-[#2f6a45] font-display text-lg text-white">{i + 1}</span>
-                <h3 className="text-[1.7rem] leading-[1.25]! tracking-[-0.02em]">{p.name}</h3>
+                <h3 className="text-[1.7rem] max-md:text-[1.4rem] leading-[1.25]! tracking-[-0.02em]">{p.name}</h3>
                 {p.text.map((t) => (
                   <p key={t} className="mt-2 max-w-[36rem] leading-[1.7]">{t}</p>
                 ))}

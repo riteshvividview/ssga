@@ -39,7 +39,7 @@ export const EVENTS: AshramEvent[] = [
     cta: { label: "Explore the celebration", href: "/festivals/chetana" },
     contact: "+91 90953 83940",
     motif: "pot",
-    image: "evChetna",
+    image: "evChetnaHome",
   },
   {
     id: "dhwani",

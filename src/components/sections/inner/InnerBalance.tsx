@@ -29,12 +29,12 @@ export function Opening() {
   const hero = HEROES[HERO];
   return (
     <section data-tone={IB_TONES.sea} data-no-split aria-labelledby="ib-title" className="relative flex h-svh min-h-[34rem] flex-col justify-end overflow-hidden bg-[#0f2b33] text-white">
-      <Image src={`${DIR}${hero.file}`} alt={hero.alt} fill priority sizes="(max-aspect-ratio: 5/3) 166vh, 100vw" className={cn("object-cover", hero.position)} />
+      <Image src={`${DIR}${hero.file}`} alt={hero.alt} fill priority sizes="(max-aspect-ratio: 5/3) 166vh, 100vw" className={cn("object-cover", hero.position, "max-md:object-[68%_55%]")} />
       <div aria-hidden className={cn("absolute inset-0", hero.shade)} />
       <div className="relative px-[var(--space-gutter)] pb-[clamp(2.5rem,8svh,5rem)]">
         <div className={WRAP}>
           <h1 id="ib-title" className="font-label! text-sm tracking-[0.34em]! text-[#f3dca8] uppercase sm:text-base">{IB_PAGE.title}</h1>
-          <p className="mt-4 max-w-[24em] font-display text-[clamp(1.6rem,1.1rem+2.1vw,3.1rem)] leading-[1.18] tracking-[-0.02em] text-balance">{IB_PAGE.question}</p>
+          <p className="mt-4 max-w-[24em] font-display text-[clamp(1.6rem,1.1rem+2.1vw,3.1rem)] leading-[1.18] max-md:text-[1.45rem] tracking-[-0.02em] text-balance">{IB_PAGE.question}</p>
         </div>
       </div>
     </section>
@@ -108,7 +108,7 @@ export function ShwasaDhyana() {
           <Image src={`${DIR}sadguru-meditation.webp`} alt="Sadguru seated in meditation by a lake, mountains behind" width={673} height={638} sizes="(min-width: 768px) 40rem, 92vw" className="w-full rounded-[1.25rem] object-cover" />
           <div>
             <h3 className={TITLE}>{shwasa.name}</h3>
-            <p className="mt-4 font-serif text-[clamp(1.15rem,1.05rem+0.5vw,1.45rem)] leading-snug text-[#96661c] italic">{shwasa.line}</p>
+            <p className="mt-4 font-serif text-[clamp(1.15rem,1.05rem+0.5vw,1.45rem)] leading-snug max-md:text-[1.05rem] text-[#96661c] italic">{shwasa.line}</p>
             <div className="mt-5 space-y-4">
               {shwasa.paras.map((p) => (
                 <p key={p} className={READ}>{p}</p>
@@ -196,8 +196,8 @@ export function GuidelineGroups({ register, tone = IB_TONES.pearl }: { register:
                 </span>
               </summary>
               <ul className="list-disc space-y-2 pb-6 pl-5 leading-relaxed text-[#0f2b33]/85 marker:text-[#b07d2a]">
-                {rules.map((r) => (
-                  <li key={r}>{r}</li>
+                {rules.map((r, k) => (
+                  <li key={k}>{r}</li>
                 ))}
               </ul>
             </details>

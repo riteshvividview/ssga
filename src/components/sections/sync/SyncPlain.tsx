@@ -8,10 +8,10 @@ import { cn } from "@/lib/cn";
  * section has its own solid background.
  */
 export const SYNC_PLAIN_TONES = { leaf: "#1f3b2a", cream: "#f4efd8", sand: "#e9e1c3" } as const;
-const SECTION = "relative px-[var(--space-gutter)] py-[clamp(3.5rem,9svh,6rem)] text-[#17301f]";
+const SECTION = "relative px-[var(--space-gutter)] py-[clamp(3.5rem,9svh,6rem)] text-[#17301f] max-md:py-12";
 const WRAP = "mx-auto max-w-[80rem]";
 const TITLE = "text-[clamp(2.1rem,1.4rem+2.8vw,4rem)] leading-[1.05]! tracking-[-0.03em] text-balance";
-const READ = "text-[1.08rem] leading-[1.75] text-pretty";
+const READ = "text-[1.08rem] leading-[1.75] text-pretty max-md:text-base max-md:leading-[1.65]";
 const BUTTON = "inline-flex items-center gap-3 rounded-full bg-[#17301f] px-7 py-3 font-label text-sm tracking-[0.18em] text-[#f4efd8] uppercase transition-colors hover:bg-[#2f6a45]";
 
 export function SyncOpening() {
@@ -25,7 +25,7 @@ export function SyncOpening() {
             <span className="block">{SYNC_INTRO.title[0]}</span>
             <span className="block font-serif tracking-[-0.02em] text-[#f6e2a8] italic">{SYNC_INTRO.title[1]}</span>
           </h1>
-          <p className="mt-6 max-w-[36rem] font-serif text-[clamp(1.2rem,1rem+0.7vw,1.6rem)] leading-snug text-[#fffaf0]/90 italic">
+          <p className="mt-6 max-w-[36rem] font-serif text-[clamp(1.2rem,1rem+0.7vw,1.6rem)] max-md:text-[1.1rem] leading-snug text-[#fffaf0]/90 italic">
             {SYNC_INTRO.lines.map((l) => (
               <span key={l} className="block">{l}</span>
             ))}
@@ -52,7 +52,7 @@ export function VskWay() {
             <h3 className="text-[clamp(1.5rem,1.2rem+1.2vw,2.2rem)] leading-[1.1] tracking-[-0.02em]">{SYNC_HUB.plugTitle}</h3>
             <div className="mt-5 space-y-5">
               {SYNC_HUB.plug.map((t, i) => (
-                <p key={t} className={i ? READ : "font-display text-[clamp(1.2rem,1.05rem+0.7vw,1.6rem)] leading-[1.3] tracking-[-0.015em] text-balance"}>{t}</p>
+                <p key={t} className={i ? READ : "font-display text-[clamp(1.2rem,1.05rem+0.7vw,1.6rem)] max-md:text-[1.1rem] leading-[1.3] tracking-[-0.015em] text-balance"}>{t}</p>
               ))}
             </div>
           </div>

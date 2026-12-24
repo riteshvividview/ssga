@@ -32,11 +32,14 @@ export function SdkBreath() {
   const ref = useRef<HTMLElement>(null);
   useIntro(ref);
   return (
-    <section ref={ref} data-tone={IB_TONES.deep} aria-label={SDK.name} className="relative h-svh min-h-[36rem] overflow-hidden bg-[#08161c] text-[#dfe9e7]">
-      <Image src="/images/inner-balance/sdk-breath.webp" alt="A figure meditating under a tree in the morning light, breath flowing around them" fill priority sizes="(max-aspect-ratio: 16/9) 177vh, 100vw" className="object-cover object-[50%_45%]" />
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_right,rgba(8,22,28,0.85)_0%,rgba(8,22,28,0.45)_45%,rgba(8,22,28,0)_75%)]" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[24svh] bg-gradient-to-t from-[#08161c] to-transparent" />
-      <div className={cn("relative mx-auto flex h-full max-w-[96rem] flex-col justify-center", GUTTER)}>
+    <section ref={ref} data-tone={IB_TONES.deep} aria-label={SDK.name} className="relative h-svh min-h-[36rem] overflow-hidden bg-[#08161c] text-[#dfe9e7] max-md:h-auto max-md:min-h-0">
+      {/* phones: the photo is a block of its own and the title sits below it, never over the figure */}
+      <div className="absolute inset-0 max-md:relative max-md:h-[68svh]">
+        <Image src="/images/inner-balance/sdk-breath.webp" alt="A figure meditating under a tree in the morning light, breath flowing around them" fill priority sizes="(max-aspect-ratio: 16/9) 177vh, 100vw" className="object-cover object-[50%_45%]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_right,rgba(8,22,28,0.85)_0%,rgba(8,22,28,0.45)_45%,rgba(8,22,28,0)_75%)] max-md:hidden" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-[24svh] bg-gradient-to-t from-[#08161c] to-transparent max-md:h-[16svh]" />
+      </div>
+      <div className={cn("relative mx-auto flex h-full max-w-[96rem] flex-col justify-center max-md:-mt-6 max-md:pb-12", GUTTER)}>
         <p className={cn(LABEL, "text-[#e8c27a]")}>Inner Balance · II</p>
         <h1 data-no-split className="mt-6 max-w-[12ch] font-display text-[clamp(2.4rem,1.2rem+4vw,5.6rem)] leading-[1.02]! tracking-[-0.035em]">{SDK.name}</h1>
         <p className="mt-5 font-serif text-[clamp(1.15rem,1rem+0.7vw,1.6rem)] text-[#dfe9e7]/75 italic">{SDK.dimension}</p>
@@ -71,7 +74,7 @@ export function SdkInitiation() {
   return (
     <section ref={ref} data-tone={IB_TONES.pearl} aria-label="The initiation" className={cn("relative bg-[#eef0ea] text-[#0f2b33]", GUTTER)}>
       <div className={cn("mx-auto max-w-[96rem]", PAD)}>
-        <p className="max-w-[52rem] font-serif text-[clamp(1.35rem,1rem+1.2vw,2.2rem)] leading-[1.4] italic">
+        <p className="max-w-[52rem] font-serif text-[clamp(1.35rem,1rem+1.2vw,2.2rem)] leading-[1.4] italic max-md:text-[1.15rem]">
           <You text={SDK.initiation} light />
         </p>
         <ol data-cleanings className="relative mt-[clamp(3rem,8svh,5rem)] grid gap-px md:grid-cols-4">
@@ -100,8 +103,9 @@ export function SdkHandInHand() {
     () => {
       if (still()) return;
       const st = { trigger: ref.current, start: "top 75%", end: "center 45%", scrub: true };
-      gsap.fromTo("[data-c-left]", { x: -70 }, { x: 0, ease: "none", scrollTrigger: st });
-      gsap.fromTo("[data-c-right]", { x: 70 }, { x: 0, ease: "none", scrollTrigger: st });
+      const off = window.innerWidth < 768 ? 22 : 70; // phones: the circles stay inside the screen
+      gsap.fromTo("[data-c-left]", { x: -off }, { x: 0, ease: "none", scrollTrigger: st });
+      gsap.fromTo("[data-c-right]", { x: off }, { x: 0, ease: "none", scrollTrigger: st });
       gsap.fromTo("[data-c-meet]", { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { ...st, start: "top 45%" } });
     },
     { scope: ref },
@@ -109,7 +113,7 @@ export function SdkHandInHand() {
   return (
     <section ref={ref} data-tone={IB_TONES.pearl} aria-label="Contemplation and meditation" className={cn("relative bg-[#eef0ea] text-[#0f2b33]", GUTTER)}>
       <div className={cn("mx-auto grid max-w-[96rem] items-center gap-12 md:grid-cols-12", PAD)}>
-        <svg viewBox="-200 -110 400 220" aria-hidden className="w-full md:col-span-6">
+        <svg viewBox="-200 -110 400 220" aria-hidden className="w-full max-md:mx-auto max-md:w-[88%] md:col-span-6">
           <g data-c-left>
             <circle cx="-55" r="95" fill="#3b7480" fillOpacity="0.08" stroke="#3b7480" strokeWidth="1" />
             <text x="-95" y="5" textAnchor="middle" className="fill-[#3b7480] font-label text-[11px] tracking-[0.3em] uppercase">Contemplation</text>
@@ -137,7 +141,7 @@ export function SdkRetreat() {
           <p className={cn(LABEL, "text-[#e8c27a]")}>{SDK.duration[0]}</p>
           <p className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <span className="font-display text-[clamp(6rem,3rem+12vw,15rem)] leading-[0.8] tracking-[-0.06em] text-[#e8c27a]">3.5</span>
-            <span className="max-w-[22rem] font-serif text-[clamp(1.3rem,1rem+1vw,1.9rem)] leading-tight italic">{SDK.duration[1].replace(/^3\.5\s*/, "")}</span>
+            <span className="max-w-[22rem] font-serif text-[clamp(1.3rem,1rem+1vw,1.9rem)] leading-tight italic max-md:text-[1.15rem]">{SDK.duration[1].replace(/^3\.5\s*/, "")}</span>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-6 md:col-span-5 md:justify-end">
@@ -264,10 +268,10 @@ export function HmkTattvam() {
             <TattvamLight />
           </div>
         </div>
-        <div className="relative mx-auto max-w-[44rem] rounded-[2rem] bg-[#fbf7ee]/75 px-6 py-10 backdrop-blur-sm">
-          <h2 data-no-split className="overflow-visible pb-[0.08em] font-serif text-[clamp(3rem,1.6rem+4.4vw,6.4rem)] leading-[1.02] tracking-[-0.02em] italic">{HMK.tattvam.title}</h2>
+        <div className="relative mx-auto max-w-[44rem] rounded-[2rem] bg-[#fbf7ee]/75 px-6 py-10 backdrop-blur-sm max-md:px-4 max-md:py-6">
+          <h2 data-no-split className="overflow-visible pb-[0.08em] font-serif text-[clamp(3rem,1.6rem+4.4vw,6.4rem)] leading-[1.02] max-md:text-[2.4rem] tracking-[-0.02em] italic">{HMK.tattvam.title}</h2>
           <p className={cn(READ, "mt-6 text-[#2a1d0c]/80")}>{TAT_BODY}</p>
-          <p data-no-split className="mt-8 font-serif text-[clamp(1.35rem,1rem+1.1vw,2.1rem)] leading-[1.3] text-[#6b4a12] italic">{TAT_LAST}</p>
+          <p data-no-split className="mt-8 max-md:mt-6 font-serif text-[clamp(1.35rem,1rem+1.1vw,2.1rem)] leading-[1.3] max-md:text-[1.15rem] text-[#6b4a12] italic">{TAT_LAST}</p>
         </div>
       </div>
     </section>
@@ -282,7 +286,7 @@ export function HmkRetreat() {
           <p className={cn(LABEL, "text-[#e8c27a]")}>{HMK.retreat.title}</p>
           <p className="mt-6 flex items-baseline gap-5">
             <span className="font-display text-[clamp(6rem,3rem+12vw,15rem)] leading-[0.8] tracking-[-0.06em] text-[#e8c27a]">14</span>
-            <span className="max-w-[22rem] font-serif text-[clamp(1.3rem,1rem+1vw,1.9rem)] leading-tight italic">{HMK.retreat.text}</span>
+            <span className="max-w-[22rem] font-serif text-[clamp(1.3rem,1rem+1vw,1.9rem)] leading-tight italic max-md:text-[1.15rem]">{HMK.retreat.text}</span>
           </p>
           <p className="mt-6 text-sm text-[#dfe9e7]/65">{HMK.retreat.note}</p>
         </div>

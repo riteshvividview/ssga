@@ -12,10 +12,10 @@ import { cn } from "@/lib/cn";
  */
 const X = "relative px-[var(--space-gutter)]";
 const WRAP = "mx-auto max-w-[76rem]";
-const PAD = "py-[clamp(3.5rem,10svh,6.5rem)]";
+const PAD = "py-[clamp(3.5rem,10svh,6.5rem)] max-md:py-10";
 const H2 = "font-display text-[clamp(1.8rem,1.3rem+1.8vw,2.8rem)] leading-[1.1] tracking-[-0.02em] text-balance";
 const LABEL = "font-label text-[0.7rem] uppercase tracking-[0.26em]";
-const READ = "text-[1.06rem] leading-[1.8] text-pretty";
+const READ = "text-[1.06rem] leading-[1.8] text-pretty max-md:text-base max-md:leading-[1.65]";
 
 const SDNY = { slug: "sarva-dosha", name: "Sarva Dosha Nivarana Mahayajnam", image: "evSdny" as ImageKey, href: "/sarva-dosha" };
 const ALL = [...FESTIVAL_PAGES.map((f) => ({ slug: f.slug, name: f.name, image: f.image, href: `/festivals/${f.slug}` })), SDNY];
@@ -140,7 +140,7 @@ function Heading({ f }: { f: FestivalPage }) {
 function Verse({ f }: { f: FestivalPage }) {
   return (
     <figure className="rounded-[1.75rem] px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(2rem,5vw,3.25rem)] text-center text-ivory" style={{ background: f.tone.deep }}>
-      <blockquote lang="sa" className="whitespace-pre-line text-[clamp(1.25rem,1rem+1vw,1.85rem)] leading-[1.7]" style={{ color: f.tone.accent }}>
+      <blockquote lang="sa" className="whitespace-pre-line text-[clamp(1.25rem,1rem+1vw,1.85rem)] leading-[1.7] max-md:text-[1.1rem]" style={{ color: f.tone.accent }}>
         {f.verse.sanskrit}
       </blockquote>
       {f.verse.source && <figcaption className={cn(LABEL, "mt-4 text-ivory/60")}>— {f.verse.source}</figcaption>}

@@ -6,11 +6,11 @@ import { cn } from "@/lib/cn";
 
 const DIR = "/images/our-master/";
 const HALF = "(min-width: 768px) 45vw, 92vw";
-const SECTION = "relative px-[var(--space-gutter)] pb-[clamp(4rem,12svh,7.5rem)] text-[#3a2a1c]";
-const ROW = "mx-auto grid max-w-[80rem] items-center gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-10 md:grid-cols-2";
-const TITLE = "text-[clamp(2rem,1.4rem+2.2vw,3.4rem)] leading-[1.1]! tracking-[-0.025em] text-balance text-[#7a3413]";
-const LINE = "font-display text-[clamp(1.25rem,1.05rem+0.85vw,1.75rem)] leading-[1.4] tracking-[-0.012em] text-pretty text-[#7a3413]";
-const READ = "text-[clamp(1.02rem,0.97rem+0.28vw,1.18rem)] leading-[1.65] text-pretty";
+const SECTION = "relative px-[var(--space-gutter)] pb-[clamp(4rem,12svh,7.5rem)] text-[#3a2a1c] max-md:pb-12";
+const ROW = "mx-auto grid max-w-[80rem] items-center gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-10 max-md:gap-y-7 md:grid-cols-2";
+const TITLE = "text-[clamp(2rem,1.4rem+2.2vw,3.4rem)] leading-[1.1]! tracking-[-0.025em] text-balance text-[#7a3413] max-md:text-[1.8rem]";
+const LINE = "font-display text-[clamp(1.25rem,1.05rem+0.85vw,1.75rem)] leading-[1.4] tracking-[-0.012em] text-pretty text-[#7a3413] max-md:text-[1.12rem] max-md:leading-[1.5]";
+const READ = "text-[clamp(1.02rem,0.97rem+0.28vw,1.18rem)] max-md:text-base leading-[1.65] text-pretty";
 const PICTURE = "w-full rounded-[0.4rem] object-cover";
 
 const Text = ({ lines, className }: { lines: readonly string[]; className?: string }) => (
@@ -24,12 +24,12 @@ const Text = ({ lines, className }: { lines: readonly string[]; className?: stri
 /** Name, verse and portrait. No text motion here, so nothing is empty when the page opens. */
 export function MasterSection() {
   return (
-    <section id="master" data-tone={MASTER_TONES.paper} data-no-split aria-labelledby="master-title" className={cn(SECTION, "pt-[clamp(7.5rem,17svh,10rem)]")}>
+    <section id="master" data-tone={MASTER_TONES.paper} data-no-split aria-labelledby="master-title" className={cn(SECTION, "pt-[clamp(7.5rem,17svh,10rem)] max-md:pt-28")}>
       <div className={ROW}>
         <div>
-          <h1 id="master-title" className="text-[clamp(2.8rem,1.8rem+3.6vw,5rem)] leading-none! tracking-[-0.035em] text-[#7a3413]">Our Master</h1>
+          <h1 id="master-title" className="text-[clamp(2.8rem,1.8rem+3.6vw,5rem)] leading-none! tracking-[-0.035em] text-[#7a3413] max-md:text-[2.4rem]">Our Master</h1>
           <Eyebrow className="mt-5 text-earth">{SITE.founder}</Eyebrow>
-          <blockquote className="mt-9 space-y-2 border-l border-[#7a3413]/30 pl-5 font-serif text-[clamp(1rem,0.8rem+0.42vw,1.15rem)] leading-[1.55] text-balance italic">
+          <blockquote className="mt-9 max-md:mt-6 space-y-2 border-l border-[#7a3413]/30 pl-5 font-serif text-[clamp(1rem,0.8rem+0.42vw,1.15rem)] leading-[1.55] text-balance italic">
             {SHLOKA.map((line, i) => (
               <p key={line}>
                 {i === 0 && "“"}
@@ -69,11 +69,11 @@ export function UnseenHandSection() {
         </div>
         <Image src={`${DIR}boy-under-stars.jpg`} alt="" width={1122} height={1402} sizes={HALF} className={cn(PICTURE, "max-md:aspect-[4/3] max-md:object-bottom md:max-h-[84svh] md:object-bottom")} />
       </div>
-      <div className={cn(ROW, "mt-[clamp(3.5rem,10svh,6rem)]")}>
+      <div className={cn(ROW, "mt-[clamp(3.5rem,10svh,6rem)] max-md:mt-10")}>
         <Image src={`${DIR}unseen-hand-painting.jpg`} alt="Painting: the Maha Yogi seated against the fruiting tree, the young Sai Kumar before him with folded hands" width={1800} height={1328} sizes={HALF} className={cn(PICTURE, "max-md:order-last")} />
         <Text lines={[...tree, ...test]} />
       </div>
-      <div className={cn(ROW, "mt-[clamp(3rem,8svh,5rem)] items-start!")}>
+      <div className={cn(ROW, "mt-[clamp(3rem,8svh,5rem)] items-start! max-md:mt-10")}>
         <Text lines={touch} />
         <Text lines={grace} />
       </div>
@@ -103,7 +103,7 @@ export function ForestSection() {
           </li>
         ))}
       </ul>
-      <div className={cn(ROW, "mt-[clamp(4rem,12svh,7.5rem)]")}>
+      <div className={cn(ROW, "mt-[clamp(4rem,12svh,7.5rem)] max-md:mt-10")}>
         <Image src={`${DIR}the-tree-master-book.jpg`} alt="The book The Tree Master" width={1254} height={1254} sizes={HALF} className={cn(PICTURE, "md:max-h-[64svh]")} />
         <div>
           <p className={READ}>{BOOK.lead}</p>
@@ -123,12 +123,12 @@ export function AshramsSection() {
   ] as const;
   return (
     <section id="ashrams" data-tone={MASTER_TONES.paper} aria-label="The two ashrams" className={SECTION}>
-      <div className="mx-auto grid max-w-[80rem] gap-x-[clamp(2rem,4vw,4rem)] gap-y-14 md:grid-cols-2">
+      <div className="mx-auto grid max-w-[80rem] gap-x-[clamp(2rem,4vw,4rem)] gap-y-14 max-md:gap-y-10 md:grid-cols-2">
         {list.map(([year, { name, text }, file, alt, w, h, at]) => (
           <article key={year}>
             <Image src={DIR + file} alt={alt} width={w} height={h} sizes="(min-width: 768px) 65vw, 130vw" className={cn(PICTURE, "aspect-[8/5]", at)} />
             <p aria-hidden className="mt-6 font-display text-[clamp(1.4rem,1.2rem+0.8vw,1.9rem)] leading-none text-earth">{year}</p>
-            <h2 className="mt-3 text-[clamp(1.4rem,1.2rem+0.9vw,2rem)] leading-[1.2]! text-balance text-[#7a3413]">{name}</h2>
+            <h2 className="mt-3 text-[clamp(1.4rem,1.2rem+0.9vw,2rem)] max-md:text-[1.3rem] leading-[1.2]! text-balance text-[#7a3413]">{name}</h2>
             <p className={cn(READ, "mt-4")}>{text}</p>
           </article>
         ))}

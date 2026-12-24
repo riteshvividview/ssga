@@ -32,7 +32,7 @@ export function Welcome() {
   return (
     <section data-tone={HW_TONES.cream} data-no-split aria-labelledby="hw-title" className="bg-[#fdfbf8] px-[var(--space-gutter)] pt-[clamp(7rem,15svh,8.5rem)] text-white">
       <div className={cn(WRAP, "relative flex min-h-[min(66svh,38rem)] items-center overflow-hidden rounded-[1.75rem] bg-[#301003]")}>
-        <Image src={`${DIR}tct-hero.webp`} alt="" fill priority sizes="(min-width: 80rem) 80rem, 100vw" className="object-cover object-[72%_50%]" />
+        <Image src={`${DIR}tct-hero.webp`} alt="" fill priority sizes="(min-width: 80rem) 80rem, 100vw" className="object-cover object-[72%_50%] max-md:object-[8%_50%]" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(32,11,2,0.86)_0%,rgba(32,11,2,0.62)_45%,rgba(32,11,2,0.08)_80%)] max-md:bg-[rgba(32,11,2,0.62)]" />
         <div className="relative max-w-[40rem] p-[clamp(1.5rem,5vw,4rem)]">
           <p className={cn(script.className, "text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] text-[#f0cf96]")}>The Curing Tree</p>
