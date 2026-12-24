@@ -21,15 +21,15 @@ export function VisitSection() {
       {/* the same mist, from the Seva ground into the forest */}
       <CloudSeam className="pointer-events-none absolute left-0 top-0 h-[22svh] w-full" />
 
-      <div className="relative px-[var(--space-gutter)] pt-[10svh] pb-14">
-      <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-12">
+      <div className="relative px-[var(--space-gutter)] pt-[10svh] pb-14 max-md:pt-[8svh] max-md:pb-8">
+      <div className="mx-auto grid max-w-7xl gap-14 max-md:gap-9 md:grid-cols-12">
         <div className="md:col-span-5">
           <div data-reveal><Eyebrow className="text-gold-soft">VI · Visit</Eyebrow></div>
-          <h2 data-reveal className="mt-5 font-display text-[length:var(--text-h1)] font-light leading-none">
+          <h2 data-reveal className="mt-5 font-display text-[length:var(--text-h1)] font-light leading-none max-md:text-[2.1rem]">
             Come, <em className="text-gold-soft">sit with us.</em>
           </h2>
-          <ul data-reveal className="mt-10 space-y-4 text-sm text-ivory/75">
-            <li className="flex gap-3"><FontAwesomeIcon icon={faLocationDot} className="mt-1 size-3.5 text-gold" />{SITE.address}</li>
+          <ul data-reveal className="mt-10 space-y-4 text-sm text-ivory/75 max-md:mt-6 max-md:space-y-3">
+            <li className="flex gap-3"><FontAwesomeIcon icon={faLocationDot} className="mt-1 size-3.5 shrink-0 text-gold" />{SITE.address}</li>
             <li className="flex gap-3"><FontAwesomeIcon icon={faPhone} className="mt-1 size-3.5 text-gold" /><a href="tel:+919491248247" className="hover:text-ivory">+91 94912 48247</a></li>
             <li className="flex gap-3"><FontAwesomeIcon icon={faEnvelope} className="mt-1 size-3.5 text-gold" /><a href="mailto:saigeethaashram@gmail.com" className="hover:text-ivory">saigeethaashram@gmail.com</a></li>
           </ul>
@@ -42,7 +42,7 @@ export function VisitSection() {
       </div>
 
       <footer className="border-t border-gold/15 px-[var(--space-gutter)] py-5 text-xs text-ivory/45">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 max-sm:flex-col max-sm:gap-3">
           <FooterBrand />
           <SocialLinks />
         </div>

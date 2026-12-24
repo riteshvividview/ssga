@@ -38,18 +38,18 @@ export function ServiceSection() {
   useReveal(ref);
 
   return (
-    <section ref={ref} id="seva" data-tone="#24110A" aria-label="Seva and contributions" className="relative overflow-hidden px-[var(--space-gutter)] pt-[9svh] pb-10 text-ivory">
+    <section ref={ref} id="seva" data-tone="#24110A" aria-label="Seva and contributions" className="relative overflow-hidden px-[var(--space-gutter)] pt-[9svh] pb-10 text-ivory max-md:pt-[7svh] max-md:pb-6">
       {/* soft mist between Utsava and Seva */}
       <CloudSeam className="pointer-events-none absolute left-0 top-0 h-[22svh] w-full" />
-      <p data-reveal className="relative mx-auto max-w-3xl text-center font-serif text-xl font-light italic leading-relaxed text-ivory/90 md:text-2xl">
+      <p data-reveal className="relative mx-auto max-w-3xl text-center font-serif text-xl font-light italic max-md:text-lg leading-relaxed text-ivory/90 md:text-2xl">
         Service is the simplest prayer. Every hand that serves at the Ashram becomes part of its offering.
       </p>
 
-      <div className="relative mx-auto mt-10 max-w-7xl space-y-14">
+      <div className="relative mx-auto mt-10 max-w-7xl space-y-14 max-md:mt-8 max-md:space-y-12">
         {ROWS.map((row, i) => {
           const flip = i % 2 === 1;
           return (
-            <div key={row.title} className="grid items-center gap-10 md:grid-cols-12">
+            <div key={row.title} className="grid items-center gap-10 max-md:gap-5 md:grid-cols-12">
               <div data-reveal className={`relative aspect-[3/2] overflow-hidden rounded-sm md:col-span-6 ${flip ? "md:order-2 md:col-start-7" : ""}`}>
                 <div data-speed="-6" className={`absolute inset-[-8%_0] grid gap-1.5 ${row.images.length > 1 ? "grid-cols-2 grid-rows-2" : ""}`}>
                   {row.images.map(([src, alt, pos], k) => (
@@ -60,14 +60,14 @@ export function ServiceSection() {
                 </div>
               </div>
               <div className={`md:col-span-5 ${flip ? "md:order-1 md:col-start-1 md:text-right" : "md:col-start-8"}`}>
-                <h2 data-reveal className="font-display text-[length:var(--text-h1)] font-light leading-none">{row.title}</h2>
-                <p data-reveal className="mt-3 font-serif text-xl italic text-gold-soft md:text-2xl">{row.line}</p>
-                <p data-reveal className={`mt-6 max-w-md text-sm leading-relaxed text-ivory/80 ${flip ? "md:ml-auto" : ""}`}>{row.body}</p>
-                <div data-reveal className="mt-8">
+                <h2 data-reveal className="font-display text-[length:var(--text-h1)] font-light leading-none max-md:text-[2.1rem]">{row.title}</h2>
+                <p data-reveal className="mt-3 font-serif text-xl italic text-gold-soft max-md:mt-2 max-md:text-lg md:text-2xl">{row.line}</p>
+                <p data-reveal className={`mt-6 max-md:mt-4 max-w-md text-sm leading-relaxed text-ivory/80 ${flip ? "md:ml-auto" : ""}`}>{row.body}</p>
+                <div data-reveal className="mt-8 max-md:mt-6">
                   <a
                     href={row.cta[1]}
                     {...(row.cta[1].startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className="inline-flex items-center gap-3 rounded-full border border-gold-soft/50 px-6 py-3 font-label text-xs uppercase tracking-[0.3em] text-ivory transition-colors hover:bg-gold-soft hover:text-[#1b140e]"
+                    className="inline-flex items-center gap-3 rounded-full border border-gold-soft/50 px-6 py-3 font-label text-xs uppercase tracking-[0.3em] text-ivory max-md:px-5 max-md:py-2.5 max-md:text-[0.68rem] max-md:tracking-[0.24em] transition-colors hover:bg-gold-soft hover:text-[#1b140e]"
                   >
                     {row.cta[0]} <span aria-hidden>→</span>
                   </a>

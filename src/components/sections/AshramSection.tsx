@@ -49,11 +49,11 @@ export function AshramSection() {
       data-tone="#F8F6F1"
       data-tone-early
       aria-label="The Ashram"
-      className="relative overflow-hidden px-[var(--space-gutter)] pt-[calc(var(--space-section)*0.45)] pb-12 text-ink"
+      className="relative overflow-hidden px-[var(--space-gutter)] pt-[calc(var(--space-section)*0.45)] pb-12 text-ink max-md:z-10 max-md:bg-[#F8F6F1] max-md:pb-8 max-md:pt-1"
     >
       <Sanskrit className="right-[-2rem] top-24 text-[12rem] text-earth/10 md:text-[20rem]">आश्रम</Sanskrit>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-16 md:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-16 max-md:gap-10 md:grid-cols-12">
         <div className="md:col-span-6 md:col-start-1">
           <div data-reveal>
             <Eyebrow className="text-earth">II · The Ashram</Eyebrow>
@@ -61,12 +61,12 @@ export function AshramSection() {
           <h2 data-reveal className="mt-6 font-display text-[length:var(--text-h1)] font-light leading-[1.02]">
             A Sacred Grove of <em className="text-earth">Universal Harmony.</em>
           </h2>
-          <p data-reveal className="mt-8 max-w-[var(--measure)] text-[length:var(--text-lead)] leading-relaxed text-ink/75">
+          <p data-reveal className="mt-8 max-w-[var(--measure)] text-[length:var(--text-lead)] leading-relaxed text-ink/75 max-md:mt-6 max-md:text-base">
             Sai Geetha Ashram was established in 1987 by H.H. Sadguru Sri Sri Sri Sai Kumarji with a
             vision to serve humanity through the cosmic divine trees and rekindle our reverence for
             Mother Nature.
           </p>
-          <p data-reveal className="mt-5 max-w-[var(--measure)] leading-relaxed text-ink/65">
+          <p data-reveal className="mt-5 max-w-[var(--measure)] leading-relaxed text-ink/65 max-md:mt-4 max-md:text-base">
             At the heart of his teachings lies the message of oneness. The five elements—air, water,
             fire, ether and earth—unite us all, transcending the boundaries of faith. Here, devotion
             blossoms in the embrace of a sacred grove.
@@ -74,7 +74,7 @@ export function AshramSection() {
         </div>
 
         {/* Sadguruji's portrait, large, with the book card on its corner */}
-        <div data-reveal className="relative md:col-span-6 md:col-start-7 md:ml-auto md:w-[92%]">
+        <div data-reveal className="relative md:col-span-6 md:col-start-7 md:ml-auto md:w-[92%] max-md:mb-6">
           <Plate name="masterPortrait" className="aspect-square w-full rounded-sm shadow-[0_40px_80px_-30px_rgba(28,26,22,0.45)]" sizes="(max-width: 768px) 100vw, 42vw" />
           <div className="absolute -bottom-8 right-0 max-w-[15rem] border-l border-earth/40 bg-ivory/90 py-3 pl-5 pr-3 backdrop-blur-sm [--color-earth:#73513a] [--color-ink:#1c1a16] md:-right-6">
             <p className="font-display text-xl italic leading-snug text-ink">&ldquo;The Tree Master&rdquo;</p>
@@ -84,11 +84,11 @@ export function AshramSection() {
         </div>
       </div>
 
-      <ol className="mx-auto mt-14 grid max-w-7xl gap-10 border-t border-earth/25 pt-10 md:grid-cols-5">
+      <ol className="mx-auto mt-14 grid max-w-7xl gap-10 border-t max-md:mt-8 max-md:gap-6 max-md:pt-8 border-earth/25 pt-10 md:grid-cols-5">
         {TIMELINE.map(([year, text]) => (
           <li data-reveal key={year}>
-            <span className="font-display text-4xl font-light text-earth">{year}</span>
-            <p className="mt-3 text-sm leading-relaxed text-ink/70">{text}</p>
+            <span className="font-display text-4xl font-light text-earth max-md:text-3xl">{year}</span>
+            <p className="mt-3 text-sm leading-relaxed max-md:mt-1.5 text-ink/70">{text}</p>
           </li>
         ))}
       </ol>

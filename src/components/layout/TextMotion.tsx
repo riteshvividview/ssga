@@ -48,33 +48,46 @@ export function TextMotion() {
         // Headings across the page
         document.querySelectorAll<HTMLElement>("main h2, main h3").forEach((el) => {
           if (!isShown(el) || el.closest("#welcome") || el.closest(SKIP)) return;
-          const s = SplitText.create(el, { type: "words,lines", mask: "lines" });
-          splits.push(s);
-          // room under each line mask so descenders (g, p, y) are not cut off
-          for (const m of s.masks as HTMLElement[]) Object.assign(m.style, { paddingBottom: "0.16em", marginBottom: "-0.16em" });
-          gsap.from(s.words, {
-            yPercent: 115,
-            duration: 0.75,
-            ease: "expo.out",
-            stagger: 0.03,
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          // autoSplit: the lines are measured again when the width changes (rotating a phone,
+          // resizing), so a line never keeps a break measured at another width
+          const s = SplitText.create(el, {
+            type: "words,lines",
+            mask: "lines",
+            autoSplit: true,
+            onSplit: (self) => {
+              // room under each line mask so descenders (g, p, y) are not cut off
+              for (const m of self.masks as HTMLElement[]) Object.assign(m.style, { paddingBottom: "0.16em", marginBottom: "-0.16em" });
+              return gsap.from(self.words, {
+                yPercent: 115,
+                duration: 0.75,
+                ease: "expo.out",
+                stagger: 0.03,
+                scrollTrigger: { trigger: el, start: "top 88%", once: true },
+              });
+            },
           });
+          splits.push(s);
         });
 
         // Paragraphs that no section animates yet
         document.querySelectorAll<HTMLElement>("main p").forEach((el) => {
           if (!isShown(el) || el.closest("#welcome") || el.closest(SKIP) || el.closest("[data-reveal], [data-in], [data-arrive], [data-intro]")) return;
           if ((el.textContent ?? "").trim().length < 24) return; // labels, chips, numbers
-          const s = SplitText.create(el, { type: "lines", mask: "lines" });
-          splits.push(s);
-          gsap.from(s.lines, {
-            yPercent: 100,
-            autoAlpha: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            stagger: 0.04,
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          const s = SplitText.create(el, {
+            type: "lines",
+            mask: "lines",
+            autoSplit: true,
+            onSplit: (self) =>
+              gsap.from(self.lines, {
+                yPercent: 100,
+                autoAlpha: 0,
+                duration: 0.7,
+                ease: "power3.out",
+                stagger: 0.04,
+                scrollTrigger: { trigger: el, start: "top 90%", once: true },
+              }),
           });
+          splits.push(s);
         });
       });
       ScrollTrigger.refresh();

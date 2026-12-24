@@ -24,7 +24,7 @@ const SOCIAL = [
 
 function BigLink({ label, href, current, compact }: { label: string; href: string; current?: string; compact?: boolean }) {
   return (
-    <a href={href} aria-current={href === current ? "page" : undefined} className={cn("group flex h-full items-center justify-between gap-3 font-display leading-tight text-ivory/85 transition-colors hover:text-gold-soft aria-[current=page]:text-gold-soft", compact ? "py-3 text-base md:py-3.5 md:text-xl" : "py-5 text-lg md:py-7 md:text-2xl")}>
+    <a href={href} aria-current={href === current ? "page" : undefined} className={cn("group flex h-full items-center justify-between gap-3 font-display leading-tight text-ivory/85 transition-colors hover:text-gold-soft aria-[current=page]:text-gold-soft", compact ? "py-3 text-base md:py-3.5 md:text-xl" : "py-3.5 text-lg md:py-7 md:text-2xl")}>
       {label}
       <span aria-hidden className="text-base text-gold/60 transition-transform group-hover:translate-x-1 max-sm:hidden">→</span>
     </a>
@@ -36,15 +36,15 @@ export function FooterPages({ current, compact }: { current?: string; compact?: 
   return (
     <>
       <Eyebrow className="text-gold-soft">Pages</Eyebrow>
-      <ul className={cn("grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-8 md:gap-x-12", compact ? "mt-3" : "mt-5")}>
+      <ul className={cn("grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-8 max-sm:grid-flow-row max-sm:grid-cols-1 max-sm:grid-rows-none md:gap-x-12", compact ? "mt-3" : "mt-5")}>
         {PAGES.map(([label, href]) => (
           <li key={href} className="border-t border-gold/20">
             <BigLink label={label} href={href} current={current} compact={compact} />
           </li>
         ))}
-        <li className={cn("row-span-2 border-t border-gold/20", compact ? "py-3 md:py-3.5" : "py-5 md:py-7")}>
+        <li className={cn("row-span-2 border-t border-gold/20", compact ? "py-3 md:py-3.5" : "py-3.5 md:py-7")}>
           <p className={cn("font-display leading-tight text-ivory/85", compact ? "text-base md:text-xl" : "text-lg md:text-2xl")}>Programmes &amp; Events</p>
-          <ul className="mt-2 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+          <ul className="mt-2 grid grid-cols-2 gap-x-6">
             {[...PROGRAMMES.map((g) => [g.title, g.href] as const), ...PROGRAMME_TOOLS].map(([label, href]) => (
               <li key={href}>
                 <a href={href} aria-current={href === current ? "page" : undefined} className="block py-1 text-[0.95rem] text-ivory/70 transition-colors hover:text-gold-soft aria-[current=page]:text-gold-soft">{label}</a>
@@ -56,7 +56,7 @@ export function FooterPages({ current, compact }: { current?: string; compact?: 
           <BigLink label={HEALTH[0]} href={HEALTH[1]} current={current} compact={compact} />
         </li>
       </ul>
-      <ul className={cn("flex flex-wrap gap-x-6 border-t border-gold/20 pt-3", compact ? "text-sm" : "text-base")}>
+      <ul className={cn("flex flex-wrap gap-x-6 gap-y-0.5 border-t border-gold/20 pt-3 max-sm:gap-x-5", compact ? "text-sm" : "text-base")}>
         {MORE.map(([label, href]) => (
           <li key={href}>
             <a href={href} aria-current={href === current ? "page" : undefined} className="block py-1.5 text-ivory/75 transition-colors hover:text-gold-soft aria-[current=page]:text-gold-soft">{label}</a>

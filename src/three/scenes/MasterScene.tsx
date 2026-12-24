@@ -66,8 +66,8 @@ function Portrait({ progress, shift = 0 }: { progress: Progress; shift?: number 
     const o = open.current;
     u.uOpen!.value = o * o * (3 - 2 * o);
     u.uTime!.value = clock.elapsedTime;
-    u.uScale!.value = (tall ? 0.86 : 1.16) * (1.05 - 0.05 * o + t * (shift ? 0.45 : 0.22));
-    u.uFocus!.value.set(0.5 - (tall ? 0 : shift) + journey.pointerSmooth.x * 0.004, (tall ? 0.77 : shift ? 0.56 : 0.665) + t * (shift ? 0.04 : 0.1));
+    u.uScale!.value = (tall ? (shift ? 0.8 : 0.86) : 1.16) * (1.05 - 0.05 * o + t * (shift ? 0.45 : 0.22));
+    u.uFocus!.value.set(0.5 - (tall ? 0 : shift) + journey.pointerSmooth.x * 0.004, (tall ? (shift ? 0.655 : 0.77) : shift ? 0.56 : 0.665) + t * (shift ? 0.04 : 0.1));
     // Home keeps the portrait to the end: it zooms, then leaves with the section. Our Master sinks it into shade.
     u.uFade!.value = shift ? 1 : 1 - MathUtils.smoothstep(t, 0.2, 0.42);
   });
@@ -195,7 +195,7 @@ function Branches({ progress, home = false }: { progress: Progress; home?: boole
       // Home: the right-hand twigs keep clear of the face, and each layer drifts at its own depth
       const clear = home && !tall && side === 1 ? 0.75 : 0;
       const depth = home ? (TWIGS[i]!.back ? 0.5 : 1.25) : 1;
-      g.position.set(side * (clear + part * 2.6 * depth - (tall ? -(size.width / size.height) * 1.9 + 3.45 * k : inset)), part * 0.7 * depth - (tall ? 0.42 : 0), part * 1.2 * depth);
+      g.position.set(side * (clear + part * 2.6 * depth - (tall ? -(size.width / size.height) * 1.9 + 3.45 * k : inset)), part * 0.7 * depth - (tall ? (home && side === 1 ? (TWIGS[i]!.back ? -1.25 : 1.75) : 0.42) : 0), part * 1.2 * depth);
       g.rotation.z = Math.sin(clock.elapsedTime * 0.4 + i * 1.9) * 0.012 + side * part * 0.12;
       g.visible = part < 0.999 && !(tall && ![0, 2, 6, 7].includes(i)); // on a phone: one branch and one faint one a side
     });

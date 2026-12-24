@@ -15,7 +15,7 @@ import { cn } from "@/lib/cn";
 
 function Actions({ ev }: { ev: AshramEvent }) {
   return (
-    <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5">
+    <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 max-md:pt-4">
       {ev.cta && (
         <a
           href={ev.cta.href}
@@ -70,13 +70,13 @@ function EventCard({ ev }: { ev: AshramEvent }) {
           <EventMotif drawn motif={ev.motif} className="size-[70%] text-gold-soft opacity-70" />
         </div>
       )}
-      <div className="relative isolate flex flex-1 flex-col p-6">
+      <div className="relative isolate flex flex-1 flex-col p-6 max-md:p-5">
         <CardBed ev={ev} />
         <div className="flex flex-col items-start gap-3">
           <DateChip ev={ev} />
           <span className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-ivory/45">{ev.kind}</span>
         </div>
-        <h3 className="mt-4 font-display text-2xl leading-tight text-ivory">{ev.name}</h3>
+        <h3 className="mt-4 font-display text-2xl leading-tight text-ivory max-md:mt-3 max-md:text-[1.35rem]">{ev.name}</h3>
         {ev.date && (
           <>
             <p className="mt-2 text-sm text-ivory/85">{ev.date}</p>
@@ -92,19 +92,19 @@ function EventCard({ ev }: { ev: AshramEvent }) {
 
 export function EventsSection() {
   return (
-    <section id="gatherings" aria-label="Gatherings at the Ashram" data-tone="#140D09" className="relative overflow-hidden px-6 py-[14svh] md:px-12">
+    <section id="gatherings" aria-label="Gatherings at the Ashram" data-tone="#140D09" className="relative overflow-hidden px-6 py-[14svh] max-md:px-5 max-md:pt-[5svh] max-md:pb-[6svh] md:px-12">
       <EmberField className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_75%,transparent)]" />
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_80%,transparent)] md:block">
         <EventMotif drawn motif="lotus9" className="motif-turn absolute -left-[12vw] top-[18%] size-[48vw] opacity-[0.07]" />
         <EventMotif drawn motif="ripples" className="motif-turn absolute -right-[14vw] bottom-[4%] size-[44vw] opacity-[0.06]" />
       </div>
-      <Sanskrit className="right-0 top-[6svh] text-[6rem] md:text-[8rem]">सत्सङ्ग</Sanskrit>
+      <Sanskrit className="right-0 top-[4svh] text-[4.5rem] md:text-[8rem]">सत्सङ्ग</Sanskrit>
       <div className="relative mx-auto max-w-7xl">
         <Eyebrow className="text-gold-soft">V · Gatherings</Eyebrow>
         <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-light leading-[1.1] text-ivory">
           Come, sit <em className="text-gold-soft">with us.</em>
         </h2>
-        <div className="mt-12 flex flex-wrap justify-center gap-5">
+        <div className="mt-12 flex flex-wrap justify-center gap-5 max-md:mt-7 max-md:gap-4">
           {EVENTS.map((e) => (
             <EventCard key={e.id} ev={e} />
           ))}

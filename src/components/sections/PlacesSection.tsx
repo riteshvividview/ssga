@@ -56,22 +56,22 @@ export function PlacesSection() {
 
   return (
     <section ref={ref} id="sacred-places" data-tone="#E6DCC8" aria-label="Sacred places" className="relative h-svh overflow-hidden text-ink">
-      <div ref={rail} className="flex h-full items-center gap-[4vw] pb-[2svh] pl-[var(--space-gutter)] pt-[11svh]">
+      <div ref={rail} className="flex h-full items-center gap-[4vw] pb-[2svh] max-md:items-start max-md:gap-6 max-md:pt-[13svh] pl-[var(--space-gutter)] pt-[11svh]">
         <div className="relative w-[min(30rem,80vw)] shrink-0">
-          <Sanskrit className="-left-2 -top-28 text-[8rem] text-earth/10 md:text-[11rem]">क्षेत्र</Sanskrit>
+          <Sanskrit className="-left-2 -top-28 max-md:-top-16 max-md:text-[6rem] text-[8rem] text-earth/10 md:text-[11rem]">क्षेत्र</Sanskrit>
           <Eyebrow className="text-earth">III · Sacred Places</Eyebrow>
           <h2 className="mt-5 font-display text-[length:var(--text-h2)] font-light leading-[1.1]">
             Six Paths <em className="text-earth">to Spiritual Harmony</em>
           </h2>
-          <p className="mt-6 max-w-md text-ink/70">
+          <p className="mt-6 max-w-md text-ink/70 max-md:mt-4 max-md:text-[0.95rem]">
             Each shrine at the Ashram was made for a purpose: to protect, to heal, to remind us
             that time is passing.
           </p>
         </div>
 
         {PLACES.map((p, i) => (
-          <article key={p.name} className={`group relative shrink-0 ${i % 2 ? "mt-[6svh]" : "-mt-[6svh]"}`}>
-            <div className="relative aspect-[4/5] h-[50svh] max-w-[72vw] overflow-hidden rounded-sm">
+          <article key={p.name} className={`group relative shrink-0 ${i % 2 ? "md:mt-[6svh]" : "md:-mt-[6svh]"}`}>
+            <div className="relative aspect-[4/5] h-[50svh] max-w-[72vw] max-md:h-[46svh] overflow-hidden rounded-sm">
               <div data-drift className="absolute inset-[-6%]">
                 <Plate name={p.img} className="h-full w-full" sizes="30vw" />
               </div>

@@ -23,6 +23,7 @@ export const IMAGES = {
   // ── III · Sync with Nature (deep parallax stack, back → front)
   // The previous background, kept to switch back: src "/images/nature/canopy-light.jpg", 1672 × 941
   natureBack: { src: "/images/nature/programmes-gold-leaves.webp", alt: "Gold line drawing of leaves, tree rings and ripples on deep green", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
+  natureBackMobile: { src: "/images/nature/programmes-gold-leaves-mobile.webp", alt: "Gold line drawing of leaves, tree rings and ripples on deep green", width: 841, height: 1870, transparent: false, source: "ai", supplied: true },
   natureMist: { src: "/images/nature/mist-layer.webp", alt: "", width: 2172, height: 724, transparent: true, source: "ai", supplied: true },
   natureRoots: { src: "/images/nature/aerial-roots.webp", alt: "", width: 1024, height: 1535, transparent: true, source: "ai", supplied: true },
   natureLeaves: { src: "/images/nature/peepal-branch.webp", alt: "", width: 1536, height: 1024, transparent: true, source: "ai", supplied: true },
