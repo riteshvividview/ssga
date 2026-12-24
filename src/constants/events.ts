@@ -65,7 +65,7 @@ export const EVENTS: AshramEvent[] = [
     cta: { label: "Explore the celebration", href: "/festivals/maha-shivaratri" },
     contact: "+91 90953 83940",
     motif: "ripples",
-    image: "evShivaratri",
+    image: "homeShivaratri",
   },
   {
     id: "guru-purnima",
@@ -78,7 +78,7 @@ export const EVENTS: AshramEvent[] = [
     cta: { label: "Explore the celebration", href: "/festivals/guru-purnima" },
     contact: "+91 90953 83940",
     motif: "lotus9",
-    image: "evGuruPurnima",
+    image: "homeGuruPurnima",
   },
   {
     id: "krishnashtami",
@@ -117,7 +117,7 @@ export const EVENTS: AshramEvent[] = [
     cta: { label: "Explore the celebration", href: "/festivals/kartika-mahotsavam" },
     contact: "+91 90953 83940",
     motif: "leaf",
-    image: "evKartika",
+    image: "homeKartika",
   },
   {
     id: "sdny",
@@ -132,6 +132,6 @@ export const EVENTS: AshramEvent[] = [
     cta: { label: "Register for the Saptah Homam", href: "/register/saptah-homam" },
     contact: "+91 90953 83940",
     motif: "coconut",
-    image: "evSdny",
+    image: "homeSdny",
   },
 ];

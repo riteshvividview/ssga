@@ -29,7 +29,7 @@ export const IMAGES = {
   barkHand: { src: "/images/nature/hand-on-bark.jpg", alt: "A hand resting on the bark of an old tree", width: 1536, height: 1024, transparent: false, source: "ai", supplied: true },
 
   // ── V · Sacred Places (real photographs only)
-  saiDarbar: { src: "/images/ashram/places/sai-darbar-gold.jpg", alt: "The idol of Sai Baba in orange robes and a garland, seated on a golden throne", width: 1098, height: 1433, transparent: false, source: "ashram", supplied: true },
+  saiDarbar: { src: "/images/ashram/places/sai-darbar-yellow.webp", alt: "The idol of Sai Baba in yellow robes and garlands on a golden throne, with flowers laid before him", width: 960, height: 1280, transparent: false, source: "ashram", supplied: true },
   abhaya: { src: "/images/ashram/places/abhaya-murthula-kshetra-hq.jpg", alt: "Abhaya Murthula Kshetra", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
   garuda: { src: "/images/ashram/places/garuda-kshetra-hq.jpg", alt: "Garuda Kshetra", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
   navagrahaKund: { src: "/images/ashram/places/navagraha-shanti-kund-hq.jpg", alt: "Vasishta Navagraha Shanti Kund", width: 1121, height: 1402, transparent: false, source: "ashram", supplied: true },
@@ -62,6 +62,11 @@ export const IMAGES = {
   evGuruPurnima: { src: "/images/events/guru-purnima.webp", alt: "An empty seat draped in white beneath a banyan tree, with padukas, petals, a lamp and fruits under a full moon", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
   evKrishnashtami: { src: "/images/events/krishnashtami.webp", alt: "A garlanded cradle for baby Krishna with a pot of butter and sweets, ringed by brass lamps under banyan roots", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
   evKartika: { src: "/images/events/kartika.webp", alt: "Lit diyas along stone steps, banyan roots and a lotus pond, with a garlanded Tulsi planter at twilight", width: 1122, height: 1402, transparent: false, source: "ai", supplied: true },
+  // Real photographs of the Ashram's gatherings, for the cards on Home
+  homeGuruPurnima: { src: "/images/events/real-guru-purnima.webp", alt: "Sadguruji walking through the garlanded hall among devotees on Guru Purnima", width: 1400, height: 934, transparent: false, source: "ashram", supplied: true },
+  homeKartika: { src: "/images/events/real-kartika.webp", alt: "Rows of lit lamps laid out in patterns at night for Kartika", width: 1400, height: 788, transparent: false, source: "ashram", supplied: true },
+  homeShivaratri: { src: "/images/events/real-maha-shivaratri.webp", alt: "A Shiva Lingam with Nandi before it, under the hanging roots of a lamp-lit banyan tree", width: 901, height: 1600, transparent: false, source: "ashram", supplied: true },
+  homeSdny: { src: "/images/events/real-sarva-dosha.webp", alt: "Sadguruji holding up a coconut, with flowers behind him", width: 853, height: 1280, transparent: false, source: "ashram", supplied: true },
   // Real photographs of the Ashram's festivals, for the Utsava Tarangini collage
   realSdny: { src: "/images/sarva-dosha/hero.webp", alt: "The Maha Yajna under the great tree at the Ashram", width: 2000, height: 1133, transparent: false, source: "ashram", supplied: true },
   realGuru: { src: "/images/uttaradhikari/flower-path.jpg", alt: "Sadguruji walking a path of flowers among devotees", width: 704, height: 851, transparent: false, source: "ashram", supplied: true },

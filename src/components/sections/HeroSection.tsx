@@ -23,10 +23,14 @@ function HeroOverlay() {
     const layers: [string, number][] = [["[data-l1]", -320], ["[data-l2]", -220], ["[data-l3]", -130], ["[data-l4]", -60]];
     layers.forEach(([sel, y]) => tl.to(q(sel), { y, ease: "none", duration: 0.9 }, 0));
     tl.to(q("[data-intro]"), { autoAlpha: 0, filter: "blur(6px)", stagger: 0.03, duration: 0.25 }, 0.55).to(q("[data-scrim]"), { autoAlpha: 0, duration: 0.3 }, 0.6);
+    // the soft edge under the portrait only comes in as the section leaves
+    tl.to(q("[data-fade]"), { autoAlpha: 1, duration: 0.25 }, 0.7);
   });
 
   return (
     <div ref={ref} className="relative h-full">
+      {/* the portrait melts into the mist below instead of ending on a line */}
+      <div data-fade aria-hidden className="pointer-events-none invisible absolute -inset-x-[50vw] bottom-0 h-[24svh] bg-gradient-to-b from-transparent to-[#050505] opacity-0" />
       <div data-scrim className="absolute inset-y-0 -left-[var(--space-gutter)] w-[58vw] bg-gradient-to-r from-[#050505] via-[#050505]/60 to-transparent max-md:inset-x-0 max-md:top-auto max-md:h-[60%] max-md:w-auto max-md:bg-gradient-to-t" />
       <div className="relative flex h-full max-w-xl flex-col justify-center max-md:justify-end max-md:pb-[10svh]">
         <div data-intro data-l1>

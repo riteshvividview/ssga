@@ -67,8 +67,9 @@ function Portrait({ progress, shift = 0 }: { progress: Progress; shift?: number 
     u.uOpen!.value = o * o * (3 - 2 * o);
     u.uTime!.value = clock.elapsedTime;
     u.uScale!.value = (tall ? 0.86 : 1.16) * (1.05 - 0.05 * o + t * (shift ? 0.45 : 0.22));
-    u.uFocus!.value.set(0.5 - (tall ? 0 : shift) + journey.pointerSmooth.x * 0.004, (tall ? 0.77 : shift ? 0.56 : 0.665) + t * (shift ? 0.18 : 0.1));
-    u.uFade!.value = 1 - (shift ? MathUtils.smoothstep(t, 0.68, 1.02) : MathUtils.smoothstep(t, 0.2, 0.42));
+    u.uFocus!.value.set(0.5 - (tall ? 0 : shift) + journey.pointerSmooth.x * 0.004, (tall ? 0.77 : shift ? 0.56 : 0.665) + t * (shift ? 0.04 : 0.1));
+    // Home keeps the portrait to the end: it zooms, then leaves with the section. Our Master sinks it into shade.
+    u.uFade!.value = shift ? 1 : 1 - MathUtils.smoothstep(t, 0.2, 0.42);
   });
   return (
     <mesh material={material} frustumCulled={false} renderOrder={-10}>

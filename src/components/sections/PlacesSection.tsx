@@ -61,7 +61,7 @@ export function PlacesSection() {
           <Sanskrit className="-left-2 -top-28 text-[8rem] text-earth/10 md:text-[11rem]">क्षेत्र</Sanskrit>
           <Eyebrow className="text-earth">III · Sacred Places</Eyebrow>
           <h2 className="mt-5 font-display text-[length:var(--text-h2)] font-light leading-[1.1]">
-            Six thresholds <em className="text-earth">to the sacred.</em>
+            Six Paths <em className="text-earth">to Spiritual Harmony</em>
           </h2>
           <p className="mt-6 max-w-md text-ink/70">
             Each shrine at the Ashram was made for a purpose: to protect, to heal, to remind us
