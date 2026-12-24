@@ -4,16 +4,16 @@ import { PageLoader } from "@/components/layout/PageLoader";
 import { TextMotion } from "@/components/layout/TextMotion";
 import { Nav } from "@/components/navigation/Nav";
 import { PlainContact } from "@/components/sections/PlainContact";
-import { PlugInWay, SYNC_PLAIN_TONES, SyncOpening, VskWay } from "@/components/sections/sync/SyncPlain";
+import { SYNC_PLAIN_TONES, SyncOpening, VskWay } from "@/components/sections/sync/SyncPlain";
 
 export const metadata: Metadata = {
   title: "Sync with Nature",
-  description: "In the embrace of trees and the rhythm of breath: Vriksha Shwasa Kriya and Plug-in at Sai Geetha Ashram.",
+  description: "In the embrace of trees and the rhythm of breath: Vriksha Shwasa Kriya, with Plug-in, at Sai Geetha Ashram.",
 };
 
 const NO_STAGES: readonly string[] = [];
 
-/** Sync with Nature, made simple: one photograph, the breath, and the two ways in (VSK and Plug-in). */
+/** Sync with Nature, made simple: one photograph, the breath, and Vriksha Shwasa Kriya (with Plug-in). */
 export default function SyncWithNature() {
   return (
     <>
@@ -24,7 +24,6 @@ export default function SyncWithNature() {
       <main>
         <SyncOpening />
         <VskWay />
-        <PlugInWay />
       </main>
       <PlainContact background={SYNC_PLAIN_TONES.leaf} current="/sync-with-nature" />
     </>

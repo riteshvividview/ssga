@@ -10,7 +10,6 @@ import { cn } from "@/lib/cn";
 export const SYNC_PLAIN_TONES = { leaf: "#1f3b2a", cream: "#f4efd8", sand: "#e9e1c3" } as const;
 const SECTION = "relative px-[var(--space-gutter)] py-[clamp(3.5rem,9svh,6rem)] text-[#17301f]";
 const WRAP = "mx-auto max-w-[80rem]";
-const LABEL = "font-label text-sm tracking-[0.32em] text-[#2f6a45] uppercase";
 const TITLE = "text-[clamp(2.1rem,1.4rem+2.8vw,4rem)] leading-[1.05]! tracking-[-0.03em] text-balance";
 const READ = "text-[1.08rem] leading-[1.75] text-pretty";
 const BUTTON = "inline-flex items-center gap-3 rounded-full bg-[#17301f] px-7 py-3 font-label text-sm tracking-[0.18em] text-[#f4efd8] uppercase transition-colors hover:bg-[#2f6a45]";
@@ -37,40 +36,27 @@ export function SyncOpening() {
   );
 }
 
-/** Vriksha Shwasa Kriya, in brief. */
+/** Vriksha Shwasa Kriya, with Plug-in as part of it: one programme. */
 export function VskWay() {
   return (
     <section data-tone={SYNC_PLAIN_TONES.sand} aria-labelledby="hub-vsk" className={cn(SECTION, "bg-[#e9e1c3]")}>
-      <div className={cn(WRAP, "grid items-center gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-8 md:grid-cols-2")}>
-        <Image src="/images/vsk/touch.webp" alt="A hand resting on the bark of a tree" width={1400} height={1000} sizes="(min-width: 768px) 40rem, 92vw" className="aspect-[4/3] w-full rounded-xl object-cover" />
+      <div className={cn(WRAP, "grid items-start gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-8 md:grid-cols-2")}>
+        <div className="grid gap-4 md:sticky md:top-28">
+          <Image src="/images/vsk/touch.webp" alt="A hand resting on the bark of a tree" width={1400} height={1000} sizes="(min-width: 768px) 40rem, 92vw" className="aspect-[4/3] w-full rounded-xl object-cover" />
+          <Image src="/images/sync-with-nature/mossy-roots.webp" alt="Moss-covered tree roots spreading across the forest floor" width={1400} height={1000} sizes="(min-width: 768px) 40rem, 92vw" className="aspect-[16/9] w-full rounded-xl object-cover object-[40%_60%]" />
+        </div>
         <div>
-          <p className={LABEL}>01</p>
-          <h2 id="hub-vsk" className={cn(TITLE, "mt-4")}>{VSK.origin.name}</h2>
+          <h2 id="hub-vsk" className={TITLE}>{VSK.origin.name}</h2>
           <p className={cn(READ, "mt-6 max-w-[34rem]")}>{SYNC_HUB.vsk}</p>
-          <a href="/vsk" className={cn(BUTTON, "mt-9")}>Read more <span aria-hidden>→</span></a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** Plug-in, in brief. */
-export function PlugInWay() {
-  return (
-    <section data-tone={SYNC_PLAIN_TONES.cream} aria-labelledby="hub-plug" className={cn(SECTION, "bg-[#f4efd8]")}>
-      <div className={cn(WRAP, "grid items-center gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-8 md:grid-cols-2")}>
-        <div className="md:order-2">
-          <Image src="/images/sync-with-nature/mossy-roots.webp" alt="Moss-covered tree roots spreading across the forest floor" width={1400} height={1000} sizes="(min-width: 768px) 40rem, 92vw" className="aspect-[4/3] w-full rounded-xl object-cover object-[40%_60%]" />
-        </div>
-        <div>
-          <p className={LABEL}>02</p>
-          <h2 id="hub-plug" className={cn(TITLE, "mt-4")}>{SYNC_HUB.plugTitle}</h2>
-          <div className="mt-6 max-w-[34rem] space-y-5">
-            {SYNC_HUB.plug.map((t, i) => (
-              <p key={t} className={i ? READ : "font-display text-[clamp(1.3rem,1.05rem+1vw,2rem)] leading-[1.25] tracking-[-0.015em] text-balance"}>{t}</p>
-            ))}
+          <div className="mt-10 max-w-[34rem] border-t border-[#17301f]/20 pt-8">
+            <h3 className="text-[clamp(1.5rem,1.2rem+1.2vw,2.2rem)] leading-[1.1] tracking-[-0.02em]">{SYNC_HUB.plugTitle}</h3>
+            <div className="mt-5 space-y-5">
+              {SYNC_HUB.plug.map((t, i) => (
+                <p key={t} className={i ? READ : "font-display text-[clamp(1.2rem,1.05rem+0.7vw,1.6rem)] leading-[1.3] tracking-[-0.015em] text-balance"}>{t}</p>
+              ))}
+            </div>
           </div>
-          <a href="/plug-in" className={cn(BUTTON, "mt-9")}>Read more <span aria-hidden>→</span></a>
+          <a href="/vsk" className={cn(BUTTON, "mt-9")}>Read more <span aria-hidden>→</span></a>
         </div>
       </div>
     </section>

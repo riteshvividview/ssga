@@ -9,7 +9,6 @@ export const ROUTES: readonly string[] = [
   "/sync-with-nature",
   "/vsk",
   "/vsk/guidelines",
-  "/plug-in",
   "/plug-in/guidelines",
   "/inner-balance",
   ...under("/inner-balance", ["shwasa-dhyana-kriya", "hamsa-mandala-kriya", "guidelines"]),

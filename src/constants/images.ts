@@ -66,6 +66,8 @@ export const IMAGES = {
   homeGuruPurnima: { src: "/images/events/real-guru-purnima.webp", alt: "Sadguruji walking through the garlanded hall among devotees on Guru Purnima", width: 1400, height: 934, transparent: false, source: "ashram", supplied: true },
   homeKartika: { src: "/images/events/real-kartika.webp", alt: "Rows of lit lamps laid out in patterns at night for Kartika", width: 1400, height: 788, transparent: false, source: "ashram", supplied: true },
   homeShivaratri: { src: "/images/events/real-maha-shivaratri.webp", alt: "A Shiva Lingam with Nandi before it, under the hanging roots of a lamp-lit banyan tree", width: 901, height: 1600, transparent: false, source: "ashram", supplied: true },
+  realSaiAbhishekam: { src: "/images/events/real-sai-abhishekam.webp", alt: "Priests performing abhishekam before the garlanded idol of Sai Baba", width: 1400, height: 935, transparent: false, source: "ashram", supplied: true },
+  realGuruHall: { src: "/images/events/real-guru-purnima-hall.webp", alt: "Sadguruji, garlanded, walking among devotees seated with lamps", width: 1280, height: 853, transparent: false, source: "ashram", supplied: true },
   homeSdny: { src: "/images/events/real-sarva-dosha.webp", alt: "Sadguruji holding up a coconut, with flowers behind him", width: 853, height: 1280, transparent: false, source: "ashram", supplied: true },
   // Real photographs of the Ashram's festivals, for the Utsava Tarangini collage
   realSdny: { src: "/images/sarva-dosha/hero.webp", alt: "The Maha Yajna under the great tree at the Ashram", width: 2000, height: 1133, transparent: false, source: "ashram", supplied: true },

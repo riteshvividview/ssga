@@ -15,7 +15,7 @@ const MOVED: Record<string, string> = {
   "/ph-balance-program": "/health-and-wellness/ph-balance",
   "/ph-balance-2": "/health-and-wellness/ph-balance",
   "/extraservices": "/health-and-wellness/extra-services",
-  "/plug-in-tree-bathing": "/plug-in",
+  "/plug-in-tree-bathing": "/vsk#plug-in",
   "/donations-2": "/contributions",
   "/calender": "/calendar",
   "/privacypolicy": "/privacy-policy",
@@ -100,6 +100,8 @@ export const OLD_REDIRECTS = [
   { source: "/health-and-wellness/taming-the-toxins", destination: "https://thecuringtree.in/programmes/taming-the-toxins/", permanent: true },
   // the register hub was removed; each form keeps its own page
   { source: "/register", destination: "/", permanent: true },
+  // Plug-in is part of Vriksha Shwasa Kriya now
+  { source: "/plug-in", destination: "/vsk#plug-in", permanent: true },
   { source: "/festivities/:path*", destination: "/utsava", permanent: true },
   // a spa theme's demonstration pages (shop, cart, "stone spa"), never the Ashram's
   { source: "/new-sg-wp-demo/:path*", destination: "/", permanent: true },

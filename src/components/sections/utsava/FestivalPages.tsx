@@ -210,6 +210,21 @@ export function Festival({ f }: { f: FestivalPage }) {
         </div>
       </section>
 
+      {f.photos && (
+        <section data-tone="#fffdf8" aria-labelledby="fp-photos" className={cn(X, "bg-[#fffdf8] pb-[clamp(3.5rem,9svh,6rem)]")} style={{ color: f.tone.deep }}>
+          <div className={WRAP}>
+            <h2 id="fp-photos" className={cn(LABEL, "text-center")} style={{ color: f.tone.accent }}>At the Ashram</h2>
+            <ul className={cn("mt-6 grid gap-4", f.photos.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-[56rem]")}>
+              {f.photos.map((p) => (
+                <li key={p}>
+                  <Plate name={p} sizes={f.photos!.length > 1 ? "(min-width:768px) 40rem, 92vw" : "(min-width:768px) 56rem, 92vw"} className="aspect-[3/2] w-full overflow-hidden rounded-[1.5rem]" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {f.special && (
         <section data-tone={f.tone.deep} aria-labelledby="fp-special" className={cn(X, PAD, "text-ivory")} style={{ background: f.tone.deep }}>
           <div className="mx-auto max-w-[48rem]">

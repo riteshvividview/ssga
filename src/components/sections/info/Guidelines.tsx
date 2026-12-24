@@ -196,7 +196,7 @@ export function TreeGuidelines() {
     <section data-tone="#20150e" data-no-split aria-labelledby="tg-title" className={cn(X, TOP, "bg-[#20150e] pb-[clamp(3rem,9svh,6rem)] text-[#f4e8d2]")}>
       <div className={cn(WRAP, "grid items-start gap-x-[clamp(2rem,6vw,6rem)] gap-y-12 lg:grid-cols-2")}>
         <div>
-          <Back to="/plug-in">Plug-in</Back>
+          <Back to="/vsk#plug-in">Plug-in</Back>
           <h1 id="tg-title" className={cn(H1, "mt-6")}>Before your date with a tree</h1>
           <p className="mt-5 max-w-[34rem] leading-[1.75]">{WELCOME_LEAD}</p>
           <details className="group mt-12 border-y border-[#f4e8d2]/25">

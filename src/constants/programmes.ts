@@ -13,7 +13,6 @@ export const PROGRAMMES: readonly { title: string; href: string; links: readonly
     href: "/sync-with-nature",
     links: [
       ["Vriksha Shwasa Kriya", "/vsk"],
-      ["Plug-in", "/plug-in"],
     ],
   },
   {

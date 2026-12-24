@@ -22,6 +22,8 @@ export type FestivalPage = {
   tradition: string[];
   /** A film of the celebration at the Ashram, shown beside the tradition (vertical, from the Ashram's reel) */
   film?: { src: string; poster: string; label: string };
+  /** Photographs of the celebration at the Ashram */
+  photos?: ImageKey[];
   rites?: Rite[];
   special?: { title: string; text: string[] };
   closing?: string;
@@ -83,6 +85,7 @@ export const FESTIVAL_PAGES: readonly FestivalPage[] = [
   },
   {
     slug: "maha-shivaratri",
+    photos: ["homeShivaratri", "realSaiAbhishekam"],
     name: "Maha Shivaratri",
     tagline: "The Sacred Night of Spiritual Awakening",
     image: "evShivaratri",
@@ -103,6 +106,7 @@ export const FESTIVAL_PAGES: readonly FestivalPage[] = [
   },
   {
     slug: "guru-purnima",
+    photos: ["homeGuruPurnima", "realGuruHall"],
     name: "Guru Purnima",
     tagline: "Honouring the Light That Dispels Ignorance",
     image: "evGuruPurnima",
@@ -177,6 +181,7 @@ export const FESTIVAL_PAGES: readonly FestivalPage[] = [
   },
   {
     slug: "kartika-mahotsavam",
+    photos: ["homeKartika"],
     name: "Kartika Mahotsavam",
     tagline: "Celebrating Devotion, Divine Illumination and Harmony with Nature",
     image: "evKartika",

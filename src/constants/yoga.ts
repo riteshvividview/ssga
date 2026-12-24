@@ -114,7 +114,7 @@ export const CURRICULUM: readonly { name: string; intro?: string; list: readonly
 
 export const ATTRACTION = [
   { name: "Learn the uniqueTechnique of VSK", text: "Learn this technique, we demonstrate it scientifically using devices, the before and after results of practicing this technique and we are sure you will be additive to practice it daily for more better and better results.", href: "/vsk", image: "/images/nature/hand-on-bark.jpg", alt: "A hand resting on the bark of an old banyan" },
-  { name: "Plug in SGA’s Tree bathing Program", text: "A Date with Tree – Early morning Trip is planned outside SGA , amidst trees , day is spent with long walks amidst trees with an intent of opening up of all the senses, plugged in the moment becoming one with the surroundings !", href: "/plug-in", image: "/images/sync-with-nature/forest-sunbeams-1600.webp", alt: "Sunbeams through a tall forest" },
+  { name: "Plug in SGA’s Tree bathing Program", text: "A Date with Tree – Early morning Trip is planned outside SGA , amidst trees , day is spent with long walks amidst trees with an intent of opening up of all the senses, plugged in the moment becoming one with the surroundings !", href: "/vsk#plug-in", image: "/images/sync-with-nature/forest-sunbeams-1600.webp", alt: "Sunbeams through a tall forest" },
 ] as const;
 
 const STAY = [

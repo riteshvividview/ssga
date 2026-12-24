@@ -12,15 +12,17 @@ const WRAP = "mx-auto max-w-[80rem]";
 const TITLE = "text-[clamp(2.1rem,1.4rem+2.8vw,4rem)] leading-[1.05]! tracking-[-0.03em] text-balance";
 const READ = "text-[1.08rem] leading-[1.75] text-pretty";
 
-export function PlugOpening() {
+/** `part`: shown as a section of the Vriksha Shwasa Kriya page (Plug-in is part of VSK), not as a page of its own. */
+export function PlugOpening({ part }: { part?: boolean }) {
+  const Title = part ? "h2" : "h1";
   return (
     <section id="plug-in" data-tone={PLUG_TONES.earth} data-no-split aria-labelledby="plug-title" className="relative flex h-svh min-h-[34rem] flex-col justify-end overflow-hidden bg-[#120d09] text-[#f1e6cf]">
-      <Image src="/images/sync-with-nature/plugin-grove.webp" alt="A path between tall trees and green tea bushes in the morning light" fill priority sizes="(max-aspect-ratio: 16/9) 177vh, 100vw" className="object-cover object-[50%_50%]" />
+      <Image src="/images/sync-with-nature/plugin-grove.webp" alt="A path between tall trees and green tea bushes in the morning light" fill priority={!part} sizes="(max-aspect-ratio: 16/9) 177vh, 100vw" className="object-cover object-[50%_50%]" />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(18,13,9,0.92)_0%,rgba(18,13,9,0.62)_40%,rgba(18,13,9,0)_75%)]" />
       <div className="relative px-[var(--space-gutter)] pb-[clamp(2.5rem,8svh,5rem)]">
         <div className={WRAP}>
           <p className="font-label text-sm tracking-[0.34em] text-[#f2b45c] uppercase">{PLUG_IN.science}</p>
-          <h1 id="plug-title" className="mt-4 text-[clamp(3rem,1.6rem+6vw,7.5rem)] leading-[0.96]! tracking-[-0.05em]">{PLUG_IN.title}</h1>
+          <Title id="plug-title" className="mt-4 text-[clamp(3rem,1.6rem+6vw,7.5rem)] leading-[0.96]! tracking-[-0.05em]">{PLUG_IN.title}</Title>
           <p className="mt-6 max-w-[36rem] text-[1.15rem] leading-relaxed text-[#f1e6cf]/90">{PLUG_IN.walks}</p>
           <p className="mt-5 font-serif text-[clamp(1.2rem,1rem+0.8vw,1.7rem)] text-[#f2c98a] italic">{PLUG_IN.date}</p>
         </div>
