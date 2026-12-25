@@ -44,7 +44,7 @@ export const FESTIVAL_PAGES: readonly FestivalPage[] = [
     film: { src: "/videos/chetana-pongal.mp4", poster: "/videos/chetana-pongal.jpg", label: "Pongal at Sai Geetha Ashram" },
     name: "Chetana (Pongal)",
     tagline: "A Celebration of Gratitude and Abundance",
-    image: "evChetna",
+    image: "evChetnaHome",
     tone: { bg: "#fbf3e4", deep: "#5a2e0e", accent: "#c7801c" },
     significance: [
       "Pongal, a vibrant harvest festival, marks the transit of the Sun into Makara Rashi, traditionally celebrated as the beginning of Uttarayana. It is a sacred occasion to express gratitude to Surya Bhagavan, Mother Earth, cattle and the forces of nature that nourish and sustain life. The preparation of Pongal using freshly harvested grains symbolises prosperity, abundance and divine blessings.",

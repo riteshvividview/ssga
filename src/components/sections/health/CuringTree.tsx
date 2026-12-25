@@ -74,9 +74,9 @@ export function Programmes() {
         </h2>
         <ul className="mt-8 grid gap-3 lg:grid-cols-2">
           {HW_PROGRAMMES.map((p, i) => (
-            <li key={p.name} className={cn("grid items-center gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-6 rounded-[2.25rem] p-[clamp(1.5rem,3vw,3rem)] sm:grid-cols-[2fr_3fr]", i % 2 ? "bg-[#e9ecea]" : "bg-[#efe6da]")}>
-              <div className="relative aspect-[356/370] w-full overflow-hidden rounded-[24%] max-sm:max-w-[15rem]">
-                <Image src={p.img} alt="" fill sizes="(min-width: 1024px) 18rem, (min-width: 640px) 36vw, 15rem" className="object-cover" />
+            <li key={p.name} className={cn("grid items-center gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-6 rounded-[2.25rem] p-[clamp(1.5rem,3vw,3rem)] lg:grid-cols-[2fr_3fr]", i % 2 ? "bg-[#e9ecea]" : "bg-[#efe6da]")}>
+              <div className="relative aspect-[356/370] w-full overflow-hidden rounded-[24%] max-lg:mx-auto max-lg:max-w-[18rem] max-sm:max-w-[15rem]">
+                <Image src={p.img} alt="" fill sizes="(min-width: 1024px) 18rem, 18rem" className="object-cover" />
               </div>
               <div>
                 <h3 className={cn(italic.className, "text-[clamp(1.3rem,1.15rem+0.6vw,1.65rem)] leading-tight! tracking-normal! uppercase")}>{p.name}</h3>

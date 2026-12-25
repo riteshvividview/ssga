@@ -146,7 +146,7 @@ export function NewLifeHero() {
           <span className="text-[clamp(7rem,4rem+12vw,16rem)] text-[#f2c98a]">3</span>
           <span className="pb-[0.3em] text-[clamp(2.4rem,1.4rem+4vw,5.6rem)]">{NEW_LIFE.title}</span>
         </h1>
-        <p className="mt-6 max-w-[34rem] font-serif text-[clamp(1.2rem,1rem+0.8vw,1.7rem)] text-[#fbf3e2]/85 italic">{NEW_LIFE.wonder.title}</p>
+        <p className="mt-6 max-w-[34rem] font-serif text-[clamp(1.2rem,1rem+0.8vw,1.7rem)] max-md:text-[1.08rem] text-[#fbf3e2]/85 italic">{NEW_LIFE.wonder.title}</p>
       </div>
     </section>
   );
@@ -159,7 +159,7 @@ export function NewLifeRoot() {
     <section ref={ref} data-tone={HP_TONES.leaf} aria-label="The root cause" className={cn("relative bg-[#f4f1e4]", INK, GUTTER)}>
       <div className={cn("mx-auto grid max-w-[96rem] gap-10 md:grid-cols-12", PAD)}>
         <div className="md:col-span-7">
-          <p className="font-serif text-[clamp(1.35rem,1rem+1.2vw,2.2rem)] leading-[1.35] italic">{NEW_LIFE.wonder.paras[0]}</p>
+          <p className="font-serif text-[clamp(1.35rem,1rem+1.2vw,2.2rem)] leading-[1.35] italic max-md:text-[1.12rem]">{NEW_LIFE.wonder.paras[0]}</p>
           <p className={cn(READ, "mt-6 text-[#1d3a2a]/80")}>{NEW_LIFE.wonder.paras[1]}</p>
         </div>
         <div className="relative aspect-[384/280] overflow-hidden rounded-[2rem] md:col-span-5">
@@ -317,7 +317,7 @@ export function TamingHero() {
       <div className="relative mx-auto flex min-h-svh max-w-[96rem] flex-col justify-center py-[16svh]">
         <p className={cn(LABEL, "text-[#2f6a45]")}>The Curing Tree · {TAMING.days}</p>
         <h1 data-no-split className="mt-6 max-w-[12ch] font-display text-[clamp(2.6rem,1.4rem+4.4vw,6rem)] leading-[1]! tracking-[-0.035em]">{TAMING.title}</h1>
-        <p className="mt-5 font-serif text-[clamp(1.2rem,1rem+0.8vw,1.7rem)] text-[#8a5a12] italic">{TAMING.sub}</p>
+        <p className="mt-5 font-serif text-[clamp(1.2rem,1rem+0.8vw,1.7rem)] max-md:text-[1.08rem] text-[#8a5a12] italic">{TAMING.sub}</p>
       </div>
     </section>
   );
@@ -330,7 +330,7 @@ export function TamingVerses() {
       <div className={cn("mx-auto grid max-w-[96rem] gap-6 md:grid-cols-2", PAD)}>
         {TAMING.verses.map((v) => (
           <figure key={v.ref} className="rounded-[2rem] bg-white/55 p-[clamp(1.5rem,3vw,2.5rem)] ring-1 ring-[#b9741c]/20">
-            <blockquote lang="sa" className="font-serif text-[clamp(1.4rem,1.1rem+1vw,2rem)] leading-[1.5] whitespace-pre-line text-[#8a5a12]">
+            <blockquote lang="sa" className="font-serif text-[clamp(1.4rem,1.1rem+1vw,2rem)] leading-[1.5] max-md:text-[1.15rem] whitespace-pre-line text-[#8a5a12]">
               {v.sa}
             </blockquote>
             <p className={cn(READ, "mt-6 text-[#1d3a2a]/85")}>{v.en}</p>
@@ -513,11 +513,11 @@ export function PhHero() {
     <section ref={ref} data-tone={HP_TONES.leaf} aria-label={PH.title} className={cn("relative overflow-hidden bg-[#f4f1e4]", INK, GUTTER)}>
       <IndicatorInk tint={tint} />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_45%,#f4f1e4_10%,transparent_55%)]" />
-      <div className="relative mx-auto grid min-h-svh max-w-[96rem] items-center gap-12 pt-[13svh] pb-[8svh] md:grid-cols-12">
+      <div className="relative mx-auto grid min-h-svh max-w-[96rem] items-center gap-12 pt-[13svh] pb-[8svh] max-md:min-h-0 max-md:gap-8 max-md:pt-28 md:grid-cols-12">
         <div className="md:col-span-6">
           <p className={cn(LABEL, "text-[#2f6a45]")}>The Curing Tree · {PH.days}</p>
           <h1 data-no-split className="mt-6 font-display text-[clamp(2.6rem,1.4rem+4.4vw,6rem)] leading-[1]! tracking-[-0.035em]">{PH.title}</h1>
-          <p className="mt-5 font-serif text-[clamp(1.2rem,1rem+0.8vw,1.7rem)] text-[#8a5a1c] italic">{PH.sub}</p>
+          <p className="mt-5 font-serif text-[clamp(1.2rem,1rem+0.8vw,1.7rem)] max-md:text-[1.08rem] text-[#8a5a1c] italic">{PH.sub}</p>
         </div>
         <div className="relative md:col-span-6 md:col-start-7">
           <div aria-hidden className="h-[clamp(18rem,48svh,30rem)]">
@@ -536,7 +536,7 @@ export function PhIntro() {
   return (
     <section data-tone={HP_TONES.leaf} aria-label="pH gut Balance" className={cn("relative bg-[#f4f1e4]", INK, GUTTER)}>
       <div className={cn("mx-auto grid max-w-[96rem] gap-10 md:grid-cols-12", PAD)}>
-        <p className="font-serif text-[clamp(1.3rem,1rem+1vw,2rem)] leading-[1.4] italic md:col-span-6">{PH.intro[0]}</p>
+        <p className="font-serif text-[clamp(1.3rem,1rem+1vw,2rem)] leading-[1.4] italic max-md:text-[1.1rem] md:col-span-6">{PH.intro[0]}</p>
         <p className={cn(READ, "text-[#1d3a2a]/85 md:col-span-6")}>{PH.intro[1]}</p>
         <div className="grid grid-cols-3 gap-3 md:col-span-12 md:gap-5">
           {["ph-water", "ph-strip", "ph-tube"].map((n) => (

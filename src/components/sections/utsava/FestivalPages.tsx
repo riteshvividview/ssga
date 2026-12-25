@@ -152,12 +152,13 @@ function Verse({ f }: { f: FestivalPage }) {
 export function Festival({ f }: { f: FestivalPage }) {
   const i = FESTIVAL_PAGES.indexOf(f);
   const next = ALL[i + 1];
+  const wide = f.image === "evChetnaHome";
   return (
     <>
       <section data-tone={f.tone.bg} aria-labelledby="fp-title" className={cn(X, "pt-[clamp(7.5rem,17svh,10rem)] pb-[clamp(3rem,8svh,5rem)]")} style={{ background: f.tone.bg, color: f.tone.deep }}>
         <div className={cn(WRAP, "grid items-center gap-[clamp(2rem,5vw,5rem)] md:grid-cols-[5fr_6fr]")}>
-          <div className="relative mx-auto w-full max-w-[26rem] md:order-2 md:max-w-none">
-            <Plate name={f.image} priority sizes="(min-width:768px) 40vw, 90vw" className="aspect-[4/5] w-full overflow-hidden rounded-[2rem]" />
+          <div className={cn("relative mx-auto w-full md:order-2 md:max-w-none", wide ? "max-w-[40rem]" : "max-w-[26rem]")}>
+            <Plate name={f.image} priority sizes={wide ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 40vw, 90vw"} className={cn("w-full overflow-hidden rounded-[2rem]", wide ? "aspect-[16/9]" : "aspect-[4/5]")} />
           </div>
           <div>
             <Link href="/festivals" className={cn(LABEL, "underline-offset-8 hover:underline")}><span aria-hidden>← </span>Utsava Tarangini</Link>

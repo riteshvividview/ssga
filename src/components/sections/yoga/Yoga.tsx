@@ -265,7 +265,7 @@ export function Curriculum() {
             <li key={s.name} className={cn("flex flex-col overflow-hidden rounded-[1.5rem] bg-white", i === 2 && "lg:row-span-2", i === 7 && "md:col-span-2", (i === 6 || i === 7) && "lg:col-span-2 lg:flex-row")}>
               <Image src={s.image} alt={s.alt} width={900} height={600} priority={i < 3} sizes="(min-width: 1024px) 26rem, (min-width: 768px) 45vw, 92vw" className={cn("aspect-[16/10] w-full object-cover", (i === 6 || i === 7) && "lg:aspect-auto lg:w-1/2")} />
               <div className="p-6">
-                <h2 className="flex items-baseline gap-3 text-[1.5rem] leading-tight! tracking-[-0.02em]">
+                <h2 data-no-split className="flex items-baseline gap-3 text-[1.5rem] leading-tight! tracking-[-0.02em]">
                   <span aria-hidden className="text-[1rem] text-[#37736c] tabular-nums">{i + 1}</span>
                   {s.name}
                 </h2>

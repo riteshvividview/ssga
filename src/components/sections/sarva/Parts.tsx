@@ -50,7 +50,7 @@ export function WhatPage() {
           <div>
             <Back className="text-[#96661c] hover:text-[#7a3413]" />
             <h1 id="part-title" className="mt-6 text-[clamp(4rem,2rem+9vw,9rem)] leading-[0.92]! tracking-[-0.05em] text-[#7a3413]">{p.title}</h1>
-            <p className="mt-6 max-w-[30rem] font-serif text-[clamp(1.2rem,1.05rem+0.7vw,1.6rem)] leading-[1.5] text-[#5a2c10] italic">{p.summary}</p>
+            <p className="mt-6 max-w-[30rem] font-serif text-[clamp(1.2rem,1.05rem+0.7vw,1.6rem)] leading-[1.5] max-md:text-[1.08rem] text-[#5a2c10] italic">{p.summary}</p>
           </div>
           <Image src={`${DIR}what-banner.webp`} alt="" width={703} height={325} priority sizes="(min-width: 768px) 40rem, 92vw" className="aspect-[4/3] w-full rounded-[2.5rem_0.5rem_2.5rem_0.5rem] object-cover object-[62%_50%]" />
         </div>
@@ -71,7 +71,7 @@ export function WhatPage() {
       </section>
 
       <section data-tone="#24110a" data-no-split aria-label="In brief" className={cn(SECTION, "bg-[#24110a] py-[clamp(4rem,12svh,8rem)] text-center text-[#fff1da]")}>
-        <p className="mx-auto max-w-[34rem] font-serif text-[clamp(1.7rem,1.2rem+2.2vw,3.2rem)] leading-[1.25] text-[#f3dca8] italic text-balance">{closing}</p>
+        <p className="mx-auto max-w-[34rem] font-serif text-[clamp(1.7rem,1.2rem+2.2vw,3.2rem)] leading-[1.25] max-md:text-[1.45rem] text-[#f3dca8] italic text-balance">{closing}</p>
       </section>
       <Pager id="what" />
     </>
@@ -95,21 +95,21 @@ export function WhyPage() {
           <div className={WRAP}>
             <Back className="text-[#f3dca8] hover:text-white" />
             <h1 id="part-title" className="mt-5 text-[clamp(4.5rem,2rem+11vw,12rem)] leading-[0.9]! tracking-[-0.06em]">{p.title}</h1>
-            <p className="mt-5 max-w-[34rem] font-serif text-[clamp(1.2rem,1.05rem+0.7vw,1.6rem)] leading-[1.5] text-[#f3dca8] italic">{p.summary}</p>
+            <p className="mt-5 max-w-[34rem] font-serif text-[clamp(1.2rem,1.05rem+0.7vw,1.6rem)] leading-[1.5] max-md:text-[1.08rem] text-[#f3dca8] italic">{p.summary}</p>
           </div>
         </div>
       </section>
 
       <section data-tone="#1c140e" aria-label={p.title} className={cn(SECTION, "bg-[#1c140e] pt-[clamp(1rem,4svh,3rem)] pb-[clamp(3.5rem,9svh,6rem)] text-[#f1e6cf]")}>
         <div className={WRAP}>
-          <p className="max-w-[52rem] text-[clamp(1.25rem,1.05rem+0.9vw,1.85rem)] leading-[1.5] text-pretty">{str(intro!)}</p>
-          <h2 className="mt-[clamp(3rem,8svh,5rem)] max-w-[40rem] border-t border-[#f3dca8]/30 pt-8 font-serif text-[clamp(1.6rem,1.2rem+1.8vw,2.8rem)] leading-[1.2] text-[#f3dca8] italic text-balance">{m.lead}</h2>
+          <p className="max-w-[52rem] text-[clamp(1.25rem,1.05rem+0.9vw,1.85rem)] leading-[1.5] text-pretty max-md:text-base max-md:leading-[1.65]">{str(intro!)}</p>
+          <h2 className="mt-[clamp(3rem,8svh,5rem)] max-w-[40rem] border-t border-[#f3dca8]/30 pt-8 font-serif text-[clamp(1.6rem,1.2rem+1.8vw,2.8rem)] leading-[1.2] max-md:text-[1.4rem] text-[#f3dca8] italic text-balance">{m.lead}</h2>
           <div className="mt-8 gap-x-[clamp(2.5rem,5vw,5rem)] md:columns-2">
             {columns.map((t, i) => (
               <p key={i} className={cn("mb-6 break-inside-avoid text-[1.02rem] leading-[1.8] text-pretty text-[#f1e6cf]/85", i === 0 && "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-[4.2em] first-letter:leading-[0.8] first-letter:text-[#f3dca8]")}>{t}</p>
             ))}
           </div>
-          <p className="mt-[clamp(2rem,6svh,4rem)] rounded-2xl border border-[#f3dca8]/35 p-[clamp(1.25rem,3vw,2.5rem)] text-[clamp(1.1rem,1rem+0.5vw,1.4rem)] leading-[1.6] text-pretty text-[#f3dca8]">{last}</p>
+          <p className="mt-[clamp(2rem,6svh,4rem)] rounded-2xl border border-[#f3dca8]/35 p-[clamp(1.25rem,3vw,2.5rem)] text-[clamp(1.1rem,1rem+0.5vw,1.4rem)] leading-[1.6] max-md:text-base text-pretty text-[#f3dca8]">{last}</p>
         </div>
       </section>
       <Pager id="why" />
@@ -132,8 +132,8 @@ export function WherePage() {
         <div className={WRAP}>
           <Back className="text-[#f3dca8] hover:text-white" />
           <h1 id="part-title" className="mt-6 text-[clamp(3.4rem,1.6rem+8vw,8rem)] leading-[0.95]! tracking-[-0.05em]">{p.title}</h1>
-          <p className="mx-auto mt-5 max-w-[34rem] font-serif text-[clamp(1.15rem,1rem+0.7vw,1.5rem)] leading-[1.5] text-[#f3dca8] italic">{p.summary}</p>
-          <blockquote className="mx-auto mt-[clamp(2.5rem,6svh,4rem)] max-w-[46rem] font-serif text-[clamp(1.25rem,1.05rem+1vw,1.9rem)] leading-[1.5] text-pretty">{quote}</blockquote>
+          <p className="mx-auto mt-5 max-w-[34rem] font-serif text-[clamp(1.15rem,1rem+0.7vw,1.5rem)] leading-[1.5] max-md:text-[1.08rem] text-[#f3dca8] italic">{p.summary}</p>
+          <blockquote className="mx-auto mt-[clamp(2.5rem,6svh,4rem)] max-w-[46rem] font-serif text-[clamp(1.25rem,1.05rem+1vw,1.9rem)] leading-[1.5] text-pretty max-md:text-[1.12rem]">{quote}</blockquote>
           <Image src={`${DIR}where-banner.webp`} alt="Sadguruji with his arm around the trunk of a tree" width={703} height={325} priority sizes="(min-width: 768px) 36rem, 92vw" className="mx-auto mt-[clamp(2.5rem,6svh,4rem)] aspect-[2/1] w-full max-w-[36rem] rounded-[999px_999px_1rem_1rem] object-cover" />
         </div>
       </section>
@@ -158,7 +158,7 @@ export function WherePage() {
       <section data-tone="#1f3b2a" aria-label="Yagna" className={cn(SECTION, "bg-[#1f3b2a] py-[clamp(3.5rem,9svh,6rem)] text-[#eef1df]")}>
         <div className={cn(WRAP, "grid items-center gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-8 md:grid-cols-[5fr_7fr]")}>
           <Image src={`${DIR}where.webp`} alt="A yajna under the trees of the Ashram" width={1600} height={949} sizes="(min-width: 768px) 32rem, 92vw" className="aspect-[4/3] w-full rounded-xl object-cover" />
-          <p className="text-[clamp(1.1rem,1rem+0.4vw,1.3rem)] leading-[1.75] text-pretty">{yagna}</p>
+          <p className="text-[clamp(1.1rem,1rem+0.4vw,1.3rem)] leading-[1.75] max-md:text-base max-md:leading-[1.65] text-pretty">{yagna}</p>
         </div>
       </section>
       <Pager id="where" />
@@ -179,7 +179,7 @@ export function HowPage() {
           <div className="md:pb-6">
             <Back className="text-[#f2b45c] hover:text-white" />
             <h1 id="part-title" className="mt-6 text-[clamp(4.5rem,2rem+10vw,11rem)] leading-[0.9]! tracking-[-0.06em] text-[#f2b45c]">{p.title}</h1>
-            <p className="mt-6 max-w-[32rem] font-serif text-[clamp(1.2rem,1.05rem+0.7vw,1.6rem)] leading-[1.5] italic">{p.summary}</p>
+            <p className="mt-6 max-w-[32rem] font-serif text-[clamp(1.2rem,1.05rem+0.7vw,1.6rem)] leading-[1.5] max-md:text-[1.08rem] italic">{p.summary}</p>
           </div>
         </div>
       </section>
